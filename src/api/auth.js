@@ -50,8 +50,8 @@ window.addEventListener("storage", (event) => {
   }
 });
 
-export function saveAuth({ username, email, token, first_name, last_name, account_type = "customer" }) {
-  const data = { username, email, token, first_name, last_name, account_type, expiresAt: decodeJwtExpiry(token) };
+export function saveAuth({ username, email, token, first_name, last_name, account_type = "customer", is_admin = false }) {
+  const data = { username, email, token, first_name, last_name, account_type, is_admin, expiresAt: decodeJwtExpiry(token) };
   if (!checkAuthSession()) throw new Error("The account changed in another tab.");
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   tabAccount = accountKey(data);
@@ -60,10 +60,10 @@ export function saveAuth({ username, email, token, first_name, last_name, accoun
 }
 
 // ใช้ตอน /api/refresh ได้ access token ใหม่มา — อัปเดตแค่ token/expiresAt เก็บฟิลด์อื่นไว้เหมือนเดิม
-export function updateAccessToken(newToken, accountType) {
+export function updateAccessToken(newToken, accountType, isAdmin) {
   const current = getAuth();
   if (!current || !checkAuthSession()) return null;
-  const next = { ...current, account_type: accountType ?? current.account_type, token: newToken, expiresAt: decodeJwtExpiry(newToken) };
+  const next = { ...current, account_type: accountType ?? current.account_type, is_admin: isAdmin ?? current.is_admin, token: newToken, expiresAt: decodeJwtExpiry(newToken) };
   if (accountKey(next) !== tabAccount) {
     markAccountChanged();
     return null;

@@ -1,5 +1,6 @@
 import Icon from "./Icon";
 import RegistrationDetailView from "./RegistrationDetailView";
+import Modal from "./Modal";
 import { useLanguage } from "../i18n.jsx";
 
 export default function RegistrationModal({
@@ -19,11 +20,8 @@ export default function RegistrationModal({
   const editable = status !== "approved" && status !== "pushed";
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink/45 px-4 py-8"
-      onClick={(event) => event.target === event.currentTarget && !pending && onClose()}
-    >
-      <div role="dialog" aria-modal="true" aria-labelledby="farm-details-title" className="flex max-h-[90vh] w-full max-w-[960px] flex-col overflow-hidden rounded-control bg-white shadow-xl">
+    <Modal onClose={onClose} pending={pending} aria-labelledby="farm-details-title" className="max-w-[960px] overflow-hidden rounded-control">
+      <div className="flex max-h-[90dvh] flex-col">
         <div className="bg-brand-dark px-6 py-4">
           <h3 id="farm-details-title" className="flex items-center gap-2 text-base font-semibold text-white">
             <Icon name="clipboard-text" />
@@ -31,7 +29,7 @@ export default function RegistrationModal({
           </h3>
         </div>
 
-        <div className="max-h-[75vh] overflow-y-auto px-6 py-6">
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-6">
           <RegistrationDetailView data={registration} />
         </div>
 
@@ -63,6 +61,6 @@ export default function RegistrationModal({
           )}
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }

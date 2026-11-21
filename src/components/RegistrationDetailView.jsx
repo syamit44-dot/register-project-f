@@ -40,8 +40,8 @@ function SubLabel({ children, className = "" }) {
 
 function Field({ label, value }) {
   return (
-    <div>
-      <div className="mb-1 flex min-h-[2.25rem] items-end text-sm uppercase tracking-[0.05em] text-ink-soft sm:whitespace-nowrap">{label}</div>
+    <div className="min-w-0">
+      <div className="mb-1 flex min-h-[2.25rem] items-end break-words text-sm uppercase tracking-[0.05em] text-ink-soft">{label}</div>
       <div className="break-words font-medium text-ink">{value || "-"}</div>
     </div>
   );
@@ -52,6 +52,17 @@ export default function RegistrationDetailView({ data }) {
   const F = (label, key) => <Field label={label} value={data[key]} />;
   const addressLine = [data.address, [data.subdistrict, data.district].filter(Boolean).join(" ")].filter(Boolean).join(", ");
   const locality = [[data.province, data.postal_code].filter(Boolean).join(" "), data.country].filter(Boolean).join(", ");
+  const sellerContact = data.dealer_contact ?? {};
+  const sellerMethods = [
+    [t("phoneNumber"), sellerContact.phone], [t("lineId"), sellerContact.line],
+    [t("email"), sellerContact.email], [sellerContact.other_label || t("otherChannel"), sellerContact.other_value],
+  ].filter(([, value]) => value);
+  const userGroups = new Map();
+  for (const user of data.app_users ?? []) {
+    const key = user.device_model ?? "unassigned";
+    if (!userGroups.has(key)) userGroups.set(key, { label: user.model_name || t("unassignedGroup"), users: [] });
+    userGroups.get(key).users.push(user);
+  }
 
   return (
     <>
@@ -97,6 +108,14 @@ export default function RegistrationDetailView({ data }) {
         </div>
       </SectionCard>
 
+      <SectionCard title={t("sellerInfoTitle")}>
+        <div className="grid gap-x-4 gap-y-5 text-base sm:grid-cols-3">
+          {F(t("dealerName"), "dealer_name")}
+          {sellerMethods.map(([label, value], index) => <Field key={`${label}-${index}`} label={label} value={value} />)}
+          {sellerMethods.length === 0 && <Field label={t("dealerContact")} value="-" />}
+        </div>
+      </SectionCard>
+
       <SectionCard title={t("deviceInformation")}>
         <div className="grid grid-cols-2 gap-x-4 gap-y-5 text-base sm:grid-cols-3">
           {F(t("deviceModel"), "device_model")}
@@ -138,12 +157,18 @@ export default function RegistrationDetailView({ data }) {
 
       <SectionCard title={t("appUsers")}>
         <div className="space-y-2">
-          {(data.app_users ?? []).map((u) => (
-            <div key={u.id || u.username} className="flex items-center justify-between gap-3 rounded-control border border-line bg-mist px-4 py-2.5 text-sm">
-              <span className="font-medium text-ink">{u.username}</span>
-              <span className="inline-flex w-[92px] shrink-0 items-center justify-center rounded-full border border-line-strong bg-white px-2 py-0.5 text-[11.5px] text-ink-soft">
-                {u.user_type === "super" ? t("userTypeSuper") : t("userTypeNormal")}
-              </span>
+          {[...userGroups].map(([key, group]) => (
+            <div key={key} className="rounded-control border border-line p-4">
+              <h4 className="mb-3 font-semibold">{group.label}</h4>
+              <div className="space-y-3">
+                {[...group.users].sort((a, b) => Number(b.is_dealer) - Number(a.is_dealer)).map((user) => (
+                  <div key={user.id || user.username} className="grid gap-3 rounded-control bg-mist p-3 text-sm sm:grid-cols-3">
+                    <Field label={t("Username")} value={user.username} />
+                    <Field label={t("email")} value={user.email} />
+                    <Field label={t("UserType")} value={t(user.user_type === "super" ? "userTypeSuper" : "userTypeNormal")} />
+                  </div>
+                ))}
+              </div>
             </div>
           ))}
           {(data.app_users ?? []).length === 0 && (

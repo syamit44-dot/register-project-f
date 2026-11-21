@@ -59,7 +59,9 @@ function DashboardFarmCard({ farm, countryName, onOpenFarm, onOpenIconPicker }) 
   const userCount = (farm.app_users || []).length;
 
   return (
-    <div onClick={() => onOpenFarm(farm)} className="dash-card cursor-pointer rounded-xl border border-slate-200 bg-white p-4">
+    <div className="dash-card relative rounded-xl border border-slate-200 bg-white p-4">
+      <button type="button" onClick={() => onOpenFarm(farm)} aria-label={t("openFarmDetails", { farm: farm.farm_name })}
+        className="absolute inset-0 z-10 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" />
       <div className="flex items-start gap-3">
         <button
           type="button"
@@ -70,7 +72,7 @@ function DashboardFarmCard({ farm, countryName, onOpenFarm, onOpenIconPicker }) 
             event.stopPropagation();
             onOpenIconPicker(farm);
           }}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#E6F1FB] text-[#185FA5] transition-colors hover:bg-[#D6E8F8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#185FA5]"
+          className="relative z-20 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#E6F1FB] text-[#185FA5] transition-colors hover:bg-[#D6E8F8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#185FA5]"
         >
           {farm.icon_id === CUSTOM_FARM_ICON_ID && farm.icon_text ? (
             <span className="font-mono text-sm font-bold">{farm.icon_text}</span>

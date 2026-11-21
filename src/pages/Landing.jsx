@@ -45,9 +45,10 @@ const heroSlides = [
 
 export default function Landing() {
   const navigate = useNavigate();
-  const { t, lang, setLang } = useLanguage();
-  const [isLanguageMenuOpen, setIsLanguageMenuOpen] = useState(false);
+  const [page, setPage] = useState("");
   const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const { t, lang, setLang } = useLanguage(isLoginOpen && page === "admin" ? "en" : undefined);
+  const [isLanguageMenuOpen, setIsLanguageMenuOpen] = useState(false);
   const [isAuthExiting, setIsAuthExiting] = useState(false);
   const [homeAnimationKey, setHomeAnimationKey] = useState(0);
   const [username, setUsername] = useState("");
@@ -70,7 +71,6 @@ export default function Landing() {
   const [invitationVerifying, setInvitationVerifying] = useState(false);
   const [invitationVerified, setInvitationVerified] = useState(false);
   const passwordInputRef = useRef(null);
-  const [page, setPage] = useState("");
   const [authMode, setAuthMode] = useState("Sign In");
   // signupStep: "verify" (ยืนยันตัวตน + รหัสเชิญ) -> "account" (ข้อมูลบัญชี)
   const [signupStep, setSignupStep] = useState("verify");
@@ -291,6 +291,7 @@ export default function Landing() {
           token: data.access_token,
           first_name: data.first_name,
           last_name: data.last_name,
+          is_admin: data.is_admin,
         });
         scheduleTokenRefresh();
         setIsLoginOpen(false);
@@ -304,7 +305,7 @@ export default function Landing() {
         captchaRef.current?.reset();
         if (err?.response?.status === 429) {
           const retryAfter = Number(err.response.headers?.["retry-after"]);
-          const seconds = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.ceil(retryAfter) : 60;
+          const seconds = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.ceil(retryAfter) : 300;
           setLoginRetryAt(Date.now() + seconds * 1000);
         } else if (!err?.response && err?.isAxiosError) {
           setLoginConnectionError(true);
@@ -961,7 +962,7 @@ export default function Landing() {
         }
       `}</style>
       <div className={`relative w-full overflow-x-hidden bg-white ${isLoginOpen ? "" : "min-h-screen xl:h-screen xl:overflow-hidden home-viewport-fit"}`}>
-        {languageSwitcher}
+        {!(isLoginOpen && page === "admin") && languageSwitcher}
         <div className={isLoginOpen
           ? "flex min-h-dvh items-center justify-center px-5 py-[72px]"
           : "flex h-full flex-col justify-center overflow-visible xl:h-screen xl:min-h-0 xl:flex-row xl:justify-start xl:overflow-hidden"}>

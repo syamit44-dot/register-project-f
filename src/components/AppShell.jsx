@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Icon from "./Icon";
+import Modal from "./Modal";
 import { useLanguage } from "../i18n.jsx";
 import siamLogo from "../assets/images/siam-water-flame-logo.png";
 import engFlag from "../assets/icon/ENG.png";
@@ -242,8 +243,9 @@ export function SidebarNav({ active = "home", mobileOpen, onClose, onSignOutClic
 }
 
 export function LanguageSwitcher({ dark = false, collapsed = false }) {
-  const { lang, setLang } = useLanguage();
+  const { lang, setLang, locked } = useLanguage();
   const [open, setOpen] = useState(false);
+  if (locked) return null;
   // อ้างอิงจาก lang (source of truth จาก context/localStorage) โดยตรง แทนการเก็บ state ภาษาซ้ำซ้อน
   // เดิมมี useState แยกต่างหากที่ initialize ผิดพลาด (ไม่รองรับค่า "zh" ตอนโหลดจาก localStorage)
   // ทำให้ธงที่แสดงไม่ตรงกับภาษาที่ใช้งานจริงได้ในบางกรณี
@@ -351,12 +353,12 @@ export function SignOutModal({ open, onCancel, onConfirm }) {
   const { t } = useLanguage();
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 px-4">
-      <div className="w-full max-w-[360px] rounded-2xl bg-white p-6 shadow-xl">
+    <Modal onClose={onCancel} aria-labelledby="signout-title" className="max-w-[360px] rounded-2xl">
+      <div className="p-6">
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-red-600">
           <Icon name="logout" style={{ fontSize: 22 }} />
         </div>
-        <h3 className="text-center text-[16px] font-semibold text-slate-900">{t("confirmSignOut")}</h3>
+        <h3 id="signout-title" className="text-center text-[16px] font-semibold text-slate-900">{t("confirmSignOut")}</h3>
         <p className="mt-1.5 text-center text-[13.5px] text-slate-500">{t("confirmSignOutMessage")}</p>
         <div className="mt-6 flex gap-3">
           <button
@@ -375,6 +377,6 @@ export function SignOutModal({ open, onCancel, onConfirm }) {
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }

@@ -2,11 +2,13 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Icon from "../components/Icon";
 import RegistrationModal from "../components/RegistrationModal";
+import Modal from "../components/Modal";
 import FarmCatalogNotice from "../components/FarmCatalogNotice";
 import { useFarmSummaries } from "../hooks/useFarmSummaries";
 import { SignOutModal } from "../components/AppShell";
 import { changeRegistrationStatus, deleteRegistration, getRegistration, listRegistrations, signOut } from "../api/client";
 import { useLanguage } from "../i18n.jsx";
+import { matchesFarmPlatforms } from "../utils/farmPlatforms";
 
 const PLATFORM_LABEL = { smartlink: "SmartLink", tempview: "TempView / FarmNet" };
 
@@ -219,7 +221,7 @@ export default function AdminPage() {
       const matchesSearch = !q || `${r.farm_name} ${r.farm_short}`.toLowerCase().includes(q);
       const s = r.status === "pushed" ? "approved" : r.status;
       const matchesStatus = selectedStatuses.length === 0 || selectedStatuses.includes(s);
-      const matchesPlatform = selectedPlatforms.length === 0 || selectedPlatforms.some((platform) => r.platforms.includes(platform));
+      const matchesPlatform = matchesFarmPlatforms(r.platforms, selectedPlatforms);
       return matchesSearch && matchesStatus && matchesPlatform;
     });
   }, [rows, search, selectedStatuses, selectedPlatforms]);
@@ -293,7 +295,9 @@ export default function AdminPage() {
   async function confirmDeleteSelected() {
     setPendingAction(true);
     setActionError("");
-    const results = await Promise.allSettled(selectedDeleteIds.map((id) => deleteRegistration(id)));
+    const results = await Promise.allSettled(selectedDeleteIds.map((id) => (
+      deleteRegistration(id, records.find((record) => record.farm.id === id)?.farm.date_edit)
+    )));
     const deleted = new Set(selectedDeleteIds.filter((_, index) => results[index].status === "fulfilled"));
     setRecords((prev) => prev.filter((record) => !deleted.has(record.farm.id)));
     setSelectedDeleteIds((prev) => prev.filter((id) => !deleted.has(id)));
@@ -301,7 +305,18 @@ export default function AdminPage() {
       setDeleteMode(false);
       setConfirmDeleteOpen(false);
     } else {
-      setActionError(t("farmAdminActionError"));
+      const changedIds = selectedDeleteIds.filter((_, index) => results[index].status === "rejected"
+        && results[index].reason.response?.status === 409);
+      const latest = await Promise.allSettled(changedIds.map((id) => getRegistration(id, true)));
+      setRecords((prev) => prev.map((record) => {
+        const index = changedIds.indexOf(record.farm.id);
+        return index >= 0 && latest[index].status === "fulfilled" ? latest[index].value : record;
+      }));
+      if (changedIds.length) {
+        setConfirmDeleteOpen(false);
+        setSelectedDeleteIds((prev) => prev.filter((id) => !changedIds.includes(id)));
+      }
+      setActionError(t(changedIds.length ? "farmDeleteUpdated" : "farmAdminActionError"));
     }
     setPendingAction(false);
   }
@@ -602,12 +617,12 @@ export default function AdminPage() {
       </div>
 
       {confirmDeleteOpen && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[#0d0f12]/60 px-4">
-          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_28px_70px_rgba(13,15,18,0.35)]">
+        <Modal onClose={() => setConfirmDeleteOpen(false)} pending={pendingAction} aria-labelledby="delete-farms-title" className="max-w-md rounded-2xl">
+          <div className="p-6">
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#fbeae8] text-[#b23a2e]">
               <Icon name="trash" style={{ fontSize: 22 }} />
             </div>
-            <h3 className="text-center text-[17px] font-bold text-[#0d0f12]">{t("confirmDeleteTitle")}</h3>
+            <h3 id="delete-farms-title" className="text-center text-[17px] font-bold text-[#0d0f12]">{t("confirmDeleteTitle")}</h3>
             <p className="mt-1.5 text-center text-[13.5px] text-slate-500">
               {t("confirmDeleteHint", { count: selectedDeleteIds.length })}
             </p>
@@ -631,7 +646,7 @@ export default function AdminPage() {
               </button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
 
       <SignOutModal

@@ -28,6 +28,7 @@ export default function AccountPage() {
   const { t } = useLanguage();
 
   const [auth] = useState(getAuth());
+  const homeTo = auth?.is_admin ? "/admin" : "/home";
   const [signOutConfirmOpen, setSignOutConfirmOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -47,6 +48,7 @@ export default function AccountPage() {
         <IconSprite />
 
         <SidebarNav
+          homeTo={homeTo}
           active="account"
           width="w-80"
           mobileOpen={sidebarOpen}
@@ -63,7 +65,7 @@ export default function AccountPage() {
             type="button"
             onClick={() => setSidebarOpen(true)}
             className="fixed left-4 top-4 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink-soft shadow-[0_6px_18px_rgba(15,23,42,0.18)] md:hidden"
-            aria-label="Open menu"
+            aria-label={t("openMenu")}
           >
             <Icon name="menu" style={{ fontSize: 18 }} />
           </button>
@@ -73,7 +75,7 @@ export default function AccountPage() {
               <div className="m-auto w-full">
                 <button
                   type="button"
-                  onClick={() => navigate("/home")}
+                  onClick={() => navigate(homeTo)}
                   className="mb-5 flex items-center gap-1.5 rounded-xl px-1 py-1.5 text-[13.5px] font-semibold text-ink-soft transition duration-200 hover:-translate-x-0.5 hover:text-brand-dark"
                 >
                   <Icon name="arrow-left" style={{ fontSize: 15 }} />

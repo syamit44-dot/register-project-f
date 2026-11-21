@@ -40,7 +40,7 @@ function requestNewAccessToken() {
       .then((res) => {
         const newToken = res.data?.access_token;
         if (!newToken) throw new Error("No access_token in /refresh response");
-        if (!updateAccessToken(newToken, res.data?.account_type)) {
+        if (!updateAccessToken(newToken, res.data?.account_type, res.data?.is_admin)) {
           throw new Error("The refresh token belongs to a different session.");
         }
         return newToken;
@@ -144,8 +144,8 @@ export function changeRegistrationStatus(id, action, dateEdit) {
 }
 
 // ลบรายการ
-export function deleteRegistration(id) {
-  return api.delete(`/admin/farm/${id}`).then((res) => res.data);
+export function deleteRegistration(id, dateEdit) {
+  return api.delete(`/admin/farm/${id}`, { data: { date_edit: dateEdit } }).then((res) => res.data);
 }
 
 export function updateRegistration(payload, isAdmin) {
@@ -182,66 +182,7 @@ export function signUp({ username, account_type, email, password, first_name, la
 
 /* ---------- หน้า Home: ฟาร์มของบัญชีที่เข้าสู่ระบบ ---------- */
 
-const FARM_STATUSES = { PENDING: "pending", EDIT: "edited", APPROVE: "approved", REJECT: "rejected" };
-
-export function toFarmSummary({ farm, device, alarm, egg, silonic, userapp }, modelNames) {
-  const equipment = [
-    ...device.map((item) => ({ ...item, modelId: item.modelTemp })),
-    ...alarm.map((item) => ({ ...item, modelId: item.modelAlarm })),
-    ...egg.map((item) => ({ ...item, modelId: item.modelEgg })),
-    ...silonic.map((item) => ({ ...item, modelId: item.modelSilonic })),
-  ];
-  const houses = new Map();
-  for (const item of equipment) {
-    if (!houses.has(item.house)) {
-      houses.set(item.house, { id: item.house, name: `House ${item.house}`, equipment: [] });
-    }
-    const house = houses.get(item.house);
-    house.equipment.push({
-      id: `${item.modelId}-${item.id}`,
-      model: modelNames.get(item.modelId) ?? item.modelId,
-      platform: item.type?.toLowerCase(),
-      serialNumber: item.controllerSN || item.serialNumber,
-      smartlinkSerial: item.smartlinkSN,
-    });
-  }
-  const platforms = new Set(equipment.map((item) => item.type.toLowerCase()));
-
-  return {
-    id: farm.id,
-    icon_id: farm.icon_id,
-    icon_text: farm.icon_text,
-    farm_name: farm.nameFarm,
-    farm_short: farm.companyName,
-    house_count: Number(farm.numbOfHouse),
-    status: FARM_STATUSES[farm.status] ?? "pending",
-    platform: platforms.size > 1 ? "SmartLink / TempView" : platforms.values().next().value,
-    platforms: [...platforms],
-    device_model: [...new Set(device.map((item) => modelNames.get(item.modelTemp) ?? item.modelTemp))].join(", "),
-    address: farm.address1,
-    subdistrict: farm.address2,
-    district: farm.townCity,
-    province: farm.province,
-    country: farm.country,
-    postal_code: farm.postcode,
-    timezone: farm.timezone,
-    contact_name: farm.contact,
-    contact_phone: farm.mobile,
-    contact_email: farm.emailFarm,
-    note: farm.note,
-    pdpa_consent: farm.pdpa_consent,
-    created_at: farm.date_created,
-    updated_at: farm.date_edit,
-    houses: [...houses.values()].sort((a, b) => Number(a.id) - Number(b.id)),
-    app_users: userapp.map(({ id, username, userType, isDealer, userEmail }) => ({
-      id,
-      username,
-      email: userEmail,
-      is_dealer: Boolean(isDealer),
-      user_type: userType === "Superuser" ? "super" : "normal",
-    })),
-  };
-}
+export { toFarmSummary } from "../utils/farmSummary.js";
 
 function isEquipmentCatalog(models) {
   return Array.isArray(models) && models.every((model) => (

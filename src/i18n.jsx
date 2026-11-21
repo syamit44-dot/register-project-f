@@ -4,6 +4,9 @@ const LANG_STORAGE_KEY = "app-lang";
 
 const messages = {
   th: {
+    openFarmDetails: "ดูรายละเอียดฟาร์ม {farm}",
+    farmDeleteUpdated: "ข้อมูลฟาร์มเปลี่ยนแปลงแล้ว ระบบโหลดข้อมูลล่าสุดให้ กรุณาตรวจสอบและเลือกฟาร์มที่จะลบอีกครั้ง",
+    sellerInfoTitle: "ข้อมูลพนักงานขายหรือตัวแทนจำหน่าย",
     appTitle: "Register",
     landingSubtitle: "เลือกบทบาทเพื่อเข้าถึงระบบลงทะเบียน",
     landingBrandName: "FarmTrack Register",
@@ -77,7 +80,7 @@ const messages = {
     farmInfo: "ข้อมูลฟาร์ม",
     deviceInfo: "ข้อมูลเครื่อง",
     appUsers: "ผู้ใช้งานแอป",
-    userShort: "User",
+    userShort: "ผู้ใช้",
     userTypeShort: "ผู้ใช้",
     confirmInfo: "ยืนยันข้อมูล",
     adminTitle: "รายการลงทะเบียน",
@@ -103,10 +106,10 @@ const messages = {
     sessionExpiredMessage: "กรุณาเข้าสู่ระบบใหม่เพื่อใช้งานต่อ",
     registrationInvalidPhone: "{field} ต้องมีตัวเลข 7–15 หลัก ใช้ + เว้นวรรค วงเล็บ ขีด หรือจุดได้",
     farmReviewUpdated: "ข้อมูลฟาร์มเปลี่ยนหลังจากเปิดหน้านี้ โหลดข้อมูลล่าสุดแล้ว กรุณาตรวจสอบอีกครั้งก่อนอนุมัติหรือปฏิเสธ",
-    houseList: "รายการ โรงเรือน",
+    houseList: "รายการโรงเรือน",
     copyHouseSettings: "คัดลอกการตั้งค่าโรงเรือน",
     copyHouseTargets: "เลือกโรงเรือนปลายทาง",
-    copyHouseNotice: "ตั้งค่ารุ่นและการเชื่อมต่อด้านล่างเพื่อใช้กับโรงเรือนที่เลือก กรอก Serial Number แยกในหน้า Edit ของแต่ละโรงเรือน หากรุ่นตรงกัน ระบบจะเก็บ Serial Number เดิมไว้",
+    copyHouseNotice: "ตั้งค่ารุ่นและการเชื่อมต่อด้านล่างเพื่อใช้กับโรงเรือนที่เลือก กรอกหมายเลขเครื่องแยกในหน้าแก้ไข ของแต่ละโรงเรือน หากรุ่นตรงกัน ระบบจะเก็บ Serial Number เดิมไว้",
     copyHouseApply: "คัดลอกการตั้งค่า",
     houseCountHint: "แสดง {count} โรงเรือน ตามจำนวนโรงเรือน {expected}",
     accountTitle: "จัดการบัญชี",
@@ -145,20 +148,20 @@ const messages = {
     emailHint: "ใช้สำหรับรับรหัสผ่านแอปพลิเคชัน",
     contactTitle: "ผู้ติดต่อ",
     deviceInformation: "ข้อมูลเครื่อง",
-    deviceShort: "Device",
+    deviceShort: "อุปกรณ์",
     confirmInformation: "ยืนยันข้อมูล",
     reviewHint: "ตรวจชื่อฟาร์ม ที่อยู่ และช่องทางติดต่อ จากนั้นเทียบรุ่น เลขเครื่อง และการเชื่อมต่อของแต่ละโรงเรือน รวมถึงชื่อผู้ใช้และประเภทบัญชี ข้อความสีแดงคือข้อมูลที่ยังไม่ได้กรอกหรือเลือก กดแก้ไขในส่วนนั้น แล้วตรวจอีกครั้งก่อนส่ง",
     farmSummary: "ข้อมูลฟาร์ม",
     farmSummaryHint: "ฟาร์ม / ที่อยู่ / ผู้ติดต่อ",
     contactPerson: "ผู้ติดต่อ",
     deviceSummary: "ข้อมูลเครื่อง",
-    deviceSummaryShort: "Device",
-    deviceSummaryHint: "แพลตฟอร์ม / โมเดล / House",
+    deviceSummaryShort: "อุปกรณ์",
+    deviceSummaryHint: "แพลตฟอร์ม / รุ่น / โรงเรือน",
     deviceModel: "เครื่องควบคุมอุณหภูมิ",
     serialNumber: "Serial Number",
     accessories: "อุปกรณ์เสริม",
     appUsersSummary: "ผู้ใช้งานแอป",
-    appUsersSummaryShort: "User",
+    appUsersSummaryShort: "ผู้ใช้",
     appUsersSummaryHint: "ผู้ใช้ทั้งหมด {count} คน",
     note: "หมายเหตุ",
     notePlaceholder: "ระบุข้อมูลเพิ่มเติม (ถ้ามี)",
@@ -167,7 +170,7 @@ const messages = {
     pdpaConsent: "ยินยอมให้เก็บและใช้ข้อมูลส่วนบุคคลตามนโยบาย PDPA ของบริษัท",
     notProvided: "ยังไม่ได้กรอกข้อมูล",
     notSpecified: "ไม่ระบุ",
-    selectModelPlaceholder: "-- กรุณาเลือก Model --",
+    selectModelPlaceholder: "-- กรุณาเลือกรุ่นอุปกรณ์ --",
     dropdownNoResults: "ไม่พบตัวเลือกที่ตรงกับคำค้น",
     equipmentCatalogError: "โหลดรายการรุ่นอุปกรณ์ไม่สำเร็จ",
     equipmentCatalogAuthError: "บัญชีนี้เข้าถึงรายการรุ่นอุปกรณ์ไม่ได้ กรุณาตรวจสอบการเข้าสู่ระบบ",
@@ -188,7 +191,7 @@ const messages = {
     communicationSilonicDesc: "ระบบชั่งน้ำหนักไซโลอาหารสัตว์แบบเรียลไทม์ (Real-time Silo Weighing System) สำหรับฟาร์มปศุสัตว์ ช่วยบริหารจัดการปริมาณอาหารสัตว์ ตัวเครื่อง Silonic-Xi สามารถส่งข้อมูลขึ้นระบบได้ด้วยตัวเองผ่าน Wi-Fi หรือ 4G โดยไม่ต้องใช้อุปกรณ์พ่วงเพิ่มเติมในการส่งข้อมูล",
     communicationFarmNet: "FarmNet",
     communicationFarmNetDesc: "รวบรวมข้อมูลของ Sensor เเละพารามิเตอร์ Controller ในเเต่ละโรงเรือนมาเก็บไว้ที่ในเครื่อง FarmNet Station ใน Office เละส่งข้อมูลขึ้น cloud",
-    noHouseData: "ยังไม่มีข้อมูล House",
+    noHouseData: "ยังไม่มีข้อมูลโรงเรือน",
     changePassword: "เปลี่ยนรหัสผ่าน",
     changePasswordSubtitle: "ต้องยืนยันตัวตนด้วยรหัส OTP ที่ส่งไปที่อีเมลก่อนเปลี่ยนรหัสผ่าน",
     loading: "กำลังโหลดข้อมูล...",
@@ -217,9 +220,9 @@ const messages = {
     UserType: "ประเภทผู้ใช้",
     addUser: "เพิ่มผู้ใช้",
     userLimitWarning: "เพิ่มผู้ใช้หลักได้สูงสุด 5 คนต่อรุ่น",
-    usersGroupedByModelHint: "แบ่งกลุ่มผู้ใช้ตาม Device Model ที่เลือกไว้ในหน้าข้อมูลเครื่อง",
+    usersGroupedByModelHint: "แบ่งกลุ่มผู้ใช้ตามรุ่นอุปกรณ์ ที่เลือกไว้ในหน้าข้อมูลเครื่อง",
     unassignedGroup: "ทั่วไป / ยังไม่ระบุรุ่นเครื่อง",
-    noModelsSelectedHint: "ยังไม่ได้เลือก Device Model ในหน้าข้อมูลเครื่อง ผู้ใช้ที่เพิ่มจะถูกจัดไว้ในกลุ่มทั่วไปก่อน",
+    noModelsSelectedHint: "ยังไม่ได้เลือกรุ่นอุปกรณ์ ในหน้าข้อมูลเครื่อง ผู้ใช้ที่เพิ่มจะถูกจัดไว้ในกลุ่มทั่วไปก่อน",
     addUserFor: "เพิ่มผู้ใช้สำหรับ {model}",
     noUsersInGroup: "ยังไม่มีผู้ใช้ในกลุ่มนี้",
     Username: "ชื่อผู้ใช้",
@@ -251,7 +254,7 @@ const messages = {
     colFarm: "ฟาร์ม",
     colType: "ประเภท",
     colCount: "จำนวน",
-    colHouses: "House",
+    colHouses: "โรงเรือน",
     colRegisteredUser: "ผู้ใช้ที่ลงทะเบียน",
     colStatus: "สถานะ",
     colActions: "การจัดการ",
@@ -286,7 +289,7 @@ const messages = {
     addDealerAppUser: "เพิ่มผู้ใช้สำหรับ Distributor",
     userTypeNormal: "Normaluser",
     userTypeSuper: "Superuser",
-    descriptionHouseList: "กำหนดข้อมูลและอุปกรณ์สำหรับแต่ละ House เพื่อให้ระบบสามารถลงทะเบียนและเชื่อมต่ออุปกรณ์ได้อย่างถูกต้อง",
+    descriptionHouseList: "กำหนดข้อมูลและอุปกรณ์สำหรับแต่ละโรงเรือน เพื่อให้ระบบสามารถลงทะเบียนและเชื่อมต่ออุปกรณ์ได้อย่างถูกต้อง",
     identityVerification: "การตรวจสอบยืนยันตัวตน",
     verifyInvitationKey: "ตรวจสอบรหัสยืนยันตัวตน",
     verifyingInvitationKey: "กำลังตรวจสอบ...",
@@ -316,13 +319,13 @@ const messages = {
     weightScaleUseApp: "ใช้แอปกับเครื่องชั่ง",
     yes: "ใช่",
     no: "ไม่ใช้",
-    registrationUserNeedsController: "มีผู้ใช้แอปที่ยังไม่ได้ผูกกับคอนโทรลเลอร์หรือเครื่องชั่ง SmartLink ที่เปิดใช้แอป กรุณาตรวจที่ขั้น App Users",
+    registrationUserNeedsController: "มีผู้ใช้แอปที่ยังไม่ได้ผูกกับคอนโทรลเลอร์หรือเครื่องชั่ง SmartLink ที่เปิดใช้แอป กรุณาตรวจที่ขั้นผู้ใช้งานแอป",
     appUsernameHelpTitle: "วิธีตั้งชื่อผู้ใช้แอป",
     appUsernameFormatWarning: "กรุณากรอกชื่อผู้ใช้แบบ name@farm เช่น dev1@farm2",
     registrationAppUsernameInvalid: "ใช้รูปแบบ name@farm เช่น dev1@farm2 ทั้งสองฝั่งใช้เฉพาะ a–z และ 0–9 คั่นด้วย @ หนึ่งตัว รวมไม่เกิน 50 ตัว",
     selectDeviceModel: "กรุณาเลือกรุ่นอุปกรณ์",
     enterSerialNumber: "กรุณากรอกหมายเลข Serial Number",
-    selectModelToViewImage: "กรุณาเลือก Model เพื่อดูรูปภาพ",
+    selectModelToViewImage: "กรุณาเลือกรุ่นอุปกรณ์เพื่อดูรูปภาพ",
     signOut: "ออกจากระบบ",
     navHome: "หน้าหลัก",
     navAccount: "บัญชี",
@@ -360,6 +363,9 @@ const messages = {
     registrationHomeCountdown: "จะกลับหน้าหลักอัตโนมัติใน {seconds} วินาที",
   },
   en: {
+    openFarmDetails: "View details for {farm}",
+    farmDeleteUpdated: "Farm information has changed. The latest information has been loaded. Review and select the farms to delete again.",
+    sellerInfoTitle: "Seller or Distributor Information",
     appTitle: "Register",
     landingSubtitle: "Select a role to access the registration system",
     landingBrandName: "FarmTrack Register",
@@ -716,6 +722,9 @@ const messages = {
     registrationHomeCountdown: "Returning to Home in {seconds} s",
   },
 zh: {
+    openFarmDetails: "查看农场 {farm} 的详情",
+    farmDeleteUpdated: "农场信息已更改，系统已加载最新信息。请核对后重新选择要删除的农场。",
+    sellerInfoTitle: "销售人员或经销商信息",
     appTitle: "注册",
     landingSubtitle: "请选择角色以进入注册系统",
     landingBrandName: "FarmTrack Register",
@@ -1075,25 +1084,31 @@ zh: {
 
 const LanguageContext = createContext();
 
-export function LanguageProvider({ children }) {
+export function LanguageProvider({ children, fixedLang }) {
   const [lang, setLang] = useState(() => localStorage.getItem(LANG_STORAGE_KEY) || "th");
 
   useEffect(() => {
-    localStorage.setItem(LANG_STORAGE_KEY, lang);
-  }, [lang]);
+    if (!fixedLang) localStorage.setItem(LANG_STORAGE_KEY, lang);
+  }, [lang, fixedLang]);
 
   const value = useMemo(() => ({
-    lang,
+    lang: fixedLang || lang,
+    locked: Boolean(fixedLang),
     setLang,
     t: (key, params = {}) => {
-      const template = messages[lang]?.[key] || messages.th[key] || key;
+      const template = messages[fixedLang || lang]?.[key] || messages.th[key] || key;
       return Object.entries(params).reduce((acc, [name, value]) => acc.replaceAll(`{${name}}`, value), template);
     },
-  }), [lang]);
+  }), [lang, fixedLang]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
-export function useLanguage() {
-  return useContext(LanguageContext);
+export function useLanguage(override) {
+  const context = useContext(LanguageContext);
+  if (!override) return context;
+  return { ...context, lang: override, locked: true, t: (key, params = {}) => {
+    const template = messages[override]?.[key] || messages.th[key] || key;
+    return Object.entries(params).reduce((acc, [name, value]) => acc.replaceAll(`{${name}}`, value), template);
+  } };
 }

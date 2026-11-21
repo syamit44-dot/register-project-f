@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { checkAuthSession, hasExpiredSession } from "./api/auth";
-import { useLanguage } from "./i18n.jsx";
-import { createHashRouter, Navigate, Outlet, RouterProvider, useNavigate } from "react-router-dom";
+import { checkAuthSession, getAuth, hasExpiredSession, isAuthenticated } from "./api/auth";
+import { LanguageProvider, useLanguage } from "./i18n.jsx";
+import { createHashRouter, Navigate, Outlet, RouterProvider, useLocation, useNavigate } from "react-router-dom";
 import IconSprite from "./components/IconSprite";
 import Landing from "./pages/Landing";
 import CustomerForm, { FarmEditPage } from "./pages/CustomerForm";
@@ -57,10 +57,22 @@ function AccountChangedDialog() {
   );
 }
 
+function RequireAuth() {
+  return isAuthenticated() ? <Outlet /> : <Navigate to="/" replace />;
+}
+
+function RootLayout() {
+  const { pathname } = useLocation();
+  const content = <><IconSprite /><Outlet /><AccountChangedDialog /></>;
+  const adminPage = pathname.startsWith("/admin") || (pathname === "/account" && getAuth()?.is_admin);
+  return adminPage ? <LanguageProvider fixedLang="en">{content}</LanguageProvider> : content;
+}
+
 const router = createHashRouter([{
-  element: <><IconSprite /><Outlet /><AccountChangedDialog /></>,
+  element: <RootLayout />,
   children: [
     { path: "/", element: <Landing /> },
+    { element: <RequireAuth />, children: [
     { path: "/customer", element: <CustomerForm /> },
     { path: "/customer/edit/:farmId", element: <FarmEditPage /> },
     { path: "/admin", element: <AdminPage /> },
@@ -69,6 +81,7 @@ const router = createHashRouter([{
     { path: "/home/house/:index", element: <Navigate to="/home" replace /> },
     { path: "/home/farm", element: <Navigate to="/home" replace /> },
     { path: "/account", element: <AccountPage /> },
+    ] },
     { path: "*", element: null },
   ],
 }]);
