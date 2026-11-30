@@ -23,7 +23,7 @@ const languageOptions = [
   { code: "CHN", lang: "zh", image: chaFlag },
 ];
 
-const USERNAME_MAX_LENGTH = 50;
+const USERNAME_MAX_LENGTH = 20;
 const USERNAME_PATTERN = /^[A-Za-z0-9]+$/;
 const EMAIL_PATTERN = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const SIGNUP_FIELD_ERRORS = {
@@ -230,7 +230,7 @@ export default function Landing({ directSignIn = false }) {
     const nextFieldErrors = {};
     if (isSignup) {
       if (!accountType) nextFieldErrors.accountType = t("signupAccountTypeRequired");
-      if (username.length > USERNAME_MAX_LENGTH || !USERNAME_PATTERN.test(username)) {
+      if (username.length < 4 || username.length > USERNAME_MAX_LENGTH || !USERNAME_PATTERN.test(username)) {
         nextFieldErrors.username = t("signupUsernameRules");
       }
       if (!EMAIL_PATTERN.test(email.trim()) || email.trim().length > 150) {
