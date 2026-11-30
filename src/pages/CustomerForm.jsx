@@ -453,14 +453,14 @@ export default function CustomerForm({ initialValues = initialData, productFamil
             ) : (
               <div className="editorial-content mx-auto max-w-[1160px] px-5 pb-24 pt-16 sm:px-10 lg:px-14">
                 <div className="editorial-form min-w-0">
-                  <div className="editorial-header px-5 py-6 sm:px-8 sm:py-7">
-                    <h1 className="mb-6 text-[30px] font-bold tracking-[-0.03em] text-white sm:text-[40px]">
+                  <div className="editorial-header px-5 pt-6 sm:px-8 sm:pt-7">
+                    <h1 className="pb-6 text-[30px] font-bold tracking-[-0.03em] text-white sm:text-[40px]">
                       {t(editing ? "farmEditTitle" : "newRegistrationTitle")}
                     </h1>
-                    {editing && <Link className="mb-4 inline-block text-sm font-semibold text-white underline" to={returnTo}>{t("cancel")}</Link>}
-                    <div className="editorial-step-nav">
-                      <StepRail current={current} completedSteps={validation.error?.step ?? 3} onGoTo={setCurrent} />
-                    </div>
+                    {editing && <Link className="inline-block pb-4 text-sm font-semibold text-white underline" to={returnTo}>{t("cancel")}</Link>}
+                  </div>
+                  <div className="editorial-step-nav">
+                    <StepRail current={current} completedSteps={validation.error?.step ?? 3} onGoTo={setCurrent} />
                   </div>
 
                   {showValidation && validation.error?.step === current && (
