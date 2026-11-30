@@ -61,6 +61,16 @@ function RequireAuth() {
   return isAuthenticated() ? <Outlet /> : <Navigate to="/" replace />;
 }
 
+function CustomerFamilyRoute() {
+  const { pathname, search, hash, state } = useLocation();
+  const customerPath = pathname.replace(/^\/avicore(?=\/)/i, "");
+  const target = getAuth()?.product_family === "avicore" ? `/avicore${customerPath}` : customerPath;
+  if (target !== pathname) {
+    return <Navigate replace to={{ pathname: target, search, hash }} state={state} />;
+  }
+  return <Outlet />;
+}
+
 function RootLayout() {
   const { pathname } = useLocation();
   const content = <><IconSprite /><Outlet /><AccountChangedDialog /></>;
@@ -72,17 +82,19 @@ const router = createHashRouter([{
   element: <RootLayout />,
   children: [
     { path: "/", element: <Landing /> },
-    { path: "/signin", element: <Landing key="standard" directSignIn /> },
-    { path: "/avicore/signin", element: <Landing key="avicore" directSignIn family="avicore" /> },
+    { path: "/signin", element: <Landing directSignIn /> },
+    { path: "/avicore/signin", element: <Navigate to="/signin" replace /> },
     { element: <RequireAuth />, children: [
-    { path: "/customer", element: <CustomerForm /> },
-    { path: "/customer/edit/:farmId", element: <FarmEditPage /> },
+      { element: <CustomerFamilyRoute />, children: [
+        { path: "/customer", element: <CustomerForm /> },
+        { path: "/customer/edit/:farmId", element: <FarmEditPage /> },
+        { path: "/home", element: <Home /> },
+        { path: "/home/house/:index", element: <Navigate to="/home" replace /> },
+        { path: "/home/farm", element: <Navigate to="/home" replace /> },
+        { path: "/account", element: <AccountPage /> },
+      ].flatMap((route) => [route, { ...route, path: `/avicore${route.path}` }]) },
     { path: "/admin", element: <AdminPage /> },
     { path: "/admin/farms/:farmId/edit", element: <FarmEditPage isAdmin /> },
-    { path: "/home", element: <Home /> },
-    { path: "/home/house/:index", element: <Navigate to="/home" replace /> },
-    { path: "/home/farm", element: <Navigate to="/home" replace /> },
-    { path: "/account", element: <AccountPage /> },
     ] },
     { path: "*", element: null },
   ],

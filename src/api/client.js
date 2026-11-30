@@ -166,9 +166,9 @@ export function checkAccessKey(accessKey) {
 // isAdmin: true -> ยิง /api/signin/admin (cmd="admin", backend เช็ค is_superuser/is_staff เพิ่ม)
 // username ใน request รับได้ทั้งชื่อผู้ใช้และอีเมล
 // และตั้ง cookie httpOnly ชื่อ refresh_token มาด้วย (ใช้กับ /api/refresh)
-export function signIn({ username, password, captcha_token, product_family, isAdmin = false }) {
+export function signIn({ username, password, captcha_token, isAdmin = false }) {
   const path = isAdmin ? "/signin/admin" : "/signin";
-  return api.post(path, { username, password, captcha_token, product_family }).then((res) => res.data);
+  return api.post(path, { username, password, captcha_token }).then((res) => res.data);
 }
 
 /* ---------- Sign up (พร้อม Cloudflare Turnstile + Access Key) ---------- */
