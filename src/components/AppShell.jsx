@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import Icon from "./Icon";
 import Modal from "./Modal";
 import { useLanguage } from "../i18n.jsx";
+import aviCoreLogo from "../assets/images/avicore-logo.png";
 import siamLogo from "../assets/images/siam-water-flame-logo.png";
 import engFlag from "../assets/icon/ENG.png";
 import thaFlag from "../assets/icon/THA.png";
@@ -77,6 +78,7 @@ function SidebarContent({ active, onNavigate, onSignOutClick, extra, collapsed, 
   const { t } = useLanguage();
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const aviCoreHome = /^\/avicore\/home\/?$/i.test(pathname);
   // เติมเมนูเสริมต่อจาก Home เฉพาะตอนที่หน้านั้นส่ง extraNavItem เข้ามา (เช่น Register, Detail)
   const homeItems = homeTo ? NAV_ITEMS.map((item) => ({ ...item, to: homeTo })) : NAV_ITEMS;
   const navItems = extraNavItem ? [...homeItems, extraNavItem] : homeItems;
@@ -90,7 +92,12 @@ function SidebarContent({ active, onNavigate, onSignOutClick, extra, collapsed, 
   return (
     <div className="flex h-full flex-col">
       <div className={collapsed ? "pb-2 pt-6" : "px-5 pb-5 pt-6"}>
-        {!collapsed && (
+        {aviCoreHome ? (
+          <div className={`flex items-center gap-3 ${collapsed ? "justify-center" : ""}`}>
+            <img src={aviCoreLogo} alt={collapsed ? "AviCore" : ""} width={48} height={48} className="h-12 w-12 rounded-lg" />
+            {!collapsed && <span className="text-base font-semibold text-white">AviCore</span>}
+          </div>
+        ) : !collapsed && (
           <div className="rounded-2xl bg-white p-3">
             <img src={siamLogo} alt="Siam Water Flame" className="h-auto w-full object-contain" />
           </div>
