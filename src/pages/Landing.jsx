@@ -236,8 +236,9 @@ export default function Landing({ directSignIn = false }) {
       if (!EMAIL_PATTERN.test(email.trim()) || email.trim().length > 150) {
         nextFieldErrors.email = t("signupEmailInvalid");
       }
-    } else if (!username.trim()) {
-      nextFieldErrors.username = t("loginIdentifierRequired");
+    } else if (!username.trim() || !password.trim()) {
+      setError(t("invalidCredentials"));
+      return;
     }
     if (!password.trim()) nextFieldErrors.password = t("authPasswordRequired");
     if (Object.keys(nextFieldErrors).length > 0) {
@@ -310,6 +311,8 @@ export default function Landing({ directSignIn = false }) {
           const retryAfter = Number(err.response.headers?.["retry-after"]);
           const seconds = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.ceil(retryAfter) : 300;
           setLoginRetryAt(Date.now() + seconds * 1000);
+        } else if (err?.response?.status === 401 || err?.response?.data?.code === "invalid_credentials") {
+          setError(t("invalidCredentials"));
         } else if (!err?.response && err?.isAxiosError) {
           setLoginConnectionError(true);
         } else {
@@ -1322,7 +1325,7 @@ export default function Landing({ directSignIn = false }) {
                           <CaptchaField ref={captchaRef} onVerifiedChange={setCaptchaVerified} />
                         </div>
                         {error && (
-                          <p className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-center text-sm font-medium text-red-600">{error}</p>
+                          <p role="alert" className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-center text-sm font-medium text-red-600">{error}</p>
                         )}
                         {authMode === "Sign In" && loginRetryAt > 0 && (
                           <p role="status" className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-center text-sm font-medium text-red-600">
