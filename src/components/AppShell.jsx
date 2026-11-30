@@ -78,7 +78,7 @@ function SidebarContent({ active, onNavigate, onSignOutClick, extra, collapsed, 
   const { t } = useLanguage();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const aviCoreHome = /^\/avicore\/home\/?$/i.test(pathname);
+  const isAviCore = pathname.toLowerCase().startsWith("/avicore/");
   // เติมเมนูเสริมต่อจาก Home เฉพาะตอนที่หน้านั้นส่ง extraNavItem เข้ามา (เช่น Register, Detail)
   const homeItems = homeTo ? NAV_ITEMS.map((item) => ({ ...item, to: homeTo })) : NAV_ITEMS;
   const navItems = extraNavItem ? [...homeItems, extraNavItem] : homeItems;
@@ -92,7 +92,7 @@ function SidebarContent({ active, onNavigate, onSignOutClick, extra, collapsed, 
   return (
     <div className="flex h-full flex-col">
       <div className={collapsed ? "pb-2 pt-6" : "px-5 pb-5 pt-6"}>
-        {aviCoreHome ? (
+        {isAviCore ? (
           <div className={`flex items-center gap-3 ${collapsed ? "justify-center" : ""}`}>
             <img src={aviCoreLogo} alt={collapsed ? "AviCore" : ""} width={48} height={48} className="h-12 w-12 rounded-lg" />
             {!collapsed && <span className="text-base font-semibold text-white">AviCore</span>}
