@@ -203,7 +203,7 @@ function FarmEditLoader({ farmId, isAdmin }) {
     return (
       <>
         <AppShellStyles />
-        <div className="flex h-screen overflow-hidden bg-gradient-to-b from-[#eef3f9] to-[#e6edf6]">
+        <div className="flex h-screen overflow-hidden bg-gradient-to-b from-[var(--page-top)] to-[var(--page-bottom)]">
           <SidebarNav
             active="home"
             homeTo={returnTo}

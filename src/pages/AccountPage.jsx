@@ -44,7 +44,7 @@ export default function AccountPage() {
   return (
     <>
       <AppShellStyles />
-      <div className="flex h-screen overflow-hidden bg-gradient-to-b from-[#eef3f9] to-[#e6edf6]">
+      <div className="flex h-screen overflow-hidden bg-gradient-to-b from-[var(--page-top)] to-[var(--page-bottom)]">
         <IconSprite />
 
         <SidebarNav
@@ -87,8 +87,8 @@ export default function AccountPage() {
                   <p className="mt-1 text-[13.5px] text-ink-soft">{t("accountSubtitle")}</p>
                 </div>
 
-                <div className="app-card-enter app-soft-card overflow-hidden rounded-2xl border border-line bg-white hover:border-[#c9dcee] hover:shadow-[0_16px_32px_rgba(15,23,42,0.06)]">
-                  <div className="flex items-center gap-4 border-b border-line bg-gradient-to-br from-[#0C447C] via-[#0A3A69] to-[#042C53] px-6 py-6 sm:px-8">
+                <div className="app-card-enter app-soft-card overflow-hidden rounded-2xl border border-line bg-white hover:border-line-strong hover:shadow-[0_16px_32px_rgba(15,23,42,0.06)]">
+                  <div className="flex items-center gap-4 border-b border-line bg-gradient-to-br from-brand-dark via-[var(--sidebar-raised)] to-[var(--sidebar)] px-6 py-6 sm:px-8">
                     <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white/15 text-xl font-bold text-white ring-2 ring-white/30">
                       {avatarInitial}
                     </div>

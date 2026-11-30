@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { checkAuthSession, getAuth, hasExpiredSession, isAuthenticated } from "./api/auth";
 import { LanguageProvider, useLanguage } from "./i18n.jsx";
 import { createHashRouter, Navigate, Outlet, RouterProvider, useLocation, useNavigate } from "react-router-dom";
@@ -73,6 +73,12 @@ function CustomerFamilyRoute() {
 
 function RootLayout() {
   const { pathname } = useLocation();
+  const isAviCore = pathname.toLowerCase().startsWith("/avicore/");
+  useLayoutEffect(() => {
+    if (!isAviCore) return;
+    document.documentElement.dataset.theme = "avicore";
+    return () => { delete document.documentElement.dataset.theme; };
+  }, [isAviCore]);
   const content = <><IconSprite /><Outlet /><AccountChangedDialog /></>;
   const adminPage = pathname.startsWith("/admin") || (pathname === "/account" && getAuth()?.is_admin);
   return adminPage ? <LanguageProvider fixedLang="en">{content}</LanguageProvider> : content;

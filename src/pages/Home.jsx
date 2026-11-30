@@ -29,7 +29,7 @@ const FARM_ICON_TEXT_PATTERN = /^[A-Za-z0-9]{1,3}$/;
 
 const STATUS_TONE = {
   approved: { tint: "#e4f6ee", solid: "#1f8a5c", label: "statusApproved" },
-  edited: { tint: "#e6f1fb", solid: "#185fa5", label: "statusEdited" },
+  edited: { tint: "var(--brand-tint)", solid: "var(--brand)", label: "statusEdited" },
   pending: { tint: "#fbf2de", solid: "#b5820a", label: "statusPending" },
   rejected: { tint: "#fbeae8", solid: "#b23a2e", label: "statusRejected" },
 };
@@ -43,7 +43,7 @@ function DashboardStatCard({ icon, label, value, accent, tint }) {
       <div className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-lg" style={{ background: tint, color: accent }}>
         <Icon name={icon} style={{ fontSize: 16 }} />
       </div>
-      <div className="text-[22px] font-bold leading-none text-[#16233D]">{value}</div>
+      <div className="text-[22px] font-bold leading-none text-ink">{value}</div>
       <div className="mt-1 text-[11px] font-medium text-slate-500">{label}</div>
     </div>
   );
@@ -72,7 +72,7 @@ function DashboardFarmCard({ farm, countryName, onOpenFarm, onOpenIconPicker }) 
             event.stopPropagation();
             onOpenIconPicker(farm);
           }}
-          className="relative z-20 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#E6F1FB] text-[#185FA5] transition-colors hover:bg-[#D6E8F8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#185FA5]"
+          className="relative z-20 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand transition-colors hover:bg-[var(--brand-hover-tint)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           {farm.icon_id === CUSTOM_FARM_ICON_ID && farm.icon_text ? (
             <span className="font-mono text-sm font-bold">{farm.icon_text}</span>
@@ -82,13 +82,13 @@ function DashboardFarmCard({ farm, countryName, onOpenFarm, onOpenIconPicker }) 
         </button>
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
-            <h3 className="truncate text-[14.5px] font-bold leading-tight text-[#16233D]">{farm.farm_name}</h3>
+            <h3 className="truncate text-[14.5px] font-bold leading-tight text-ink">{farm.farm_name}</h3>
             <span className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: tone.tint, color: tone.solid }}>
               {t(tone.label)}
             </span>
           </div>
           <div className="mt-1 flex items-center gap-1 text-[11.5px] text-slate-500">
-            <Icon name="home" style={{ fontSize: 10 }} className="shrink-0 text-[#185FA5]" />
+            <Icon name="home" style={{ fontSize: 10 }} className="shrink-0 text-brand" />
             <span className="truncate">
               {[farm.province, countryName].filter(Boolean).join(", ")}
             </span>
@@ -97,22 +97,22 @@ function DashboardFarmCard({ farm, countryName, onOpenFarm, onOpenIconPicker }) 
       </div>
 
       <div className="mt-3">
-        <span className="rounded-full bg-[#E6F1FB] px-2 py-0.5 text-[10.5px] font-semibold text-[#0C447C]">
+        <span className="rounded-full bg-brand-tint px-2 py-0.5 text-[10.5px] font-semibold text-brand-dark">
           {PLATFORM_LABEL[farm.platform] || farm.platform}
         </span>
       </div>
 
       <div className="mt-3 grid grid-cols-3 gap-1 border-t border-slate-100 pt-3 text-center">
         <div>
-          <div className="text-[15px] font-bold leading-none text-[#16233D]">{farm.house_count}</div>
+          <div className="text-[15px] font-bold leading-none text-ink">{farm.house_count}</div>
           <div className="mt-1 text-[10px] text-slate-500">{t("homeHouses")}</div>
         </div>
         <div>
-          <div className="text-[15px] font-bold leading-none text-[#16233D]">{deviceCount}</div>
+          <div className="text-[15px] font-bold leading-none text-ink">{deviceCount}</div>
           <div className="mt-1 text-[10px] text-slate-500">{t("homeDevices")}</div>
         </div>
         <div>
-          <div className="text-[15px] font-bold leading-none text-[#16233D]">{userCount}</div>
+          <div className="text-[15px] font-bold leading-none text-ink">{userCount}</div>
           <div className="mt-1 text-[10px] text-slate-500">{t("homeUsers")}</div>
         </div>
       </div>
@@ -178,7 +178,7 @@ function FarmIconPicker({ farm, onClose, onSaved }) {
             aria-pressed={id === (farm.icon_id ?? 0)}
             disabled={saving}
             onClick={() => pickIcon(id)}
-            className="flex min-w-0 flex-col items-center gap-2 rounded-lg border border-slate-200 px-1 py-3 text-sm text-[#185FA5] hover:bg-[#E6F1FB] aria-pressed:border-[#185FA5] aria-pressed:bg-[#E6F1FB] disabled:opacity-60"
+            className="flex min-w-0 flex-col items-center gap-2 rounded-lg border border-slate-200 px-1 py-3 text-sm text-brand hover:bg-brand-tint aria-pressed:border-brand aria-pressed:bg-brand-tint disabled:opacity-60"
           >
             <Icon name={name} style={{ fontSize: 24 }} />
             {t(label)}
@@ -338,7 +338,7 @@ export default function Home() {
         {statusMenuOpen && (
           <>
             <div className="fixed inset-0 z-10" onClick={() => setStatusMenuOpen(false)} />
-            <div className="absolute left-0 top-full z-20 mt-1 w-full overflow-hidden rounded-xl border border-white/10 bg-[#0A3A69] p-1.5 shadow-[0_16px_32px_rgba(0,0,0,0.35)]">
+            <div className="absolute left-0 top-full z-20 mt-1 w-full overflow-hidden rounded-xl border border-white/10 bg-[var(--sidebar-raised)] p-1.5 shadow-[0_16px_32px_rgba(0,0,0,0.35)]">
               {STATUS_FILTER_OPTIONS.map((status) => (
                 <button
                   key={status}
@@ -348,7 +348,7 @@ export default function Home() {
                     setStatusMenuOpen(false);
                   }}
                   className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold transition-all duration-150 ${
-                    statusFilter === status ? "bg-[#185FA5] text-white" : "text-white/70 hover:bg-white/10 hover:text-white"
+                    statusFilter === status ? "bg-brand text-white" : "text-white/70 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <span className="flex-1 truncate">{statusLabel(status)}</span>
@@ -363,7 +363,7 @@ export default function Home() {
       <button
         type="button"
         onClick={() => navigate("/customer")}
-        className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-2.5 text-[13px] font-semibold text-[#0C447C] transition duration-150 hover:bg-slate-100"
+        className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-2.5 text-[13px] font-semibold text-brand-dark transition duration-150 hover:bg-slate-100"
       >
         <Icon name="plus" style={{ fontSize: 13 }} />
         {t("newRegister")}
@@ -378,19 +378,19 @@ export default function Home() {
         .sidebar-input { transition: background-color 150ms ease, box-shadow 150ms ease, border-color 150ms ease; }
         .sidebar-input:focus { outline: none; background: rgba(255,255,255,0.1) !important; border-color: rgba(255,255,255,0.25) !important; box-shadow: 0 0 0 3px rgba(255,255,255,0.08); }
         .dash-stat-card { transition: transform 200ms cubic-bezier(0.16,1,0.3,1), box-shadow 200ms ease, border-color 200ms ease; }
-        .dash-stat-card:hover { transform: translateY(-2px); box-shadow: 0 14px 26px rgba(15,23,42,0.09); border-color: #b9d3ea; }
+        .dash-stat-card:hover { transform: translateY(-2px); box-shadow: 0 14px 26px rgba(15,23,42,0.09); border-color: var(--card-hover-line); }
         .dash-card { transition: transform 200ms cubic-bezier(0.16,1,0.3,1), box-shadow 200ms ease, border-color 200ms ease; }
-        .dash-card:hover { transform: translateY(-2px); border-color: #b9d3ea; box-shadow: 0 14px 26px rgba(15,23,42,0.09); }
+        .dash-card:hover { transform: translateY(-2px); border-color: var(--card-hover-line); box-shadow: 0 14px 26px rgba(15,23,42,0.09); }
         .dashboard-enter { animation: dashboardEnter 320ms cubic-bezier(0.16,1,0.3,1) both; }
         @keyframes dashboardEnter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        .dash-scroll { scrollbar-width: thin; scrollbar-color: #c7d6e5 transparent; }
+        .dash-scroll { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
         .dash-scroll::-webkit-scrollbar { width: 6px; }
         .dash-scroll::-webkit-scrollbar-track { background: transparent; }
-        .dash-scroll::-webkit-scrollbar-thumb { background: #c7d6e5; border-radius: 999px; }
-        .dash-scroll::-webkit-scrollbar-thumb:hover { background: #9db8d3; }
+        .dash-scroll::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
+        .dash-scroll::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
       `}</style>
 
-      <div className="flex h-screen overflow-hidden bg-gradient-to-b from-[#eef3f9] to-[#e6edf6]">
+      <div className="flex h-screen overflow-hidden bg-gradient-to-b from-[var(--page-top)] to-[var(--page-bottom)]">
         <IconSprite />
 
         <SidebarNav
@@ -431,7 +431,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => navigate("/customer")}
-                  className="mt-4 rounded-lg bg-[#185FA5] px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-[#0C447C]"
+                  className="mt-4 rounded-lg bg-brand px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-brand-dark"
                 >
                   {t("newRegister")}
                 </button>
@@ -447,7 +447,7 @@ export default function Home() {
                 <div className="mb-5 shrink-0">
                   <h2 className="mb-3 text-[12px] font-bold uppercase tracking-[0.08em] text-slate-500">{t("homeOverview")}</h2>
                   <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
-                    <DashboardStatCard icon="building-warehouse" label={t("homeTotalFarms")} value={farms.length} accent="#185FA5" tint="#E6F1FB" />
+                    <DashboardStatCard icon="building-warehouse" label={t("homeTotalFarms")} value={farms.length} accent="var(--brand)" tint="var(--brand-tint)" />
                     <DashboardStatCard icon="barn" label={t("homeTotalHouses")} value={totalHouses} accent="#0f8a7e" tint="#e6f7f5" />
                     <DashboardStatCard icon="router" label={t("homeTotalDevices")} value={totalDevices} accent="#7c5cd6" tint="#f1eefb" />
                     <DashboardStatCard icon="shield-check" label={t("homeTotalUsers")} value={totalUsers} accent="#b5820a" tint="#fbf2de" />

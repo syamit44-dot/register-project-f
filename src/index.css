@@ -18,8 +18,46 @@
   --amber-tint: #fbf2de;
   --good: #1f8a5c;
   --good-tint: #e4f6ee;
+  --sidebar: #042c53;
+  --sidebar-raised: #0a3a69;
+  --sidebar-edge: #12416d;
+  --nav-active: #0c4a82;
+  --nav-text: #ffffff;
+  --nav-icon: #185fa5;
+  --nav-marker: #7dd3aa;
+  --page-top: #eef3f9;
+  --page-bottom: #e6edf6;
+  --brand-hover-tint: #d6e8f8;
+  --card-hover-line: #b9d3ea;
+  --scroll-thumb: #c7d6e5;
+  --scroll-thumb-hover: #9db8d3;
   --radius-card: 12px;
   --radius-control: 12px;
+}
+
+:root[data-theme="avicore"] {
+  --sidebar: #0e1b24;
+  --sidebar-raised: #1a2932;
+  --sidebar-edge: #263943;
+  --nav-active: #2196f3;
+  --nav-text: #0e1b24;
+  --nav-icon: #2196f3;
+  --nav-marker: #2196f3;
+  --page-top: #f0f5f7;
+  --page-bottom: #e3ecef;
+  --brand-hover-tint: #c9eaff;
+  --card-hover-line: #a6ccdf;
+  --scroll-thumb: #bfd1d8;
+  --scroll-thumb-hover: #8aa6b3;
+  --brand: #076fa8;
+  --brand-dark: #122a37;
+  --brand-tint: #e1f3ff;
+  --ink: #10212b;
+  --ink-soft: #526773;
+  --mist: #f4f8fa;
+  --line: #d6e3e8;
+  --line-strong: #a8bdc7;
+  accent-color: var(--brand);
 }
 
 html,
@@ -174,11 +212,11 @@ button {
 
 /* ===== Editorial registration form ===== */
 .editorial-page {
-  background: linear-gradient(180deg, #eef3f9 0%, #e6edf6 100%);
+  background: linear-gradient(180deg, var(--page-top) 0%, var(--page-bottom) 100%);
 }
 .editorial-content { position: relative; }
 .editorial-header {
-  background: #0c447c;
+  background: var(--brand-dark);
 }
 .editorial-header .editorial-step-nav {
   margin: 0 -32px -28px;

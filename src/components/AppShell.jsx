@@ -47,7 +47,7 @@ export function AppShellStyles() {
         transition: transform 240ms cubic-bezier(0.22,1,0.36,1), box-shadow 240ms ease, border-color 240ms ease;
       }
       .sidebar-collapse-transition {
-        --sidebar-background: #042C53;
+        --sidebar-background: var(--sidebar);
         background-color: var(--sidebar-background);
         transition: width 280ms cubic-bezier(0.16, 1, 0.3, 1);
       }
@@ -56,7 +56,7 @@ export function AppShellStyles() {
         position: absolute;
         inset: 0 0 0 auto;
         width: 11px;
-        background: linear-gradient(90deg, var(--sidebar-background), #12416D);
+        background: linear-gradient(90deg, var(--sidebar-background), var(--sidebar-edge));
         clip-path: path("M0 0 C0 13 11 12 11 27 V93 C11 108 0 107 0 120 Z");
         pointer-events: none;
       }
@@ -109,12 +109,12 @@ function SidebarContent({ active, onNavigate, onSignOutClick, extra, collapsed, 
               title={collapsed ? label : undefined}
               className={`app-nav-item relative flex w-full items-center overflow-hidden rounded-xl py-2.5 text-left text-[14px] font-medium ${
                 collapsed ? "justify-center px-0" : "gap-3 px-3"
-              } ${isActive ? "bg-[#0C4A82] text-white shadow-[0_6px_16px_rgba(0,0,0,0.18)]" : "text-white/70 hover:bg-white/5 hover:text-white"}`}
+              } ${isActive ? "bg-[var(--nav-active)] text-[color:var(--nav-text)] shadow-[0_6px_16px_rgba(0,0,0,0.18)]" : "text-white/70 hover:bg-white/5 hover:text-white"}`}
             >
-              {isActive && !collapsed && <span className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-[#7DD3AA]" />}
+              {isActive && !collapsed && <span className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-[var(--nav-marker)]" />}
               <span
                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition duration-200 ${
-                  isActive ? "bg-[#185FA5] text-white" : "bg-white/10 text-white/70"
+                  isActive ? "bg-[var(--nav-icon)] text-[color:var(--nav-text)]" : "bg-white/10 text-white/70"
                 }`}
               >
                 <Icon name={item.icon} style={{ fontSize: 16 }} />
@@ -140,11 +140,11 @@ function SidebarContent({ active, onNavigate, onSignOutClick, extra, collapsed, 
           title={collapsed ? t("navAccount") : undefined}
           className={`flex w-full items-center rounded-xl py-2.5 text-left text-[14px] font-medium transition duration-200 ${
             collapsed ? "justify-center px-0" : "gap-3 px-3"
-          } ${active === "account" ? "bg-[#0C4A82] text-white" : "text-white/70 hover:bg-white/5 hover:text-white"}`}
+          } ${active === "account" ? "bg-[var(--nav-active)] text-[color:var(--nav-text)]" : "text-white/70 hover:bg-white/5 hover:text-white"}`}
         >
           <span
             className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition duration-200 ${
-              active === "account" ? "bg-[#185FA5] text-white" : "bg-white/10"
+              active === "account" ? "bg-[var(--nav-icon)] text-[color:var(--nav-text)]" : "bg-white/10"
             }`}
           >
             <Icon name="user" style={{ fontSize: 16 }} />
@@ -200,7 +200,7 @@ export function SidebarNav({ active = "home", mobileOpen, onClose, onSignOutClic
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/5 blur-3xl" />
-          <div className="absolute -bottom-24 -left-10 h-56 w-56 rounded-full bg-[#185FA5]/20 blur-3xl" />
+          <div className="absolute -bottom-24 -left-10 h-56 w-56 rounded-full bg-brand opacity-20 blur-3xl" />
         </div>
         <SidebarContent active={active} onSignOutClick={onSignOutClick} extra={extra} collapsed={collapsed} extraNavItem={extraNavItem} homeTo={homeTo} />
 
@@ -224,7 +224,7 @@ export function SidebarNav({ active = "home", mobileOpen, onClose, onSignOutClic
       {mobileOpen && (
         <div className="fixed inset-0 z-40 md:hidden">
           <div className="absolute inset-0 bg-slate-900/40" onClick={onClose} />
-          <div className={`relative flex h-full ${width} flex-col overflow-hidden bg-[#042C53] shadow-xl`}>
+          <div className={`relative flex h-full ${width} flex-col overflow-hidden bg-[var(--sidebar)] shadow-xl`}>
             <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/5 blur-3xl" />
             <button
               type="button"
@@ -276,7 +276,7 @@ export function LanguageSwitcher({ dark = false, collapsed = false }) {
           <>
             <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
             <div
-              className={`absolute z-20 overflow-hidden rounded-xl border border-white/10 bg-[#0A3A69] p-1.5 shadow-[0_16px_32px_rgba(0,0,0,0.35)] ${
+              className={`absolute z-20 overflow-hidden rounded-xl border border-white/10 bg-[var(--sidebar-raised)] p-1.5 shadow-[0_16px_32px_rgba(0,0,0,0.35)] ${
                 collapsed ? "left-full top-0 ml-2 w-44" : "left-0 top-full mt-1 w-full"
               }`}
             >
@@ -289,7 +289,7 @@ export function LanguageSwitcher({ dark = false, collapsed = false }) {
                     setOpen(false);
                   }}
                   className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold transition-all duration-150 ${
-                    lang === o.lang ? "bg-[#185FA5] text-white" : "text-white/70 hover:bg-white/10 hover:text-white"
+                    lang === o.lang ? "bg-brand text-white" : "text-white/70 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <img src={o.image} alt={o.code} className="h-5 w-5 rounded-full object-cover" />
@@ -334,7 +334,7 @@ export function LanguageSwitcher({ dark = false, collapsed = false }) {
                   setOpen(false);
                 }}
                 className={`flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-xs font-semibold transition-all duration-150 ${
-                  lang === o.lang ? "bg-blue-700 text-white" : "text-slate-600 hover:bg-slate-100"
+                  lang === o.lang ? "bg-brand text-white" : "text-slate-600 hover:bg-slate-100"
                 }`}
               >
                 <img src={o.image} alt={o.code} className="h-5 w-5 rounded-full object-cover" />

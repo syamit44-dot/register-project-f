@@ -1262,7 +1262,7 @@ export default function Landing({ directSignIn = false }) {
                           )}
                         </div>
                         <div className="mb-4">
-                          {authMode === "Sign Up" && <div className="mb-4"><SearchableSelect label={t("productFamily")} required value={productFamily}
+                          {authMode === "Sign Up" && <div className="mb-4"><SearchableSelect label={t("productType")} required value={productFamily}
                             options={[{ value: "standard", label: "Standard" }, { value: "avicore", label: "AviCore" }]}
                             onChange={({ value }) => setProductFamily(value)} /></div>}
                           <label className="mb-1.5 block text-[15px] font-medium text-gray-600">{t("password")}<span className="ml-0.5 text-red-700">*</span></label>
