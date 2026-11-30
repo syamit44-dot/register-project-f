@@ -263,7 +263,7 @@ function EquipmentSerialField({ disabled, value, onChange, showError, smartlink 
   );
 }
 
-export default function Step2DeviceInfo({ active, data, onChange, editor, onEditorChange }) {
+export default function Step2DeviceInfo({ productFamily, active, data, onChange, editor, onEditorChange }) {
   const { t } = useLanguage();
   const editingIndex = editor?.index ?? null;
   const draft = editor?.draft ?? null;
@@ -284,7 +284,7 @@ export default function Step2DeviceInfo({ active, data, onChange, editor, onEdit
     setCatalogState("loading");
     if (!active) return;
     const controller = new AbortController();
-    fetchEquipmentModels(controller.signal).then((models) => {
+    fetchEquipmentModels(controller.signal, productFamily).then((models) => {
       if (controller.signal.aborted) return;
       setEquipmentModels(models);
       setCatalogState("ready");
@@ -293,7 +293,7 @@ export default function Step2DeviceInfo({ active, data, onChange, editor, onEdit
       setCatalogState(isEquipmentCatalogAuthError(error) ? "auth-error" : "error");
     });
     return () => controller.abort();
-  }, [active, catalogAttempt]);
+  }, [active, catalogAttempt, productFamily]);
 
   function retryCatalog() {
     setCatalogAttempt((attempt) => attempt + 1);
@@ -713,7 +713,7 @@ export default function Step2DeviceInfo({ active, data, onChange, editor, onEdit
                       <div className="flex-1">
                         <div className="flex flex-col gap-3 sm:flex-row">
                           <div className="min-w-0 flex-1">
-                            {renderModelSelect("CONTROLLER", selectedModel, draft.device_models[0]?.model_name ?? modelData[selectedModel]?.name ?? selectedModel, (option) => selectEquipment("device_models", "model", option))}
+                            {renderModelSelect(productFamily === "avicore" ? "AVICORE" : "CONTROLLER", selectedModel, draft.device_models[0]?.model_name ?? modelData[selectedModel]?.name ?? selectedModel, (option) => selectEquipment("device_models", "model", option))}
                           </div>
                           {!isBulkEditing && (
                             <EquipmentSerialField

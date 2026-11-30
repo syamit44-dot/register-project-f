@@ -50,8 +50,8 @@ window.addEventListener("storage", (event) => {
   }
 });
 
-export function saveAuth({ username, email, token, first_name, last_name, account_type = "customer", is_admin = false }) {
-  const data = { username, email, token, first_name, last_name, account_type, is_admin, expiresAt: decodeJwtExpiry(token) };
+export function saveAuth({ username, email, token, first_name, last_name, account_type = "customer", product_family = "standard", is_admin = false }) {
+  const data = { username, email, token, first_name, last_name, account_type, product_family, is_admin, expiresAt: decodeJwtExpiry(token) };
   if (!checkAuthSession()) throw new Error("The account changed in another tab.");
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   tabAccount = accountKey(data);

@@ -72,6 +72,8 @@ const router = createHashRouter([{
   element: <RootLayout />,
   children: [
     { path: "/", element: <Landing /> },
+    { path: "/signin", element: <Landing key="standard" directSignIn /> },
+    { path: "/avicore/signin", element: <Landing key="avicore" directSignIn family="avicore" /> },
     { element: <RequireAuth />, children: [
     { path: "/customer", element: <CustomerForm /> },
     { path: "/customer/edit/:farmId", element: <FarmEditPage /> },

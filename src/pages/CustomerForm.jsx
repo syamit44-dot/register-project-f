@@ -187,9 +187,9 @@ function FarmEditLoader({ farmId, isAdmin }) {
           if (!controller.signal.aborted) setError("farmEditApproved");
           return;
         }
-        const catalog = await fetchEquipmentModels(controller.signal);
+        const catalog = await fetchEquipmentModels(controller.signal, record.farm.product_family);
         if (!controller.signal.aborted) {
-          setRegistration({ data: registrationFormData(record, catalog), isDealer: record.farm.user?.account_type === "dealer" });
+          setRegistration({ data: registrationFormData(record, catalog), productFamily: record.farm.product_family, isDealer: record.farm.user?.account_type === "dealer" });
         }
       } catch {
         if (!controller.signal.aborted) setError("farmEditLoadError");
@@ -247,10 +247,10 @@ function FarmEditLoader({ farmId, isAdmin }) {
       </>
     );
   }
-  return <CustomerForm initialValues={registration.data} isDealer={registration.isDealer} isAdmin={isAdmin} />;
+  return <CustomerForm initialValues={registration.data} productFamily={registration.productFamily} isDealer={registration.isDealer} isAdmin={isAdmin} />;
 }
 
-export default function CustomerForm({ initialValues = initialData, isDealer = getAuth()?.account_type === "dealer", isAdmin = false }) {
+export default function CustomerForm({ initialValues = initialData, productFamily = getAuth()?.product_family ?? "standard", isDealer = getAuth()?.account_type === "dealer", isAdmin = false }) {
   const navigate = useNavigate();
   const { t } = useLanguage();
   const editing = Boolean(initialValues.id);
@@ -475,7 +475,7 @@ export default function CustomerForm({ initialValues = initialData, isDealer = g
                   </div>
 
                   <div className={`${current === 1 ? "block" : "hidden"}`}>
-                    <Step2DeviceInfo active={current === 1} data={data} onChange={setData} editor={editor?.type === "equipment" ? editor : null} onEditorChange={setEditor} />
+                    <Step2DeviceInfo productFamily={productFamily} active={current === 1} data={data} onChange={setData} editor={editor?.type === "equipment" ? editor : null} onEditorChange={setEditor} />
                     <StepFooter onBack={back} onNext={next} nextLabel={t("next")} />
                   </div>
 

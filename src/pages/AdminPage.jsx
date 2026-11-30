@@ -192,6 +192,7 @@ export default function AdminPage() {
     return () => { active = false; };
   }, []);
   const [search, setSearch] = useState("");
+  const [family, setFamily] = useState("");
   const [selectedStatuses, setSelectedStatuses] = useState([]);
   const [selectedPlatforms, setSelectedPlatforms] = useState([]);
   const [filterMenuOpen, setFilterMenuOpen] = useState(false);
@@ -222,11 +223,11 @@ export default function AdminPage() {
       const s = r.status === "pushed" ? "approved" : r.status;
       const matchesStatus = selectedStatuses.length === 0 || selectedStatuses.includes(s);
       const matchesPlatform = matchesFarmPlatforms(r.platforms, selectedPlatforms);
-      return matchesSearch && matchesStatus && matchesPlatform;
+      return (!family || r.product_family === family) && matchesSearch && matchesStatus && matchesPlatform;
     });
-  }, [rows, search, selectedStatuses, selectedPlatforms]);
+  }, [rows, search, family, selectedStatuses, selectedPlatforms]);
 
-  const activeFilterCount = selectedStatuses.length + selectedPlatforms.length;
+  const activeFilterCount = selectedStatuses.length + selectedPlatforms.length + Number(Boolean(family));
 
   function toggleStatusFilter(key) {
     setSelectedStatuses((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
@@ -237,6 +238,7 @@ export default function AdminPage() {
   }
 
   function clearFilters() {
+    setFamily("");
     setSelectedStatuses([]);
     setSelectedPlatforms([]);
   }
@@ -489,6 +491,11 @@ export default function AdminPage() {
                           )}
                         </div>
 
+                        <label className="mt-3 block text-sm">Product Family
+                          <select className="mt-1 w-full rounded border p-2" value={family} onChange={(event) => setFamily(event.target.value)}>
+                            <option value="">All</option><option value="standard">Standard</option><option value="avicore">AviCore</option>
+                          </select>
+                        </label>
                         <div className="mt-2.5 border-t border-slate-100 pt-2.5">
                           <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400">
                             {t("colStatus")}

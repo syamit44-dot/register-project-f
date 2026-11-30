@@ -166,17 +166,17 @@ export function checkAccessKey(accessKey) {
 // isAdmin: true -> ยิง /api/signin/admin (cmd="admin", backend เช็ค is_superuser/is_staff เพิ่ม)
 // username ใน request รับได้ทั้งชื่อผู้ใช้และอีเมล
 // และตั้ง cookie httpOnly ชื่อ refresh_token มาด้วย (ใช้กับ /api/refresh)
-export function signIn({ username, password, captcha_token, isAdmin = false }) {
+export function signIn({ username, password, captcha_token, product_family, isAdmin = false }) {
   const path = isAdmin ? "/signin/admin" : "/signin";
-  return api.post(path, { username, password, captcha_token }).then((res) => res.data);
+  return api.post(path, { username, password, captcha_token, product_family }).then((res) => res.data);
 }
 
 /* ---------- Sign up (พร้อม Cloudflare Turnstile + Access Key) ---------- */
 
 // ยิงไปที่ Django Api_SignUp — accessKey บังคับเสมอ (backend ปฏิเสธถ้าไม่มี/ใช้ไปแล้ว)
-export function signUp({ username, account_type, email, password, first_name, last_name, mobile, country, accessKey, captcha_token }) {
+export function signUp({ username, account_type, product_family, email, password, first_name, last_name, mobile, country, accessKey, captcha_token }) {
   return api
-    .post("/signup", { username, account_type, email, password, first_name, last_name, mobile, country, accessKey, captcha_token })
+    .post("/signup", { username, account_type, product_family, email, password, first_name, last_name, mobile, country, accessKey, captcha_token })
     .then((res) => res.data);
 }
 
@@ -195,8 +195,8 @@ export function isEquipmentCatalogAuthError(error) {
   return error.response?.status === 401 || error.response?.status === 403;
 }
 
-export async function fetchEquipmentModels(signal) {
-  const { data } = await api.get("/equipment-models", { timeout: 10000, signal });
+export async function fetchEquipmentModels(signal, productFamily) {
+  const { data } = await api.get("/equipment-models", { params: { product_family: productFamily }, timeout: 10000, signal });
   if (!isEquipmentCatalog(data)) throw new Error("Invalid equipment catalog response.");
   return data;
 }

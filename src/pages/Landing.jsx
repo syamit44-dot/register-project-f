@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import Icon from "../components/Icon";
 import engFlag from "../assets/icon/ENG.png";
 import thaFlag from "../assets/icon/THA.png";
@@ -43,15 +43,17 @@ const heroSlides = [
   { src: heroSlide5},
 ];
 
-export default function Landing() {
+export default function Landing({ family = "standard", directSignIn = false }) {
   const navigate = useNavigate();
-  const [page, setPage] = useState("");
-  const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const location = useLocation();
+  const [productFamily, setProductFamily] = useState(family);
+  const [page, setPage] = useState(directSignIn ? "customer" : "");
+  const [isLoginOpen, setIsLoginOpen] = useState(directSignIn);
   const { t, lang, setLang } = useLanguage(isLoginOpen && page === "admin" ? "en" : undefined);
   const [isLanguageMenuOpen, setIsLanguageMenuOpen] = useState(false);
   const [isAuthExiting, setIsAuthExiting] = useState(false);
   const [homeAnimationKey, setHomeAnimationKey] = useState(0);
-  const [username, setUsername] = useState("");
+  const [username, setUsername] = useState(location.state?.signedUpEmail || "");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [Conpassword, setConPassword] = useState("");
@@ -191,6 +193,7 @@ export default function Landing() {
   };
 
   const handleBackFromAuth = () => {
+    if (directSignIn) return navigate("/");
     if (isAuthExiting) return;
     setError("");
     setIsAuthExiting(true);
@@ -283,10 +286,12 @@ export default function Landing() {
           password,
           captcha_token: captchaToken,
           isAdmin,
+          product_family: family,
         });
         saveAuth({
           username: data.username,
           account_type: data.account_type,
+          product_family: data.product_family,
           email: data.email,
           token: data.access_token,
           first_name: data.first_name,
@@ -307,6 +312,8 @@ export default function Landing() {
           const retryAfter = Number(err.response.headers?.["retry-after"]);
           const seconds = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.ceil(retryAfter) : 300;
           setLoginRetryAt(Date.now() + seconds * 1000);
+        } else if (err?.response?.data?.code === "wrong_product_family") {
+          setError(t("wrongProductFamily"));
         } else if (!err?.response && err?.isAxiosError) {
           setLoginConnectionError(true);
         } else {
@@ -323,6 +330,7 @@ export default function Landing() {
       await signUp({
         username,
         account_type: accountType,
+        product_family: productFamily,
         email: email.trim(),
         password,
         first_name: firstName.trim(),
@@ -334,6 +342,10 @@ export default function Landing() {
       });
       const signedUpEmail = email.trim();
       handleClearData();
+      if (productFamily !== family) {
+        navigate(productFamily === "avicore" ? "/avicore/signin" : "/signin", { replace: true, state: { signedUpEmail } });
+        return;
+      }
       setUsername(signedUpEmail);
       setAuthMode("Sign In");
       setError("");
@@ -357,6 +369,7 @@ export default function Landing() {
   const handleClearData = () => {
     setLoginConnectionError(false);
     setAccountType("");
+    setProductFamily(family);
     setPassword("");
     setUsername("");
     setEmail("");
@@ -1031,7 +1044,7 @@ export default function Landing() {
                         <div className="min-w-0 flex-1">
                           <h2 className="text-[26px] font-bold leading-tight text-slate-900 lg:text-[28px]">
                             {authMode === "Sign In"
-                              ? t("signIn")
+                              ? (family === "avicore" ? `AviCore · ${t("signIn")}` : t("signIn"))
                               : signupStep === "verify"
                                 ? t("identityVerification")
                                 : t("signUp")}
@@ -1257,6 +1270,9 @@ export default function Landing() {
                           )}
                         </div>
                         <div className="mb-4">
+                          {authMode === "Sign Up" && <div className="mb-4"><SearchableSelect label={t("productFamily")} required value={productFamily}
+                            options={[{ value: "standard", label: "Standard" }, { value: "avicore", label: "AviCore" }]}
+                            onChange={({ value }) => setProductFamily(value)} /></div>}
                           <label className="mb-1.5 block text-[15px] font-medium text-gray-600">{t("password")}<span className="ml-0.5 text-red-700">*</span></label>
                           <div className="relative">
                             <input
@@ -1351,6 +1367,11 @@ export default function Landing() {
                           </button>
                         )}
                       </form>
+                      {authMode === "Sign In" && page !== "admin" && (
+                        <Link className="block text-center text-sm text-brand underline" to={family === "avicore" ? "/signin" : "/avicore/signin"}>
+                          {family === "avicore" ? "Standard" : "AviCore"} · {t("signIn")}
+                        </Link>
+                      )}
                       {!(authMode === "Sign Up" && signupStep === "account") && (
                         <div className="auth-footer-hint">
                           {t(page === "admin" ? "adminSignInFooter" : "customerSignInFooter")}
