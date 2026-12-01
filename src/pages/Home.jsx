@@ -96,11 +96,11 @@ function DashboardFarmCard({ farm, countryName, onOpenFarm, onOpenIconPicker }) 
         </div>
       </div>
 
-      <div className="mt-3">
+      {farm.platform && <div className="mt-3">
         <span className="rounded-full bg-brand-tint px-2 py-0.5 text-[10.5px] font-semibold text-brand-dark">
           {PLATFORM_LABEL[farm.platform] || farm.platform}
         </span>
-      </div>
+      </div>}
 
       <div className="mt-3 grid grid-cols-3 gap-1 border-t border-slate-100 pt-3 text-center">
         <div>

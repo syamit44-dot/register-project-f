@@ -49,7 +49,7 @@ export function appUserCounts(users) {
   };
 }
 
-export function registrationPayload(data, t, isDealer = false, original = null) {
+export function registrationPayload(data, t, isDealer = false, original = null, productFamily = "standard") {
   const farmError = validateFarmInformation(data, t, original);
   if (farmError) throw new RegistrationInputError(farmError, 0);
 
@@ -69,16 +69,17 @@ export function registrationPayload(data, t, isDealer = false, original = null) 
     }
     for (const field of enabled) {
       const item = house[field.models]?.[0];
-      const communication = house[field.communication];
+      const serialOnly = productFamily === "avicore" && field.output === "device";
+      const communication = !serialOnly && house[field.communication];
       const type = communication?.smartlink ? "SMARTLINK" : communication?.tempview ? "TEMPVIEW" : "";
       const needsSmartlinkSerial = field.output === "device" && type === "SMARTLINK";
-      if (!item?.model_id || !item.serial_number?.trim() || !type
+      if (!item?.model_id || !item.serial_number?.trim() || (!serialOnly && !type)
         || (needsSmartlinkSerial && !house.smartlink_serial_number?.trim())) {
         throw new RegistrationInputError(t("registrationHouseIncomplete", { house: houseName }), 1);
       }
       const row = {
         house: String(index + 1),
-        type,
+        ...(!serialOnly && { type }),
         [field.modelField]: item.model_id,
         [field.serialField]: item.serial_number.trim(),
       };

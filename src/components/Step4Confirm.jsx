@@ -175,7 +175,7 @@ function PdpaConsentModal({ onAccept, onClose }) {
   );
 }
 
-export default function Step4Confirm({ data, onChange, onGoTo }) {
+export default function Step4Confirm({ productFamily, data, onChange, onGoTo }) {
   const { t } = useLanguage();
   const [showPdpaModal, setShowPdpaModal] = useState(false);
 
@@ -271,14 +271,14 @@ export default function Step4Confirm({ data, onChange, onGoTo }) {
                               <dl className="grid min-w-0 grid-cols-2 items-center gap-x-3 gap-y-2 sm:grid-cols-3 sm:text-center">
                                 <InfoRow label={t("model")} value={model} fallback={t("notProvided")} />
                                 <InfoRow label={t("serialNumber")} value={item?.serial_number?.trim()} fallback={t("notProvided")} />
-                                <InfoRow label={t("communication")} value={summarizeCommunication(communication, t)} fallback={t("notProvided")}>
+                                {!(productFamily === "avicore" && group.models === "device_models") && <InfoRow label={t("communication")} value={summarizeCommunication(communication, t)} fallback={t("notProvided")}>
                                   {group.models === "device_models" && communication?.smartlink && (
                                     <span className="mt-1.5 block">
                                       <span className="block text-xs font-medium text-ink-soft">{t("smartlinkSnLabel")}</span>
                                       {house.smartlink_serial_number?.trim() || <span className="text-alert">{t("notProvided")}</span>}
                                     </span>
                                   )}
-                                </InfoRow>
+                                </InfoRow>}
                                 {group.models === "silonic_models" && communication?.smartlink && (
                                   <InfoRow label={t("weightScaleUseApp")} value={t(house.silonic_use_app ? "yes" : "no")} />
                                 )}

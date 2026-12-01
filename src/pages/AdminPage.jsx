@@ -126,9 +126,9 @@ function FarmRow({ row, index, t, deleteMode, selected, onToggleSelect, onReview
                 {row.province}, {row.country}
               </span>
               <span className="text-slate-200">|</span>
-              <span className="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[11px] font-semibold text-slate-600">
+              {row.platform && <span className="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[11px] font-semibold text-slate-600">
                 {PLATFORM_LABEL[row.platform] || row.platform}
-              </span>
+              </span>}
               <span className="truncate text-slate-400">{row.device_model}</span>
             </div>
           </div>

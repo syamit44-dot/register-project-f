@@ -72,9 +72,9 @@ export default function RegistrationDetailView({ data }) {
           <p className="text-sm text-ink-soft">{data.farm_short}</p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-brand-tint px-2.5 py-1 text-[11.5px] font-medium text-ink">
+          {data.platform && <span className="rounded-full bg-brand-tint px-2.5 py-1 text-[11.5px] font-medium text-ink">
             {PLATFORM_LABEL[data.platform] || data.platform}
-          </span>
+          </span>}
           <StatusBadge status={data.status} />
         </div>
       </div>
@@ -133,7 +133,7 @@ export default function RegistrationDetailView({ data }) {
                 {house.equipment.map((item) => (
                   <li key={item.id} className="grid grid-cols-2 gap-x-4 gap-y-1 py-2 text-sm sm:grid-cols-4">
                     <span className="col-span-2 min-w-0 break-words font-medium text-ink sm:col-span-1">{item.model}</span>
-                    <span className="text-ink-soft">{PLATFORM_LABEL[item.platform] || item.platform || t("notSpecified")}</span>
+                    {item.platform && <span className="text-ink-soft">{PLATFORM_LABEL[item.platform] || item.platform}</span>}
                     <dl className="min-w-0">
                       <dt className="text-xs text-ink-soft">{t("serialNumber")}</dt>
                       <dd className="break-words font-mono text-ink">{item.serialNumber || "-"}</dd>

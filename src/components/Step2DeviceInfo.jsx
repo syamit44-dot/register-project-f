@@ -232,7 +232,7 @@ function ModelImagePreview({ image, svgHtml, name }) {
   );
 }
 
-function EquipmentSerialField({ disabled, value, onChange, showError, smartlink = false }) {
+function EquipmentSerialField({ disabled, value, onChange, showError, smartlink = false, label = "S / N" }) {
   const { t } = useLanguage();
   const placeholder = t(smartlink ? "smartlinkSnPlaceholder" : "enterSerialNumber");
   const missing = !value.trim();
@@ -242,7 +242,7 @@ function EquipmentSerialField({ disabled, value, onChange, showError, smartlink 
     <label className="block min-w-0 flex-1">
       <span className="mb-1.5 block">
         <span className="text-[13px] font-semibold text-ink">
-          {smartlink ? t("smartlinkSnLabel") : "S / N"}<span className="ml-0.5 text-alert">*</span>
+          {smartlink ? t("smartlinkSnLabel") : label}<span className="ml-0.5 text-alert">*</span>
         </span>
       </span>
       <input
@@ -276,6 +276,17 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
   const [communicationHelp, setCommunicationHelp] = useState(null);
   const [showSerialErrors, setShowSerialErrors] = useState(false);
   const [equipmentModels, setEquipmentModels] = useState(null);
+  const aviCore = productFamily === "avicore";
+  const aviModels = equipmentModels?.filter((model) => model.category === "AVICORE");
+  const soleModel = aviCore && aviModels?.length === 1 ? aviModels[0] : null;
+  useEffect(() => {
+    if (!soleModel || !draft?.model_enabled || selectedModel) return;
+    onEditorChange((prev) => !prev?.draft ? prev : ({
+      ...prev,
+      draft: { ...prev.draft, device_models: [{ ...prev.draft.device_models[0],
+        model: soleModel.code, model_id: soleModel.id, model_name: soleModel.name }] },
+    }));
+  }, [soleModel, draft?.model_enabled, selectedModel, onEditorChange]);
   const [catalogState, setCatalogState] = useState("loading");
   const [catalogAttempt, setCatalogAttempt] = useState(0);
 
@@ -574,7 +585,7 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
                 label: t("deviceModel"),
                 enabled: h.model_enabled,
                 text: summarizeModels(h.device_models),
-                badges: communicationBadgeLabels(h.device_communication, t),
+                badges: aviCore ? [] : communicationBadgeLabels(h.device_communication, t),
               },
               {
                 key: "alarm",
@@ -713,18 +724,19 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
                       <div className="flex-1">
                         <div className="flex flex-col gap-3 sm:flex-row">
                           <div className="min-w-0 flex-1">
-                            {renderModelSelect(productFamily === "avicore" ? "AVICORE" : "CONTROLLER", selectedModel, draft.device_models[0]?.model_name ?? modelData[selectedModel]?.name ?? selectedModel, (option) => selectEquipment("device_models", "model", option))}
+                            {soleModel ? <p className="text-sm font-semibold text-ink">{soleModel.name}</p> : renderModelSelect(productFamily === "avicore" ? "AVICORE" : "CONTROLLER", selectedModel, draft.device_models[0]?.model_name ?? modelData[selectedModel]?.name ?? selectedModel, (option) => selectEquipment("device_models", "model", option))}
                           </div>
                           {!isBulkEditing && (
                             <EquipmentSerialField
                               showError={showSerialErrors}
+                              label={aviCore ? "AviCore S/N" : "S / N"}
                               disabled={!selectedModel}
                               value={draft.device_models?.[0]?.serial_number ?? ""}
                               onChange={(value) => changeEquipmentSerial("device_models", value)}
                             />
                           )}
                         </div>
-                        {renderCommunicationPicker("device_communication", { showSmartlinkSerial: !isBulkEditing })}
+                        {!aviCore && renderCommunicationPicker("device_communication", { showSmartlinkSerial: !isBulkEditing })}
                       </div>
                       <ModelImagePreview
                         svgHtml={findArtwork(modelData, draft.device_models[0])?.svg}

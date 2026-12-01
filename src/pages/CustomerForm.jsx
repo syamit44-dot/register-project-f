@@ -264,12 +264,12 @@ export default function CustomerForm({ initialValues = initialData, productFamil
   const scrollRef = useRef(null);
   const validation = useMemo(() => {
     try {
-      return { payload: registrationPayload(data, t, isDealer, editing ? initialValues : null) };
+      return { payload: registrationPayload(data, t, isDealer, editing ? initialValues : null, productFamily) };
     } catch (error) {
       if (!(error instanceof RegistrationInputError)) throw error;
       return { error };
     }
-  }, [data, editing, initialValues, isDealer, t]);
+  }, [data, editing, initialValues, isDealer, productFamily, t]);
   const [submitting, setSubmitting] = useState(false);
   const [editConflict, setEditConflict] = useState(
     () => editing && Boolean(restoredDraft) && restoredDraft.data.date_edit !== initialValues.date_edit,
@@ -485,7 +485,7 @@ export default function CustomerForm({ initialValues = initialData, productFamil
                   </div>
 
                   <div className={`${current === 3 ? "block" : "hidden"}`}>
-                    <Step4Confirm data={data} onChange={setData} onGoTo={setCurrent} />
+                    <Step4Confirm productFamily={productFamily} data={data} onChange={setData} onGoTo={setCurrent} />
                     {editConflict && (
                       <div className="mx-7 mb-4 rounded-lg bg-alert-tint px-4 py-3 text-sm text-alert sm:mx-9">
                         <p role="alert">{t("farmEditConflict")}</p>

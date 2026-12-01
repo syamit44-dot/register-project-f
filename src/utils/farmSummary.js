@@ -21,7 +21,7 @@ export function toFarmSummary({ farm, device, alarm, egg, silonic, userapp }, mo
       smartlinkSerial: item.smartlinkSN,
     });
   }
-  const platforms = new Set(equipment.map((item) => item.type.toLowerCase()));
+  const platforms = new Set(equipment.map((item) => item.type?.toLowerCase()).filter(Boolean));
 
   return {
     id: farm.id,
