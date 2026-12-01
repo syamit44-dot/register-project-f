@@ -351,7 +351,7 @@ export default function AdminPage() {
 
       <div className="flex h-screen flex-col overflow-hidden bg-gradient-to-b from-[#f4f6f8] to-[#eceff3]">
         {/* แถบบน — สีดำ ใช้เป็นสีเน้นจุดเดียวของหน้า ส่วนที่เหลือทั้งหมดเป็นสีขาว */}
-        <header className="relative z-30 shrink-0 overflow-hidden bg-[#0d0f12]">
+        <header className="relative z-30 shrink-0 bg-[#0d0f12]">
           <div
             className="pointer-events-none absolute inset-0 opacity-70"
             style={{ background: "radial-gradient(560px 140px at 12% 0%, rgba(255,255,255,0.08), transparent 70%)" }}
@@ -365,10 +365,10 @@ export default function AdminPage() {
 
             <div className="ml-auto flex shrink-0 items-center gap-2">
               {/* แจ้งเตือน: ลูกค้าแก้ไขข้อมูล */}
-              <div className="relative">
+              <div className="sm:relative">
                 <button
                   type="button"
-                  onClick={() => setNotifMenuOpen((open) => !open)}
+                  onClick={() => { setFilterMenuOpen(false); setNotifMenuOpen((open) => !open); }}
                   className="admin-ctl relative flex h-[38px] w-[38px] items-center justify-center rounded-xl border border-white/15 bg-white/[0.08] text-white/85 hover:bg-white/[0.14]"
                   aria-label="Notification for data edits"
                 >
@@ -383,7 +383,7 @@ export default function AdminPage() {
                 {notifMenuOpen && (
                   <>
                     <div className="fixed inset-0 z-10" onClick={() => setNotifMenuOpen(false)} />
-                    <div className="absolute right-0 z-20 mt-2 w-80 overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-[0_24px_60px_rgba(15,23,42,0.24)]">
+                    <div className="absolute inset-x-4 top-full z-20 mt-2 sm:inset-x-auto sm:right-0 sm:w-80 overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-[0_24px_60px_rgba(15,23,42,0.24)]">
                       <div className="flex items-center justify-between px-3 py-2 text-[12px] font-bold uppercase tracking-[0.08em] text-slate-500">
                         <span>{t("notifTitle")}</span>
                         <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-500">
@@ -428,7 +428,7 @@ export default function AdminPage() {
 
         {/* เนื้อหา — ส่วนบน (ค้นหา/กรอง/จำนวน) ตรึงอยู่กับที่ เลื่อนได้เฉพาะรายการฟาร์มด้านล่างเท่านั้น */}
         <div className="flex min-h-0 flex-1 flex-col">
-          <div className="admin-fade mx-auto w-full max-w-[1500px] shrink-0 px-5 pt-6 sm:px-8">
+          <div className="relative z-20 mx-auto w-full max-w-[1500px] shrink-0 px-5 pt-6 sm:px-8">
             {/* แถบเครื่องมือ — ค้นหา + ไอคอนกรอง (เลือกได้หลายตัวเลือกพร้อมกัน) + ไอคอนลบ */}
             <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-[0_1px_3px_rgba(15,23,42,0.06)] sm:flex-row sm:items-center">
               <div className="admin-search flex min-w-0 flex-1 items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5">
@@ -456,7 +456,7 @@ export default function AdminPage() {
                 <div className="relative">
                   <button
                     type="button"
-                    onClick={() => setFilterMenuOpen((open) => !open)}
+                    onClick={() => { setNotifMenuOpen(false); setFilterMenuOpen((open) => !open); }}
                     className={`admin-ctl relative flex h-[42px] w-[42px] items-center justify-center rounded-xl border ${
                       activeFilterCount > 0
                         ? "border-[#0d0f12] bg-[#0d0f12] text-white"
@@ -475,7 +475,7 @@ export default function AdminPage() {
                   {filterMenuOpen && (
                     <>
                       <div className="fixed inset-0 z-10" onClick={() => setFilterMenuOpen(false)} />
-                      <div className="absolute right-0 z-20 mt-2 w-72 overflow-hidden rounded-2xl border border-slate-200 bg-white p-3.5 shadow-[0_24px_60px_rgba(15,23,42,0.18)]">
+                      <div className="absolute left-0 z-20 mt-2 max-h-[65dvh] w-72 max-w-[calc(100vw-4rem)] overflow-y-auto sm:left-auto sm:right-0 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-[0_24px_60px_rgba(15,23,42,0.18)]">
                         <div className="flex items-center justify-between">
                           <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-slate-500">
                             Filter
