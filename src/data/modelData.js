@@ -11,6 +11,7 @@ import R_Tron612Image from "../assets/images/R_Tron 612.png";
 import Temp1200PlusImage from "../assets/images/Temp_1200_Plus.png";
 import TP54SImage from "../assets/images/TP54S.png";
 import TP80Image from "../assets/images/TP80.png";
+import QTEMP13RImage from "../assets/images/QTemp 13R.png";
 
 // ข้อมูล model แต่ละรุ่น: ชื่อ, รหัส,  SVG illustration (ใช้ dangerouslySetInnerHTML)
 const modelData = {
@@ -59,40 +60,45 @@ const modelData = {
     code: "R-Tron 612",
     svg: `<img src="${R_Tron612Image}" alt="R_Tron 612" class="product-svg" />`
   },
-    "R-Tron 612 Pig": {
+  "R-Tron 612 Pig": {
     name: "R-Tron 612 Pig",
     code: "R-Tron 612 Pig",
     svg: `<img src="${R_Tron612Image}" alt="R_Tron 612 Pig" class="product-svg" />`
   },
-    "R-Tron 620": {
+  "R-Tron 620": {
     name: "R-Tron 620",
     code: "R-Tron 620",
     svg: `<img src="${R_TronImage}" alt="R_Tron 620" class="product-svg" />`
   },
-    "R-Tron 620 Pig": {
+  "R-Tron 620 Pig": {
     name: "R-Tron 620 Pig",
     code: "R-Tron 620 Pig",
     svg: `<img src="${R_TronImage}" alt="R_Tron 620 Pig" class="product-svg" />`
   },
-    "TP 54 S": {
+  "TP 54 S": {
     name: "TP 54 S",
     code: "TP 54 S",
     svg: `<img src="${TP54SImage}" alt="TP 54 S" class="product-svg" />`
   },
-      "TP 80": {
+  "TP 80": {
     name: "TP 80",
     code: "TP 80",
     svg: `<img src="${TP80Image}" alt="T 80" class="product-svg" />`
   },
-      "Punos 207": {
+  "Punos 207": {
     name: "Punos 207",
     code: "Punos 207",
     svg: `<img src="${Punos207Image}" alt="Punos 207" class="product-svg" />`
   },
-      "Punos 515": {
+  "Punos 515": {
     name: "Punos 515",
     code: "Punos 515",
     svg: `<img src="${Punos515Image}" alt="Punos 515" class="product-svg" />`
+  },
+  "QTemp 13R": {
+    name: "QTemp 13R",
+    code: "QTemp 13R",
+    svg: `<img src="${QTEMP13RImage}" alt="QTemp 13R" class="product-svg" />`
   },
 };
 export default modelData;
