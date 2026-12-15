@@ -21,8 +21,8 @@ export default {
         "good-tint": "var(--good-tint)",
       },
       borderRadius: {
-        card: "6px",
-        control: "12px",
+        card: "var(--radius-card-tw, 6px)",
+        control: "var(--radius-control)",
       },
       fontFamily: {
         display: ["IBM Plex Sans Thai", "IBM Plex Sans", "sans-serif"],

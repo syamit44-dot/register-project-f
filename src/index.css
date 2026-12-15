@@ -60,6 +60,74 @@
   accent-color: var(--brand);
 }
 
+/* ===== Redesign v2 (all pages except Admin) =====
+   Shared neutrals + shape tokens; brand/sidebar colours stay separate per theme. */
+:root[data-ui="v2"] {
+  --ink: #0f1e27;
+  --ink-soft: #5b6e78;
+  --mist: #f3f6f8;
+  --canvas: #f3f6f8;
+  --line: #d9e3e8;
+  --line-strong: #b7c7cf;
+  --alert: #b3261e;
+  --alert-tint: #fbe9e7;
+  --amber: #8a5d00;
+  --amber-tint: #fbf1d9;
+  --good: #1e7a50;
+  --good-tint: #e6f4ec;
+  --page-top: #f3f6f8;
+  --page-bottom: #f3f6f8;
+  --radius-card: 10px;
+  --radius-card-tw: 10px;
+  --radius-control: 6px;
+  --shadow-1: 0 1px 2px rgba(15, 30, 39, 0.06);
+  --shadow-2: 0 12px 32px rgba(15, 30, 39, 0.18);
+  --focus-ring: 0 0 0 3px var(--brand-tint);
+  /* Temp */
+  --brand: #185fa5;
+  --brand-dark: #0c447c;
+  --brand-tint: #e6f1fb;
+  --sidebar: #042c53;
+  --sidebar-raised: #0a3a69;
+  --sidebar-edge: #12416d;
+  --nav-active: #0c447c;
+  --nav-text: #ffffff;
+  --nav-icon: #7cc0f5;
+  --nav-muted: #b4c7da;
+  --nav-divider: rgba(255, 255, 255, 0.12);
+}
+
+:root[data-ui="v2"][data-theme="avicore"] {
+  --brand: #0a6fa8;
+  --brand-dark: #085a89;
+  --brand-tint: #e8f3fa;
+  --sidebar: #0e1b24;
+  --sidebar-raised: #1a2932;
+  --sidebar-edge: #263943;
+  --nav-active: #1c2f3a;
+  --nav-text: #ffffff;
+  --nav-icon: #4fb3f0;
+  --nav-muted: #a9bac3;
+  --nav-divider: #23353f;
+}
+
+/* v2 page frame: breadcrumb + flat 32px title (no dark header block) */
+.v2-page { background: var(--canvas); }
+.v2-container { max-width: 960px; margin: 0 auto; }
+.v2-container-wide { max-width: 1200px; margin: 0 auto; }
+.v2-breadcrumb { font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+.v2-title { margin: 0; font-size: 32px; line-height: 1.25; font-weight: 600; color: var(--ink); }
+.v2-subtitle { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-soft); }
+.v2-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-1);
+}
+.v2-h2 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600; color: var(--ink); }
+.v2-h3 { margin: 0; font-size: 16px; line-height: 1.4; font-weight: 600; color: var(--ink); }
+.v2-caption { font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+
 html,
 body,
 #root {

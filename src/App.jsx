@@ -81,6 +81,12 @@ function RootLayout() {
   }, [isAviCore]);
   const content = <><IconSprite /><Outlet /><AccountChangedDialog /></>;
   const adminPage = pathname.startsWith("/admin") || (pathname === "/account" && getAuth()?.is_admin);
+  // Redesign (re_design): every page except Admin uses the v2 tokens in index.css (:root[data-ui="v2"]).
+  useLayoutEffect(() => {
+    if (adminPage) return;
+    document.documentElement.dataset.ui = "v2";
+    return () => { delete document.documentElement.dataset.ui; };
+  }, [adminPage]);
   return adminPage ? <LanguageProvider fixedLang="en">{content}</LanguageProvider> : content;
 }
 
