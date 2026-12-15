@@ -7,7 +7,7 @@ import { useFarmSummaries } from "../hooks/useFarmSummaries";
 import { fetchUserFarms, signOut, updateFarmIcon } from "../api/client";
 import { isAuthenticated } from "../api/auth";
 import { IconSprite } from "../components/IconSprite";
-import { AppShellStyles, LoadingPanel, SidebarNav, SignOutModal } from "../components/AppShell";
+import { AppShellStyles, LoadingPanel, PageHeader, SidebarNav, SignOutModal } from "../components/AppShell";
 import { useLanguage } from "../i18n.jsx";
 import countryData from "../data/countryData";
 
@@ -28,23 +28,22 @@ const CUSTOM_FARM_ICON_ID = 8;
 const FARM_ICON_TEXT_PATTERN = /^[A-Za-z0-9]{1,3}$/;
 
 const STATUS_TONE = {
-  approved: { tint: "#e4f6ee", solid: "#1f8a5c", label: "statusApproved" },
+  approved: { tint: "var(--good-tint)", solid: "var(--good)", label: "statusApproved" },
   edited: { tint: "var(--brand-tint)", solid: "var(--brand)", label: "statusEdited" },
-  pending: { tint: "#fbf2de", solid: "#b5820a", label: "statusPending" },
-  rejected: { tint: "#fbeae8", solid: "#b23a2e", label: "statusRejected" },
+  pending: { tint: "var(--amber-tint)", solid: "var(--amber)", label: "statusPending" },
+  rejected: { tint: "var(--alert-tint)", solid: "var(--alert)", label: "statusRejected" },
 };
 const STATUS_FILTER_OPTIONS = ["all", "approved", "pending", "edited", "rejected"];
 
 // การ์ดสถิติของโหมด Dashboard — สรุปตัวเลขรวมทั้งระบบ 4 กล่อง
-function DashboardStatCard({ icon, label, value, accent, tint }) {
+function DashboardStatCard({ icon, label, value }) {
   return (
-    <div className="dash-stat-card relative overflow-hidden rounded-xl border border-slate-200 bg-white p-4">
-      <div className="absolute inset-x-0 top-0 h-[3px]" style={{ background: accent }} />
-      <div className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-lg" style={{ background: tint, color: accent }}>
-        <Icon name={icon} style={{ fontSize: 16 }} />
+    <div className="v2-card flex flex-col gap-1 p-4">
+      <div className="flex items-center gap-2 text-[14px] font-medium text-ink-soft">
+        <Icon name={icon} className="text-brand" style={{ fontSize: 16 }} />
+        {label}
       </div>
-      <div className="text-[22px] font-bold leading-none text-ink">{value}</div>
-      <div className="mt-1 text-[11px] font-medium text-slate-500">{label}</div>
+      <div className="text-[32px] font-semibold leading-tight text-ink">{value}</div>
     </div>
   );
 }
@@ -59,9 +58,9 @@ function DashboardFarmCard({ farm, countryName, onOpenFarm, onOpenIconPicker }) 
   const userCount = (farm.app_users || []).length;
 
   return (
-    <div className="dash-card relative rounded-xl border border-slate-200 bg-white p-4">
+    <div className="dash-card relative rounded-card border border-line bg-white p-4">
       <button type="button" onClick={() => onOpenFarm(farm)} aria-label={t("openFarmDetails", { farm: farm.farm_name })}
-        className="absolute inset-0 z-10 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" />
+        className="absolute inset-0 z-10 rounded-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" />
       <div className="flex items-start gap-3">
         <button
           type="button"
@@ -72,22 +71,22 @@ function DashboardFarmCard({ farm, countryName, onOpenFarm, onOpenIconPicker }) 
             event.stopPropagation();
             onOpenIconPicker(farm);
           }}
-          className="relative z-20 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand transition-colors hover:bg-[var(--brand-hover-tint)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          className="relative z-20 flex h-10 w-11 shrink-0 items-center justify-center rounded-control bg-brand-tint text-brand transition-colors hover:bg-[var(--brand-hover-tint)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           {farm.icon_id === CUSTOM_FARM_ICON_ID && farm.icon_text ? (
-            <span className="font-mono text-sm font-bold">{farm.icon_text}</span>
+            <span className="font-mono text-[14px] font-semibold">{farm.icon_text}</span>
           ) : (
             <Icon name={icon.name} style={{ fontSize: 23 }} />
           )}
         </button>
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
-            <h3 className="truncate text-[14.5px] font-bold leading-tight text-ink">{farm.farm_name}</h3>
-            <span className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: tone.tint, color: tone.solid }}>
+            <h3 className="truncate text-[14px] font-semibold leading-tight text-ink">{farm.farm_name}</h3>
+            <span className="shrink-0 rounded-full px-2 py-0.5 text-[12px] font-semibold" style={{ background: tone.tint, color: tone.solid }}>
               {t(tone.label)}
             </span>
           </div>
-          <div className="mt-1 flex items-center gap-1 text-[11.5px] text-slate-500">
+          <div className="mt-1 flex items-center gap-1 text-[12px] text-ink-soft">
             <Icon name="home" style={{ fontSize: 10 }} className="shrink-0 text-brand" />
             <span className="truncate">
               {[farm.province, countryName].filter(Boolean).join(", ")}
@@ -97,27 +96,27 @@ function DashboardFarmCard({ farm, countryName, onOpenFarm, onOpenIconPicker }) 
       </div>
 
       {farm.platform && <div className="mt-3">
-        <span className="rounded-full bg-brand-tint px-2 py-0.5 text-[10.5px] font-semibold text-brand-dark">
+        <span className="rounded-full bg-brand-tint px-2 py-0.5 text-[12px] font-semibold text-brand-dark">
           {PLATFORM_LABEL[farm.platform] || farm.platform}
         </span>
       </div>}
 
-      <div className="mt-3 grid grid-cols-3 gap-1 border-t border-slate-100 pt-3 text-center">
+      <div className="mt-3 grid grid-cols-3 gap-1 border-t border-line pt-3 text-center">
         <div>
-          <div className="text-[15px] font-bold leading-none text-ink">{farm.house_count}</div>
-          <div className="mt-1 text-[10px] text-slate-500">{t("homeHouses")}</div>
+          <div className="text-[16px] font-semibold leading-none text-ink">{farm.house_count}</div>
+          <div className="mt-1 text-[12px] text-ink-soft">{t("homeHouses")}</div>
         </div>
         <div>
-          <div className="text-[15px] font-bold leading-none text-ink">{deviceCount}</div>
-          <div className="mt-1 text-[10px] text-slate-500">{t("homeDevices")}</div>
+          <div className="text-[16px] font-semibold leading-none text-ink">{deviceCount}</div>
+          <div className="mt-1 text-[12px] text-ink-soft">{t("homeDevices")}</div>
         </div>
         <div>
-          <div className="text-[15px] font-bold leading-none text-ink">{userCount}</div>
-          <div className="mt-1 text-[10px] text-slate-500">{t("homeUsers")}</div>
+          <div className="text-[16px] font-semibold leading-none text-ink">{userCount}</div>
+          <div className="mt-1 text-[12px] text-ink-soft">{t("homeUsers")}</div>
         </div>
       </div>
 
-      <div className="mt-3 truncate border-t border-slate-100 pt-3 text-[11.5px] text-slate-600">
+      <div className="mt-3 truncate border-t border-line pt-3 text-[12px] text-ink-soft">
         {farm.contact_name} &middot; {farm.contact_phone}
       </div>
     </div>
@@ -159,14 +158,14 @@ function FarmIconPicker({ farm, onClose, onSaved }) {
         event.preventDefault();
         if (!saving) onClose();
       }}
-      className="m-auto w-[min(29rem,calc(100%-2rem))] rounded-xl border border-slate-200 bg-white p-5 text-slate-900 shadow-xl backdrop:bg-slate-900/40"
+      className="m-auto w-[min(29rem,calc(100%-2rem))] rounded-card border border-line bg-white p-5 text-ink shadow-xl backdrop:bg-slate-900/40"
     >
       <div className="mb-4 flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h2 id="farm-icon-picker-title" className="text-base font-semibold">{t("changeFarmIcon")}</h2>
-          <p className="truncate text-sm text-slate-500">{farm.farm_name}</p>
+          <h2 id="farm-icon-picker-title" className="text-[16px] font-semibold">{t("changeFarmIcon")}</h2>
+          <p className="truncate text-[14px] text-ink-soft">{farm.farm_name}</p>
         </div>
-        <button type="button" onClick={onClose} disabled={saving} aria-label={t("close")} className="rounded-md p-1 text-slate-500 hover:bg-slate-100">
+        <button type="button" onClick={onClose} disabled={saving} aria-label={t("close")} className="rounded-control p-1 text-ink-soft hover:bg-mist">
           <Icon name="x" style={{ fontSize: 18 }} />
         </button>
       </div>
@@ -178,7 +177,7 @@ function FarmIconPicker({ farm, onClose, onSaved }) {
             aria-pressed={id === (farm.icon_id ?? 0)}
             disabled={saving}
             onClick={() => pickIcon(id)}
-            className="flex min-w-0 flex-col items-center gap-2 rounded-lg border border-slate-200 px-1 py-3 text-sm text-brand hover:bg-brand-tint aria-pressed:border-brand aria-pressed:bg-brand-tint disabled:opacity-60"
+            className="flex min-w-0 flex-col items-center gap-2 rounded-control border border-line px-1 py-3 text-[14px] text-brand hover:bg-brand-tint aria-pressed:border-brand aria-pressed:bg-brand-tint disabled:opacity-60"
           >
             <Icon name={name} style={{ fontSize: 24 }} />
             {t(label)}
@@ -186,13 +185,13 @@ function FarmIconPicker({ farm, onClose, onSaved }) {
         ))}
       </div>
       <form
-        className="mt-4 border-t border-slate-200 pt-4"
+        className="mt-4 border-t border-line pt-4"
         onSubmit={(event) => {
           event.preventDefault();
           if (validCustomText && !saving) pickIcon(CUSTOM_FARM_ICON_ID, customText);
         }}
       >
-        <label htmlFor="farm-icon-text" className="text-sm font-semibold">{t("farmIconCustom")}</label>
+        <label htmlFor="farm-icon-text" className="text-[14px] font-semibold">{t("farmIconCustom")}</label>
         <div className="mt-2 flex items-center gap-2">
           <input
             id="farm-icon-text"
@@ -207,17 +206,17 @@ function FarmIconPicker({ farm, onClose, onSaved }) {
             placeholder="Ab1"
             aria-describedby="farm-icon-text-help"
             aria-invalid={customText !== "" && !validCustomText}
-            className="h-10 w-20 rounded-lg border border-slate-300 px-2 text-center font-mono text-sm outline-none focus:border-brand aria-invalid:border-alert"
+            className="h-10 w-20 rounded-control border border-line-strong px-2 text-center font-mono text-[14px] outline-none focus:border-brand aria-invalid:border-alert"
           />
-          <button type="submit" disabled={saving || !validCustomText} className="rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-50">
+          <button type="submit" disabled={saving || !validCustomText} className="rounded-control bg-brand px-4 py-2.5 text-[14px] font-semibold text-white hover:bg-brand-dark disabled:opacity-50">
             {t("save")}
           </button>
         </div>
-        <p id="farm-icon-text-help" className={`mt-1.5 text-xs ${customText !== "" && !validCustomText ? "text-alert" : "text-slate-500"}`}>
+        <p id="farm-icon-text-help" className={`mt-1.5 text-[12px] ${customText !== "" && !validCustomText ? "text-alert" : "text-ink-soft"}`}>
           {t("farmIconCustomHelp")}
         </p>
       </form>
-      {error && <p role="alert" className="mt-3 text-sm text-red-700">{t("farmIconSaveError")}</p>}
+      {error && <p role="alert" className="mt-3 text-[14px] text-red-700">{t("farmIconSaveError")}</p>}
     </dialog>
   );
 }
@@ -317,7 +316,7 @@ export default function Home() {
           onChange={(e) => setSearchTerm(e.target.value)}
           placeholder={t("homeSearchFarms")}
           aria-label={t("homeSearchFarms")}
-          className="sidebar-input w-full rounded-lg border border-white/10 bg-white/5 py-2.5 pl-9 pr-3 text-[13px] text-white placeholder:text-white/40"
+          className="sidebar-input w-full rounded-control border border-white/10 bg-white/5 py-2.5 pl-9 pr-3 text-[14px] text-white placeholder:text-white/40"
         />
       </div>
 
@@ -328,17 +327,17 @@ export default function Home() {
           onClick={() => setStatusMenuOpen((open) => !open)}
           aria-haspopup="listbox"
           aria-expanded={statusMenuOpen}
-          className="sidebar-input flex w-full items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-left text-[13px] font-medium text-white"
+          className="sidebar-input flex w-full items-center justify-between gap-2 rounded-control border border-white/10 bg-white/5 px-3 py-2.5 text-left text-[14px] font-medium text-white"
         >
           <span className="truncate">{statusLabel(statusFilter)}</span>
-          <span className={`shrink-0 text-[10px] transition-transform duration-200 ${statusMenuOpen ? "rotate-180" : ""}`}>
+          <span className={`shrink-0 text-[12px] transition-transform duration-200 ${statusMenuOpen ? "rotate-180" : ""}`}>
             ▾
           </span>
         </button>
         {statusMenuOpen && (
           <>
             <div className="fixed inset-0 z-10" onClick={() => setStatusMenuOpen(false)} />
-            <div className="absolute left-0 top-full z-20 mt-1 w-full overflow-hidden rounded-xl border border-white/10 bg-[var(--sidebar-raised)] p-1.5 shadow-[0_16px_32px_rgba(0,0,0,0.35)]">
+            <div className="absolute left-0 top-full z-20 mt-1 w-full overflow-hidden rounded-card border border-white/10 bg-[var(--sidebar-raised)] p-1.5 shadow-[0_16px_32px_rgba(0,0,0,0.35)]">
               {STATUS_FILTER_OPTIONS.map((status) => (
                 <button
                   key={status}
@@ -347,12 +346,12 @@ export default function Home() {
                     setStatusFilter(status);
                     setStatusMenuOpen(false);
                   }}
-                  className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold transition-all duration-150 ${
+                  className={`flex w-full items-center gap-2 rounded-control px-3 py-2 text-left text-[12px] font-semibold transition-all duration-150 ${
                     statusFilter === status ? "bg-brand text-white" : "text-white/70 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <span className="flex-1 truncate">{statusLabel(status)}</span>
-                  {statusFilter === status && <span className="text-sm">✓</span>}
+                  {statusFilter === status && <span className="text-[14px]">✓</span>}
                 </button>
               ))}
             </div>
@@ -363,7 +362,7 @@ export default function Home() {
       <button
         type="button"
         onClick={() => navigate("/customer")}
-        className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-2.5 text-[13px] font-semibold text-brand-dark transition duration-150 hover:bg-slate-100"
+        className="flex w-full items-center justify-center gap-1.5 rounded-control bg-white px-4 py-2.5 text-[14px] font-semibold text-brand-dark transition duration-150 hover:bg-mist"
       >
         <Icon name="plus" style={{ fontSize: 13 }} />
         {t("newRegister")}
@@ -410,54 +409,58 @@ export default function Home() {
           <button
             type="button"
             onClick={() => setSidebarOpen(true)}
-            className="fixed left-4 top-4 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-white text-slate-600 shadow-[0_6px_18px_rgba(15,23,42,0.18)] md:hidden"
+            className="fixed left-4 top-4 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink-soft shadow-[0_6px_18px_rgba(15,23,42,0.18)] md:hidden"
             aria-label={t("openMenu")}
           >
             <Icon name="menu" style={{ fontSize: 18 }} />
           </button>
 
-          <div className="mx-auto flex min-h-0 w-full max-w-[1200px] flex-1 flex-col overflow-hidden px-6 pb-6 pt-16 sm:pb-8 sm:pt-8">
+          <div className="mx-auto flex min-h-0 w-full max-w-[1200px] flex-1 flex-col overflow-hidden px-5 pb-6 pt-16 sm:px-8 sm:pb-8 md:pt-8">
+            <PageHeader
+              className="mb-6 shrink-0"
+              title={t("navHome")}
+            />
             {catalogError && <FarmCatalogNotice onRetry={retryCatalog} />}
             {loading ? (
               <LoadingPanel />
             ) : loadError ? (
-              <p role="alert" className="rounded-lg border border-red-200 bg-white p-6 text-center text-sm text-red-700">
+              <p role="alert" className="rounded-control border border-red-200 bg-white p-6 text-center text-[14px] text-red-700">
                 {t("farmListLoadError")}
               </p>
             ) : farms.length === 0 ? (
-              <div className="rounded-lg border border-dashed border-slate-300 bg-white p-10 text-center">
-                <p className="text-sm font-medium text-slate-600">{t("homeNoFarms")}</p>
-                <p className="mt-1 text-[12.5px] text-slate-500">{t("homeNoFarmsHint")}</p>
+              <div className="rounded-control border border-dashed border-line-strong bg-white p-10 text-center">
+                <p className="text-[14px] font-medium text-ink-soft">{t("homeNoFarms")}</p>
+                <p className="mt-1 text-[12px] text-ink-soft">{t("homeNoFarmsHint")}</p>
                 <button
                   type="button"
                   onClick={() => navigate("/customer")}
-                  className="mt-4 rounded-lg bg-brand px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-brand-dark"
+                  className="mt-4 rounded-control bg-brand px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-brand-dark"
                 >
                   {t("newRegister")}
                 </button>
               </div>
             ) : count === 0 ? (
-              <div className="rounded-lg border border-dashed border-slate-300 bg-white p-10 text-center">
-                <p className="text-sm font-medium text-slate-600">{t("homeNoMatches")}</p>
-                <p className="mt-1 text-[12.5px] text-slate-500">{t("homeNoMatchesHint")}</p>
+              <div className="rounded-control border border-dashed border-line-strong bg-white p-10 text-center">
+                <p className="text-[14px] font-medium text-ink-soft">{t("homeNoMatches")}</p>
+                <p className="mt-1 text-[12px] text-ink-soft">{t("homeNoMatchesHint")}</p>
               </div>
             ) : (
               <div className="dashboard-enter flex min-h-0 flex-1 flex-col">
                 {/* Overview — สรุปตัวเลขรวม อยู่นิ่งด้านบนเสมอ */}
                 <div className="mb-5 shrink-0">
-                  <h2 className="mb-3 text-[12px] font-bold uppercase tracking-[0.08em] text-slate-500">{t("homeOverview")}</h2>
+                  <h2 className="v2-h3 mb-3">{t("homeOverview")}</h2>
                   <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
                     <DashboardStatCard icon="building-warehouse" label={t("homeTotalFarms")} value={farms.length} accent="var(--brand)" tint="var(--brand-tint)" />
-                    <DashboardStatCard icon="barn" label={t("homeTotalHouses")} value={totalHouses} accent="#0f8a7e" tint="#e6f7f5" />
-                    <DashboardStatCard icon="router" label={t("homeTotalDevices")} value={totalDevices} accent="#7c5cd6" tint="#f1eefb" />
-                    <DashboardStatCard icon="shield-check" label={t("homeTotalUsers")} value={totalUsers} accent="#b5820a" tint="#fbf2de" />
+                    <DashboardStatCard icon="barn" label={t("homeTotalHouses")} value={totalHouses} />
+                    <DashboardStatCard icon="router" label={t("homeTotalDevices")} value={totalDevices} />
+                    <DashboardStatCard icon="shield-check" label={t("homeTotalUsers")} value={totalUsers} />
                   </div>
                 </div>
 
                 {/* หัวข้อรายการฟาร์ม — อยู่นิ่งเช่นกัน มีแค่โซนการ์ดด้านล่างที่เลื่อนได้ */}
                 <div className="mb-3 flex shrink-0 items-center justify-between">
-                  <h2 className="text-[12px] font-bold uppercase tracking-[0.08em] text-slate-500">{t("homeFarms")}</h2>
-                  <span className="text-[12px] text-slate-500">{t("homeFarmCount", { count })}</span>
+                  <h2 className="v2-h3">{t("homeFarms")}</h2>
+                  <span className="text-[12px] text-ink-soft">{t("homeFarmCount", { count })}</span>
                 </div>
 
                 {/* โซนการ์ดฟาร์ม — เลื่อนได้เฉพาะส่วนนี้ ไม่กระทบส่วนอื่นของหน้า และไม่กระทบขนาดการ์ด */}

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { AppShellStyles, SidebarNav, SignOutModal } from "../components/AppShell";
+import { AppShellStyles, PageHeader, SidebarNav, SignOutModal } from "../components/AppShell";
 import { IconSprite } from "../components/IconSprite";
 import Icon from "../components/Icon";
 import { getAuth } from "../api/auth";
@@ -18,7 +18,7 @@ function Field({ label, value }) {
   return (
     <div>
       <p className="text-[12px] tracking-[0.03em] text-ink-soft">{label}</p>
-      <p className="mt-0.5 truncate text-[13.5px] text-ink">{value || "-"}</p>
+      <p className="mt-0.5 truncate text-[14px] text-ink">{value || "-"}</p>
     </div>
   );
 }
@@ -71,34 +71,26 @@ export default function AccountPage() {
           </button>
 
           <div className="min-h-0 flex-1 overflow-y-auto">
-            <div className="mx-auto flex min-h-full w-full max-w-[820px] flex-col px-6 pb-16 pt-16 sm:pt-10">
-              <div className="m-auto w-full">
-                <button
-                  type="button"
-                  onClick={() => navigate(homeTo)}
-                  className="mb-5 flex items-center gap-1.5 rounded-xl px-1 py-1.5 text-[13.5px] font-semibold text-ink-soft transition duration-200 hover:-translate-x-0.5 hover:text-brand-dark"
-                >
-                  <Icon name="arrow-left" style={{ fontSize: 15 }} />
-                  {t("back")}
-                </button>
+            <div className="v2-container flex w-full flex-col gap-6 px-5 pb-16 pt-16 sm:px-8 md:pt-8">
+              <div className="flex w-full flex-col gap-6">
+                <PageHeader
+                  breadcrumb={<><button type="button" onClick={() => navigate(homeTo)} className="hover:text-ink">{t("navHome")}</button> / {t("accountTitle")}</>}
+                  title={t("accountTitle")}
+                  subtitle={t("accountSubtitle")}
+                />
 
-                <div className="mb-7">
-                  <h2 className="text-[26px] font-bold tracking-[-0.02em] text-ink">{t("accountTitle")}</h2>
-                  <p className="mt-1 text-[13.5px] text-ink-soft">{t("accountSubtitle")}</p>
-                </div>
-
-                <div className="app-card-enter app-soft-card overflow-hidden rounded-2xl border border-line bg-white hover:border-line-strong hover:shadow-[0_16px_32px_rgba(15,23,42,0.06)]">
-                  <div className="flex items-center gap-4 border-b border-line bg-gradient-to-br from-brand-dark via-[var(--sidebar-raised)] to-[var(--sidebar)] px-6 py-6 sm:px-8">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white/15 text-xl font-bold text-white ring-2 ring-white/30">
+                <div className="v2-card app-card-enter overflow-hidden">
+                  <div className="flex items-center gap-4 border-b border-line px-6 py-6">
+                    <div className="flex h-10 w-12 shrink-0 items-center justify-center rounded-full bg-brand-tint text-[20px] font-semibold text-brand">
                       {avatarInitial}
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-[16px] font-semibold text-white">{fullName}</p>
-                      <p className="truncate text-[12.5px] text-white/70">{maskEmail(email)}</p>
+                      <p className="truncate text-[16px] font-semibold text-ink">{fullName}</p>
+                      <p className="truncate text-[14px] text-ink-soft">{maskEmail(email)}</p>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-x-6 gap-y-5 p-6 sm:grid-cols-3 sm:p-8">
+                  <div className="grid grid-cols-1 gap-x-6 gap-y-5 p-6 sm:grid-cols-3">
                     <Field label={t("firstNameLabel")} value={auth?.first_name} />
                     <Field label={t("lastNameLabel")} value={auth?.last_name} />
                     <Field label={t("emailLabel")} value={maskEmail(email)} />

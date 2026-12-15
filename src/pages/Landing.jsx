@@ -389,7 +389,7 @@ export default function Landing({ directSignIn = false }) {
 
   // เนื้อหาแบรนด์ฝั่งซ้าย: สไลด์รูปภาพอุปกรณ์ เลื่อนอัตโนมัติทุก 4.5 วิ (static ล้วน ไม่ผูก state ของฟอร์ม)
   const brandPanel = (
-    <div className="relative h-full w-full overflow-hidden bg-[#042C53]">
+    <div className="relative h-full w-full overflow-hidden bg-[var(--sidebar)]">
       {heroSlides.map((slide, i) => (
         <div
           key={i}
@@ -403,7 +403,7 @@ export default function Landing({ directSignIn = false }) {
       <div className="absolute left-8 top-6 z-10 flex items-center gap-3 md:left-10 md:top-8">
       </div>
       <div className="absolute bottom-10 left-8 right-8 z-10 md:left-10 md:right-16">
-        <p key={`${activeSlide}-caption`} className="hero-slide-caption mb-5 max-w-lg text-xl font-semibold leading-snug text-white lg:text-2xl">
+        <p key={`${activeSlide}-caption`} className="hero-slide-caption mb-5 max-w-lg text-[20px] font-semibold leading-snug text-white lg:text-[32px]">
           {t(heroSlides[activeSlide].key)}
         </p>
         <div className="flex items-center gap-2">
@@ -427,20 +427,20 @@ export default function Landing({ directSignIn = false }) {
       <div className="grid gap-4">
         <button
           type="button"
-          className="role-card role-card-customer group relative flex min-h-[110px] w-full items-center gap-5 overflow-hidden rounded-[18px] border border-slate-200 bg-white px-5 py-4 text-left transition-all duration-300 ease-out sm:px-5"
+          className="role-card role-card-customer group relative flex min-h-[110px] w-full items-center gap-5 overflow-hidden rounded-card border border-line bg-white px-5 py-4 text-left transition-all duration-300 ease-out sm:px-5"
           onClick={() => openAuth("customer", "Sign In")}
         >
           <span className="role-accent role-accent-customer absolute inset-y-3 left-0 w-[3px] rounded-r-full" />
-          <span className="role-icon role-icon-customer relative z-10 flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-[15px] border transition-all duration-300">
+          <span className="role-icon role-icon-customer relative z-10 flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-card border transition-all duration-300">
             <Icon name="user" style={{ fontSize: 22 }} />
           </span>
           <span className="min-w-0 flex-1">
             <span className="mb-1 flex flex-wrap items-center gap-2">
-              <span className="text-[17px] font-semibold tracking-[-0.015em] text-slate-900 sm:text-[18px]">
+              <span className="text-[16px] font-semibold tracking-[-0.015em] text-ink sm:text-[20px]">
                 {t("customerCardTitle")}
               </span>
             </span>
-            <span className="block max-w-[500px] text-[13px] leading-[1.6] text-slate-500 sm:text-[14px]">
+            <span className="block max-w-[500px] text-[14px] leading-[1.6] text-ink-soft sm:text-[14px]">
               {t("customerCardDesc")}
             </span>
           </span>
@@ -450,7 +450,7 @@ export default function Landing({ directSignIn = false }) {
         </button>
         <button
           type="button"
-          className="role-card role-card-admin group relative flex min-h-[110px] w-full items-center gap-5 overflow-hidden rounded-[18px] border border-slate-300 bg-white px-5 py-4 text-left transition-all duration-300 ease-out sm:px-5"
+          className="role-card role-card-admin group relative flex min-h-[110px] w-full items-center gap-5 overflow-hidden rounded-card border border-line-strong bg-white px-5 py-4 text-left transition-all duration-300 ease-out sm:px-5"
           onClick={() => {
             setUsername("admin");
             setPassword("admin");
@@ -458,16 +458,16 @@ export default function Landing({ directSignIn = false }) {
           }}
         >
           <span className="role-accent role-accent-admin absolute inset-y-3 left-0 w-[3px] rounded-r-full" />
-          <span className="role-icon role-icon-admin relative z-10 flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-[15px] border transition-all duration-300">
+          <span className="role-icon role-icon-admin relative z-10 flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-card border transition-all duration-300">
             <Icon name="shield-check" style={{ fontSize: 22 }} />
           </span>
           <span className="min-w-0 flex-1">
             <span className="mb-1 flex flex-wrap items-center gap-2">
-              <span className="text-[17px] font-semibold tracking-[-0.015em] text-slate-900 sm:text-[18px]">
+              <span className="text-[16px] font-semibold tracking-[-0.015em] text-ink sm:text-[20px]">
                 {t("adminCardTitle")}
               </span>
             </span>
-            <span className="block max-w-[500px] text-[13px] leading-[1.6] text-slate-500 sm:text-[14px]">
+            <span className="block max-w-[500px] text-[14px] leading-[1.6] text-ink-soft sm:text-[14px]">
               {t("adminCardDesc")}
             </span>
           </span>
@@ -488,16 +488,16 @@ export default function Landing({ directSignIn = false }) {
           onClick={() => setIsLanguageMenuOpen((open) => !open)}
           aria-haspopup="listbox"
           aria-expanded={isLanguageMenuOpen}
-          className={`language-trigger flex min-h-[44px] w-full items-center justify-between gap-3 border bg-white px-4 py-2 text-[14px] font-semibold text-slate-700 shadow-[0_10px_26px_rgba(15,23,42,0.14)] transition-all duration-200 ${isLanguageMenuOpen ? "rounded-t-xl rounded-b-none border-slate-300 shadow-none" : "rounded-xl border-slate-300 hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-[0_14px_32px_rgba(15,23,42,0.18)]"}`}
+          className={`language-trigger flex min-h-[44px] w-full items-center justify-between gap-3 border bg-white px-4 py-2 text-[14px] font-semibold text-ink shadow-[0_10px_26px_rgba(15,23,42,0.14)] transition-all duration-200 ${isLanguageMenuOpen ? "rounded-t-xl rounded-b-none border-line-strong shadow-none" : "rounded-card border-line-strong hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-[0_14px_32px_rgba(15,23,42,0.18)]"}`}
         >
           <span className="flex items-center gap-2">
             <img src={selectedLanguage.image} alt={selectedLanguage.code} className="h-6 w-6 rounded-full object-cover" />
             <span>{selectedLanguage.code}</span>
           </span>
-          <span className={`text-[11px] transition-transform duration-200 ${isLanguageMenuOpen ? "rotate-180" : ""}`}>▾</span>
+          <span className={`text-[12px] transition-transform duration-200 ${isLanguageMenuOpen ? "rotate-180" : ""}`}>▾</span>
         </button>
         {isLanguageMenuOpen && (
-          <div className="language-menu absolute right-0 top-full w-full overflow-hidden rounded-b-xl border border-t-0 border-slate-300 bg-white p-1.5 shadow-[0_14px_30px_rgba(15,23,42,0.14)]">
+          <div className="language-menu absolute right-0 top-full w-full overflow-hidden rounded-b-xl border border-t-0 border-line-strong bg-white p-1.5 shadow-[0_14px_30px_rgba(15,23,42,0.14)]">
             {languageOptions.map(({ code, lang: optionLang, image }) => (
               <button
                 key={code}
@@ -506,11 +506,11 @@ export default function Landing({ directSignIn = false }) {
                   setLang(optionLang);
                   setIsLanguageMenuOpen(false);
                 }}
-                className={`language-option flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-xs font-semibold transition-all duration-150 ${lang === optionLang ? "bg-blue-700 text-white" : "text-slate-600 hover:bg-slate-100"}`}
+                className={`language-option flex w-full items-center gap-2 rounded-control px-3 py-2.5 text-left text-[12px] font-semibold transition-all duration-150 ${lang === optionLang ? "bg-blue-700 text-white" : "text-ink-soft hover:bg-mist"}`}
               >
                 <img src={image} alt={code} className="h-5 w-5 rounded-full object-cover" />
                 <span className="flex-1">{code}</span>
-                {lang === optionLang && <span className="text-sm">✓</span>}
+                {lang === optionLang && <span className="text-[14px]">✓</span>}
               </button>
             ))}
           </div>
@@ -573,8 +573,8 @@ export default function Landing({ directSignIn = false }) {
           isolation: isolate;
           position: relative;
           transform: translateZ(0);
-          border: 1px solid #dfe5eb !important;
-          border-top-color: #dfe5eb !important;
+          border: 1px solid var(--line) !important;
+          border-top-color: var(--line) !important;
           outline: none !important;
           -webkit-appearance: none !important;
           appearance: none !important;
@@ -595,21 +595,21 @@ export default function Landing({ directSignIn = false }) {
         .role-card:hover::before { opacity: 1; }
         .role-card-customer:hover {
           transform: translateY(-3px);
-          border-color: #b9d3ea !important;
-          border-top-color: #b9d3ea !important;
+          border-color: var(--line-strong) !important;
+          border-top-color: var(--line-strong) !important;
           box-shadow: 0 16px 34px rgba(24,95,165,0.13);
         }
         .role-card-admin {
-          border-color: #cfd4da !important;
-          border-top-color: #cfd4da !important;
+          border-color: var(--line-strong) !important;
+          border-top-color: var(--line-strong) !important;
           background: #ffffff !important;
-          color: #24282e;
+          color: var(--ink);
           box-shadow: 0 10px 30px rgba(15,23,42,0.06);
         }
         .role-card-admin:hover {
           transform: translateY(-3px);
-          border-color: #3a3f47 !important;
-          border-top-color: #3a3f47 !important;
+          border-color: var(--ink) !important;
+          border-top-color: var(--ink) !important;
           box-shadow: 0 16px 34px rgba(15,23,42,0.13);
         }
         .role-card:focus,
@@ -619,74 +619,74 @@ export default function Landing({ directSignIn = false }) {
           -webkit-tap-highlight-color: transparent;
         }
         .role-card-customer:focus-visible {
-          border-color: #8db5d9 !important;
+          border-color: var(--line-strong) !important;
           box-shadow: 0 0 0 3px rgba(24,95,165,0.11), 0 16px 34px rgba(24,95,165,0.12);
         }
         .role-card-admin:focus-visible {
-          border-color: #545a63 !important;
-          border-top-color: #545a63 !important;
+          border-color: var(--ink-soft) !important;
+          border-top-color: var(--ink-soft) !important;
           box-shadow: 0 0 0 3px rgba(17,24,39,0.10), 0 16px 34px rgba(15,23,42,0.11);
         }
-        .role-accent-customer { background: #2d73b7; }
-        .role-accent-admin { background: #24282e; }
+        .role-accent-customer { background: var(--brand-dark); }
+        .role-accent-admin { background: var(--ink); }
         .role-icon-customer {
-          border-color: #cfe1f2;
-          color: #185fa5;
-          background: #f7fbff;
+          border-color: var(--brand-tint);
+          color: var(--brand);
+          background: var(--brand-tint);
           box-shadow: 0 4px 12px rgba(24,95,165,0.05); 
         }
         .role-card-customer:hover .role-icon-customer {
-          color: #185fa5;
-          border-color: #9ec3e5;
-          background: #f0f7fd;
+          color: var(--brand);
+          border-color: var(--line-strong);
+          background: var(--brand-tint);
           box-shadow: 0 7px 16px rgba(24,95,165,0.10);
           transform: translateY(-1px);
         }
         .role-icon-admin {
-          border-color: #cfd4da;
-          color: #2f343b;
-          background: #f5f6f7;
+          border-color: var(--line-strong);
+          color: var(--ink);
+          background: var(--mist);
           box-shadow: 0 4px 12px rgba(15,23,42,0.05);
         }
         .role-card-admin:hover .role-icon-admin {
-          color: #15191f;
-          border-color: #9da3ab;
-          background: #eef0f2;
+          color: var(--ink);
+          border-color: var(--ink-soft);
+          background: var(--mist);
           box-shadow: 0 7px 16px rgba(15,23,42,0.10);
           transform: translateY(-1px);
         }
         .role-badge-customer {
-          color: #24659b;
-          background: #edf6fd;
-          border: 1px solid #d8e8f6;
+          color: var(--brand-dark);
+          background: var(--brand-tint);
+          border: 1px solid var(--brand-tint);
         }
         .role-badge-admin {
           color: #fff;
-          background: #24282e;
-          border: 1px solid #24282e;
+          background: var(--ink);
+          border: 1px solid var(--ink);
         }
         .role-arrow-customer {
-          border-color: #d5e4f1;
-          color: #185fa5;
-          background: #f8fbfe;
+          border-color: var(--brand-tint);
+          color: var(--brand);
+          background: var(--brand-tint);
           box-shadow: 0 5px 14px rgba(15,23,42,0.05);
         }
         .role-card-customer:hover .role-arrow-customer {
           color: #fff;
-          border-color: #185fa5;
-          background: #185fa5;
+          border-color: var(--brand);
+          background: var(--brand);
           box-shadow: 0 8px 18px rgba(24,95,165,0.18);
         }
         .role-arrow-admin {
-          border-color: #cfd4da;
-          color: #24282e;
-          background: #fafafa;
+          border-color: var(--line-strong);
+          color: var(--ink);
+          background: var(--mist);
           box-shadow: 0 5px 14px rgba(15,23,42,0.05);
         }
         .role-card-admin:hover .role-arrow-admin {
           color: #fff;
-          border-color: #24282e;
-          background: #24282e;
+          border-color: var(--ink);
+          background: var(--ink);
           box-shadow: 0 8px 18px rgba(15,23,42,0.18);
         }
         .role-card > span { will-change: transform; }
@@ -708,7 +708,7 @@ export default function Landing({ directSignIn = false }) {
           min-height: 44px;
           min-width: 132px;
           background: #ffffff !important;
-          border-color: #cbd5e1 !important;
+          border-color: var(--line-strong) !important;
           opacity: 1 !important;
           backdrop-filter: none;
           -webkit-backdrop-filter: none;
@@ -761,7 +761,7 @@ export default function Landing({ directSignIn = false }) {
           gap: 14px;
           margin-bottom: var(--auth-gap);
           padding: 0 0 calc(var(--auth-gap) - 2px);
-          border-bottom: 1px solid #e8edf2;
+          border-bottom: 1px solid var(--line);
           background: transparent;
         }
         .auth-context-icon {
@@ -772,14 +772,14 @@ export default function Landing({ directSignIn = false }) {
           align-items: center;
           justify-content: center;
           border-radius: 13px;
-          border: 1px solid #d8e3ee;
+          border: 1px solid var(--line);
           background: #ffffff;
-          color: #185fa5;
+          color: var(--brand);
           box-shadow: 0 5px 16px rgba(15, 23, 42, 0.06);
         }
         .auth-context-icon-admin {
-          border-color: #d9dde2;
-          color: #20242a;
+          border-color: var(--line);
+          color: var(--ink);
         }
         .auth-eyebrow {
           margin-bottom: 2px;
@@ -787,12 +787,12 @@ export default function Landing({ directSignIn = false }) {
           font-weight: 700;
           letter-spacing: 0.12em;
           text-transform: uppercase;
-          color: #94a3b8;
+          color: var(--ink-soft);
         }
         .auth-helper {
           font-size: 14px;
           line-height: 1.55;
-          color: #64748b;
+          color: var(--ink-soft);
         }
         .auth-form-section {
           width: 100%;
@@ -818,10 +818,10 @@ export default function Landing({ directSignIn = false }) {
         .auth-footer-hint {
           margin-top: var(--auth-gap);
           padding-top: 14px;
-          border-top: 1px solid #edf1f5;
+          border-top: 1px solid var(--mist);
           font-size: 13px;
           line-height: 1.5;
-          color: #94a3b8;
+          color: var(--ink-soft);
           text-align: center;
         }
         /* Unified modern input system — one look shared by every field on every
@@ -830,39 +830,39 @@ export default function Landing({ directSignIn = false }) {
         .auth-input {
           width: 100%;
           border-radius: var(--auth-radius);
-          border: 1.5px solid #e2e8f0;
-          background: #f8fafc;
+          border: 1.5px solid var(--line);
+          background: var(--mist);
           padding: 12px 14px;
           font-size: 16px;
-          color: #0f172a;
+          color: var(--ink);
           outline: none;
           transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
         }
-        .auth-input::placeholder { color: #94a3b8; }
-        .auth-input:hover { border-color: #cbd5e1; }
+        .auth-input::placeholder { color: var(--ink-soft); }
+        .auth-input:hover { border-color: var(--line-strong); }
         .auth-input:focus {
-          border-color: #185fa5;
+          border-color: var(--brand);
           background: #ffffff;
           box-shadow: 0 0 0 4px rgba(24, 95, 165, 0.10);
         }
         .auth-input:disabled {
-          background: #f1f5f9;
-          color: #94a3b8;
+          background: var(--mist);
+          color: var(--ink-soft);
           cursor: not-allowed;
         }
         .auth-input-error {
-          border-color: #fca5a5 !important;
-          background: #fff6f6 !important;
+          border-color: var(--alert) !important;
+          background: var(--alert-tint) !important;
         }
         .auth-input-error:focus {
-          border-color: #ef4444 !important;
+          border-color: var(--alert) !important;
           box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.10);
         }
         .auth-input-success {
-          border-color: #86efac !important;
+          border-color: var(--good) !important;
         }
         .auth-input-success:focus {
-          border-color: #22c55e !important;
+          border-color: var(--good) !important;
           box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.10);
         }
         /* Grouped input (country-code + phone) shares the same border/focus
@@ -872,20 +872,20 @@ export default function Landing({ directSignIn = false }) {
           align-items: stretch;
           width: 100%;
           border-radius: var(--auth-radius);
-          border: 1.5px solid #e2e8f0;
-          background: #f8fafc;
+          border: 1.5px solid var(--line);
+          background: var(--mist);
           overflow: hidden;
           transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
         }
-        .auth-input-group:hover { border-color: #cbd5e1; }
+        .auth-input-group:hover { border-color: var(--line-strong); }
         .auth-input-group:focus-within {
-          border-color: #185fa5;
+          border-color: var(--brand);
           background: #ffffff;
           box-shadow: 0 0 0 4px rgba(24, 95, 165, 0.10);
         }
-        .auth-input-group.auth-input-error { border-color: #fca5a5 !important; background: #fff6f6 !important; }
+        .auth-input-group.auth-input-error { border-color: var(--alert) !important; background: var(--alert-tint) !important; }
         .auth-input-group.auth-input-error:focus-within {
-          border-color: #ef4444 !important;
+          border-color: var(--alert) !important;
           box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.10);
         }
         .auth-input-group-prefix {
@@ -893,9 +893,9 @@ export default function Landing({ directSignIn = false }) {
           align-items: center;
           padding: 0 12px;
           font-size: 15px;
-          color: #64748b;
+          color: var(--ink-soft);
           background: rgba(15, 23, 42, 0.03);
-          border-right: 1px solid #e2e8f0;
+          border-right: 1px solid var(--line);
         }
         .auth-input-group input {
           flex: 1;
@@ -921,12 +921,12 @@ export default function Landing({ directSignIn = false }) {
           border-radius: 12px;
           border: 0;
           background: transparent;
-          color: #64748b;
+          color: var(--ink-soft);
           transition: background-color 160ms ease, color 160ms ease;
         }
         .auth-icon-button:hover {
-          background: #f1f5f9;
-          color: #1f2937;
+          background: var(--mist);
+          color: var(--ink);
         }
         .auth-icon-button:focus-visible {
           outline: none;
@@ -988,13 +988,13 @@ export default function Landing({ directSignIn = false }) {
                     />
                   </div>
                   <div className="mb-9 text-center home-register-enter">
-                    <h2 className="text-[clamp(34px,11vw,64px)] font-extrabold leading-none tracking-[0.055em] text-[#2947B5] sm:text-[72px] lg:text-[80px]">REGISTER</h2>
-                    <div className="brand-register-line mx-auto mt-4 h-1.5 w-24 rounded-full bg-gradient-to-r from-[#8EBBE1] via-[#185FA5] to-[#0C447C]" />
+                    <h2 className="text-[clamp(34px,11vw,64px)] font-semibold leading-none tracking-[0.055em] text-[var(--brand)] sm:text-[72px] lg:text-[80px]">REGISTER</h2>
+                    <div className="brand-register-line mx-auto mt-4 h-1.5 w-24 rounded-full bg-gradient-to-r from-[var(--line-strong)] via-[var(--brand)] to-[var(--brand-dark)]" />
                   </div>
                   <div className="mb-2 home-content-enter">
-                    <h2 className="text-center text-[26px] font-bold tracking-[-0.02em] text-slate-900 lg:text-[30px]">{t("landingRoleTitle")}</h2>
+                    <h2 className="text-center text-[32px] font-semibold tracking-[-0.02em] text-ink lg:text-[32px]">{t("landingRoleTitle")}</h2>
                   </div>
-                  <p className="mb-6 text-center text-base text-slate-500 lg:text-[16px] home-content-enter">{t("landingSubtitle")}</p>
+                  <p className="mb-6 text-center text-[16px] text-ink-soft lg:text-[16px] home-content-enter">{t("landingSubtitle")}</p>
                   <div className="home-cards-enter">
                     {roleSelector}
                   </div>
@@ -1037,7 +1037,7 @@ export default function Landing({ directSignIn = false }) {
                           />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h2 className="text-[26px] font-bold leading-tight text-slate-900 lg:text-[28px]">
+                          <h2 className="text-[32px] font-semibold leading-tight text-ink lg:text-[32px]">
                             {authMode === "Sign In"
                               ? t("signIn")
                               : signupStep === "verify"
@@ -1055,9 +1055,9 @@ export default function Landing({ directSignIn = false }) {
                       </div>
                       {/* ขั้นตอน Access Key ของ Sign Up — กด Verify เพื่อไปยัง Account details โดยยังไม่ตรวจ API */}
                       <div className={`auth-stagger-2 auth-form-section auth-verify-form ${authMode === "Sign Up" && signupStep === "verify" ? "block" : "hidden"}`}>
-                        <p className="mb-4 text-[15px] leading-6 text-slate-500">{t("identityVerificationDesc")}</p>
+                        <p className="mb-4 text-[16px] leading-6 text-ink-soft">{t("identityVerificationDesc")}</p>
                         <div className="mb-2">
-                          <label htmlFor="signup-verification-code" className="mb-1.5 block text-[15px] font-medium text-gray-600">
+                          <label htmlFor="signup-verification-code" className="mb-1.5 block text-[16px] font-medium text-gray-600">
                             {t("InvitationKey")}<span className="ml-0.5 text-red-700">*</span>
                           </label>
                           <input
@@ -1079,24 +1079,24 @@ export default function Landing({ directSignIn = false }) {
                             }`}
                           />
                           {invitationError ? (
-                            <p className="mt-1.5 text-[13px] font-medium text-red-600">{invitationError}</p>
+                            <p className="mt-1.5 text-[14px] font-medium text-red-600">{invitationError}</p>
                           ) : invitationVerified ? (
-                            <p className="mt-1.5 flex items-center gap-1 text-xs font-medium text-green-600">
+                            <p className="mt-1.5 flex items-center gap-1 text-[12px] font-medium text-green-600">
                               <Icon name="check-circle" style={{ fontSize: 14 }} />
                               {t("invitationKeyVerified")}
                             </p>
                           ) : (
-                            <p className="mt-1.5 text-[13px] text-slate-400">{t("invitationKeyHint")}</p>
+                            <p className="mt-1.5 text-[14px] text-ink-soft">{t("invitationKeyHint")}</p>
                           )}
                         </div>
                         {error && (
-                          <p className="mb-4 mt-4 rounded-lg bg-red-50 px-3 py-2 text-center text-sm font-medium text-red-600">{error}</p>
+                          <p className="mb-4 mt-4 rounded-control bg-red-50 px-3 py-2 text-center text-[14px] font-medium text-red-600">{error}</p>
                         )}
                         <button
                           type="button"
                           onClick={handleVerifyInvitation}
                           disabled={invitationVerifying}
-                          className="auth-primary-button flex w-full items-center justify-center gap-2 rounded-xl bg-[#185FA5] py-3.5 text-[16px] font-semibold text-white shadow-[0_10px_24px_rgba(24,95,165,0.18)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#0C447C] hover:shadow-[0_14px_28px_rgba(24,95,165,0.22)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+                          className="auth-primary-button flex w-full items-center justify-center gap-2 rounded-card bg-[var(--brand)] py-3.5 text-[16px] font-semibold text-white shadow-[0_10px_24px_rgba(24,95,165,0.18)] transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--brand-dark)] hover:shadow-[0_14px_28px_rgba(24,95,165,0.22)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                         >
                           {invitationVerifying && (
                             <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
@@ -1114,7 +1114,7 @@ export default function Landing({ directSignIn = false }) {
                           <>
                             <div className="mb-4 mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                               <div>
-                                <label className="mb-1.5 block text-[15px] font-medium text-gray-600">{t("firstName")}<span className="ml-0.5 text-red-700">*</span></label>
+                                <label className="mb-1.5 block text-[16px] font-medium text-gray-600">{t("firstName")}<span className="ml-0.5 text-red-700">*</span></label>
                                 <input
                                   type="text"
                                   value={firstName}
@@ -1123,7 +1123,7 @@ export default function Landing({ directSignIn = false }) {
                                 />
                               </div>
                               <div>
-                                <label className="mb-1.5 block text-[15px] font-medium text-gray-600">{t("lastName")}<span className="ml-0.5 text-red-700">*</span></label>
+                                <label className="mb-1.5 block text-[16px] font-medium text-gray-600">{t("lastName")}<span className="ml-0.5 text-red-700">*</span></label>
                                 <input
                                   type="text"
                                   value={lastName}
@@ -1134,7 +1134,7 @@ export default function Landing({ directSignIn = false }) {
                             </div>
                             <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                               <div>
-                                <label className="mb-1.5 block text-[15px] font-medium text-gray-600">{t("country")}<span className="ml-0.5 text-red-700">*</span></label>
+                                <label className="mb-1.5 block text-[16px] font-medium text-gray-600">{t("country")}<span className="ml-0.5 text-red-700">*</span></label>
                                 <div className="relative">
                                   <input
                                     type="text"
@@ -1149,12 +1149,12 @@ export default function Landing({ directSignIn = false }) {
                                     className={`auth-input ${fieldErrors.country ? "auth-input-error" : ""}`}
                                   />
                                   {isCountryOpen && filteredCountries.length > 0 && (
-                                    <ul className="absolute z-10 mt-1 max-h-48 w-full overflow-auto rounded-lg border border-gray-300 bg-white shadow-lg">
+                                    <ul className="absolute z-10 mt-1 max-h-48 w-full overflow-auto rounded-control border border-gray-300 bg-white shadow-lg">
                                       {filteredCountries.map((c) => (
                                         <li key={c.code}>
                                           <button
                                             type="button"
-                                            className="flex w-full items-center justify-between px-3 py-2 text-left text-[14px] text-slate-700 hover:bg-slate-100"
+                                            className="flex w-full items-center justify-between px-3 py-2 text-left text-[14px] text-ink hover:bg-mist"
                                             onMouseDown={(e) => e.preventDefault()}
                                             onClick={() => handleCountrySelect(c.name)}
                                           >
@@ -1165,10 +1165,10 @@ export default function Landing({ directSignIn = false }) {
                                     </ul>
                                   )}
                                 </div>
-                                {fieldErrors.country && <p className="mt-1.5 text-[13px] font-medium text-red-600">{fieldErrors.country}</p>}
+                                {fieldErrors.country && <p className="mt-1.5 text-[14px] font-medium text-red-600">{fieldErrors.country}</p>}
                               </div>
                               <div>
-                                <label className="mb-1.5 block text-[15px] font-medium text-gray-600">{t("phoneNumber")}<span className="ml-0.5 text-red-700">*</span></label>
+                                <label className="mb-1.5 block text-[16px] font-medium text-gray-600">{t("phoneNumber")}<span className="ml-0.5 text-red-700">*</span></label>
                                 <div className={`auth-input-group ${fieldErrors.phone ? "auth-input-error" : ""}`}>
                                   {currentDialPrefix && (
                                     <span className="auth-input-group-prefix">
@@ -1185,15 +1185,15 @@ export default function Landing({ directSignIn = false }) {
                                     }}
                                   />
                                 </div>
-                                {fieldErrors.phone && <p className="mt-1.5 text-[13px] font-medium text-red-600">{fieldErrors.phone}</p>}
+                                {fieldErrors.phone && <p className="mt-1.5 text-[14px] font-medium text-red-600">{fieldErrors.phone}</p>}
                               </div>
                             </div>
-                            <div className="mb-5 border-t border-slate-100" />
+                            <div className="mb-5 border-t border-line" />
                           </>
                         )}
                         <div className="mb-4 space-y-4">
                           <div>
-                            <label htmlFor="auth-username" className="mb-1.5 block text-[15px] font-medium text-gray-600">
+                            <label htmlFor="auth-username" className="mb-1.5 block text-[16px] font-medium text-gray-600">
                               {t(authMode === "Sign Up" ? "signupUsernameLabel" : "loginIdentifierLabel")}<span className="ml-0.5 text-red-700">*</span>
                             </label>
                             <input
@@ -1220,13 +1220,13 @@ export default function Landing({ directSignIn = false }) {
                               className={`auth-input ${fieldErrors.username ? "auth-input-error" : ""}`}
                             />
                             {authMode === "Sign Up" && (
-                              <p id="auth-username-help" className="mt-1.5 text-[13px] leading-snug text-slate-500">{t("signupUsernameHelp")}</p>
+                              <p id="auth-username-help" className="mt-1.5 text-[14px] leading-snug text-ink-soft">{t("signupUsernameHelp")}</p>
                             )}
-                            {fieldErrors.username && <p className="mt-1.5 text-[13px] font-medium text-red-600">{fieldErrors.username}</p>}
+                            {fieldErrors.username && <p className="mt-1.5 text-[14px] font-medium text-red-600">{fieldErrors.username}</p>}
                           </div>
                           {authMode === "Sign Up" && (
                             <div>
-                              <label htmlFor="auth-email" className="mb-1.5 block text-[15px] font-medium text-gray-600">
+                              <label htmlFor="auth-email" className="mb-1.5 block text-[16px] font-medium text-gray-600">
                                 {t("email")}<span className="ml-0.5 text-red-700">*</span>
                               </label>
                               <input
@@ -1243,7 +1243,7 @@ export default function Landing({ directSignIn = false }) {
                                 }}
                                 className={`auth-input ${fieldErrors.email ? "auth-input-error" : ""}`}
                               />
-                              {fieldErrors.email && <p className="mt-1.5 text-[13px] font-medium text-red-600">{fieldErrors.email}</p>}
+                              {fieldErrors.email && <p className="mt-1.5 text-[14px] font-medium text-red-600">{fieldErrors.email}</p>}
                             </div>
                           )}
                           {authMode === "Sign Up" && (
@@ -1268,7 +1268,7 @@ export default function Landing({ directSignIn = false }) {
                           {authMode === "Sign Up" && <div className="mb-4"><SearchableSelect label={t("productType")} required value={productFamily}
                             options={[{ value: "temp", label: "Temp" }, { value: "avicore", label: "AviCore" }]}
                             onChange={({ value }) => setProductFamily(value)} /></div>}
-                          <label className="mb-1.5 block text-[15px] font-medium text-gray-600">{t("password")}<span className="ml-0.5 text-red-700">*</span></label>
+                          <label className="mb-1.5 block text-[16px] font-medium text-gray-600">{t("password")}<span className="ml-0.5 text-red-700">*</span></label>
                           <div className="relative">
                             <input
                               type={showPassword ? "text" : "password"}
@@ -1284,18 +1284,18 @@ export default function Landing({ directSignIn = false }) {
                             <button
                               type="button"
                               onClick={() => setShowPassword((v) => !v)}
-                              className="absolute inset-y-0 right-0 flex w-9 items-center justify-center text-slate-400 hover:text-slate-600"
+                              className="absolute inset-y-0 right-0 flex w-9 items-center justify-center text-ink-soft hover:text-ink-soft"
                               aria-label={showPassword ? t("hidePassword") : t("showPassword")}
                               tabIndex={-1}
                             >
                               <Icon name={showPassword ? "eye-off" : "eye"} style={{ fontSize: 16 }} />
                             </button>
                           </div>
-                          {fieldErrors.password && <p className="mt-1.5 text-[13px] font-medium text-red-600">{fieldErrors.password}</p>}
+                          {fieldErrors.password && <p className="mt-1.5 text-[14px] font-medium text-red-600">{fieldErrors.password}</p>}
                         </div>
                         {authMode === "Sign Up" && (
                           <div className="mb-4">
-                            <label className="mb-1.5 block text-[15px] font-medium text-gray-600">{t("confirmPassword")}<span className="ml-0.5 text-red-700">*</span></label>
+                            <label className="mb-1.5 block text-[16px] font-medium text-gray-600">{t("confirmPassword")}<span className="ml-0.5 text-red-700">*</span></label>
                             <div className="relative">
                               <input
                                 type={showConfirmPassword ? "text" : "password"}
@@ -1310,14 +1310,14 @@ export default function Landing({ directSignIn = false }) {
                               <button
                                 type="button"
                                 onClick={() => setShowConfirmPassword((v) => !v)}
-                                className="absolute inset-y-0 right-0 flex w-9 items-center justify-center text-slate-400 hover:text-slate-600"
+                                className="absolute inset-y-0 right-0 flex w-9 items-center justify-center text-ink-soft hover:text-ink-soft"
                                 aria-label={showConfirmPassword ? t("hidePassword") : t("showPassword")}
                                 tabIndex={-1}
                               >
                                 <Icon name={showConfirmPassword ? "eye-off" : "eye"} style={{ fontSize: 16 }} />
                               </button>
                             </div>
-                            {fieldErrors.confirmPassword && <p className="mt-1.5 text-[13px] font-medium text-red-600">{fieldErrors.confirmPassword}</p>}
+                            {fieldErrors.confirmPassword && <p className="mt-1.5 text-[14px] font-medium text-red-600">{fieldErrors.confirmPassword}</p>}
                           </div>
                         )}
                         {/* Cloudflare Turnstile จำเป็นทั้ง Sign In และ Sign Up (backend เช็ค captcha_token ทั้งคู่) */}
@@ -1325,21 +1325,21 @@ export default function Landing({ directSignIn = false }) {
                           <CaptchaField ref={captchaRef} onVerifiedChange={setCaptchaVerified} />
                         </div>
                         {error && (
-                          <p role="alert" className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-center text-sm font-medium text-red-600">{error}</p>
+                          <p role="alert" className="mb-4 rounded-control bg-red-50 px-3 py-2 text-center text-[14px] font-medium text-red-600">{error}</p>
                         )}
                         {authMode === "Sign In" && loginRetryAt > 0 && (
-                          <p role="status" className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-center text-sm font-medium text-red-600">
+                          <p role="status" className="mb-4 rounded-control bg-red-50 px-3 py-2 text-center text-[14px] font-medium text-red-600">
                             {t("signinRateLimited")}
                           </p>
                         )}
                         {authMode === "Sign In" && loginConnectionError && (
-                          <p role="alert" className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-center text-sm font-medium text-red-600">
+                          <p role="alert" className="mb-4 rounded-control bg-red-50 px-3 py-2 text-center text-[14px] font-medium text-red-600">
                             {t("signinConnectionError")}
                           </p>
                         )}
                         <button
                           type="submit"
-                          className="auth-primary-button mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-[#185FA5] py-3.5 text-[16px] font-semibold text-white shadow-[0_10px_24px_rgba(24,95,165,0.18)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#0C447C] hover:shadow-[0_14px_28px_rgba(24,95,165,0.22)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+                          className="auth-primary-button mt-1 flex w-full items-center justify-center gap-2 rounded-card bg-[var(--brand)] py-3.5 text-[16px] font-semibold text-white shadow-[0_10px_24px_rgba(24,95,165,0.18)] transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--brand-dark)] hover:shadow-[0_14px_28px_rgba(24,95,165,0.22)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                           disabled={authLoading || !captchaVerified || (authMode === "Sign In" && loginRetryAt > 0)}
                         >
                           {authLoading && (
@@ -1356,7 +1356,7 @@ export default function Landing({ directSignIn = false }) {
                               setAuthMode("Sign Up");
                               handleClearData();
                             }}
-                            className="mt-3 flex min-h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-white px-4 py-3 text-[16px] font-semibold text-brand transition hover:border-brand hover:bg-brand-tint focus-visible:outline-brand"
+                            className="mt-3 flex min-h-12 w-full items-center justify-center rounded-card border border-line-strong bg-white px-4 py-3 text-[16px] font-semibold text-brand transition hover:border-brand hover:bg-brand-tint focus-visible:outline-brand"
                           >
                             {t("signUp")}
                           </button>
@@ -1375,7 +1375,7 @@ export default function Landing({ directSignIn = false }) {
                               setAuthMode("Sign In");
                               handleClearData();
                             }}
-                            className="text-[14px] text-slate-400 transition hover:text-blue-700"
+                            className="text-[14px] text-ink-soft transition hover:text-blue-700"
                           >
                             {t("alreadyHaveAccount")}
                           </button>
