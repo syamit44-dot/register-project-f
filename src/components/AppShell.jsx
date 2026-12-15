@@ -266,6 +266,8 @@ export function LanguageSwitcher({ dark = false, collapsed = false }) {
   const current = LANG_OPTIONS.find((o) => o.lang === lang) ?? LANG_OPTIONS[1];
 
   if (dark) {
+    // Sidebar version: same white card as the landing page switcher, but it opens UPWARD
+    // (it sits at the bottom of the sidebar). Collapsed sidebar: flag only, menu opens to the right.
     return (
       <div className="relative">
         <button
@@ -274,34 +276,43 @@ export function LanguageSwitcher({ dark = false, collapsed = false }) {
           aria-haspopup="listbox"
           aria-expanded={open}
           title={collapsed ? current.code : undefined}
-          className={`flex h-10 w-full items-center rounded-control text-left text-[14px] font-medium text-[color:var(--nav-muted)] transition duration-200 hover:bg-white/5 hover:text-white ${
-            collapsed ? "justify-center px-0" : "justify-between gap-3 px-3"
+          className={`flex min-h-[44px] w-full items-center border bg-white text-[14px] font-semibold text-ink transition-all duration-200 ${
+            collapsed ? "justify-center px-0" : "justify-between gap-3 px-4 py-2"
+          } ${
+            open && !collapsed
+              ? "rounded-b-xl rounded-t-none border-line-strong shadow-none"
+              : "rounded-xl border-line-strong shadow-[0_10px_26px_rgba(15,23,42,0.14)] hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(15,23,42,0.18)]"
           }`}
         >
-          <span className={`flex items-center ${collapsed ? "" : "gap-3"}`}>
-            <img src={current.image} alt={current.code} className="h-[18px] w-[18px] shrink-0 rounded-full object-cover" />
+          <span className="flex items-center gap-2">
+            <img src={current.image} alt={current.code} className="h-6 w-6 rounded-full object-cover" />
             {!collapsed && <span>{current.code}</span>}
           </span>
-          {!collapsed && <span className={`text-[10px] transition-transform duration-200 ${open ? "rotate-180" : ""}`}>▾</span>}
+          {!collapsed && <span className={`text-[11px] transition-transform duration-200 ${open ? "" : "rotate-180"}`}>▾</span>}
         </button>
         {open && (
           <>
             <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
             <div
-              className={`absolute z-20 overflow-hidden rounded-xl border border-white/10 bg-[var(--sidebar-raised)] p-1.5 shadow-[0_16px_32px_rgba(0,0,0,0.35)] ${
-                collapsed ? "left-full top-0 ml-2 w-44" : "left-0 top-full mt-1 w-full"
+              role="listbox"
+              className={`absolute z-20 overflow-hidden border border-line-strong bg-white p-1.5 ${
+                collapsed
+                  ? "bottom-0 left-full ml-2 w-40 rounded-xl shadow-[0_14px_30px_rgba(15,23,42,0.14)]"
+                  : "bottom-full left-0 w-full rounded-t-xl border-b-0 shadow-[0_-14px_30px_rgba(15,23,42,0.14)]"
               }`}
             >
               {LANG_OPTIONS.map((o) => (
                 <button
                   key={o.code}
                   type="button"
+                  role="option"
+                  aria-selected={lang === o.lang}
                   onClick={() => {
                     setLang(o.lang);
                     setOpen(false);
                   }}
-                  className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold transition-all duration-150 ${
-                    lang === o.lang ? "bg-brand text-white" : "text-white/70 hover:bg-white/10 hover:text-white"
+                  className={`flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-xs font-semibold transition-all duration-150 ${
+                    lang === o.lang ? "bg-brand text-white" : "text-ink-soft hover:bg-mist"
                   }`}
                 >
                   <img src={o.image} alt={o.code} className="h-5 w-5 rounded-full object-cover" />
