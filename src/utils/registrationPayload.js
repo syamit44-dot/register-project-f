@@ -69,17 +69,18 @@ export function registrationPayload(data, t, isDealer = false, original = null, 
     }
     for (const field of enabled) {
       const item = house[field.models]?.[0];
-      const serialOnly = productFamily === "avicore" && field.output === "device";
-      const communication = !serialOnly && house[field.communication];
-      const type = communication?.smartlink ? "SMARTLINK" : communication?.tempview ? "TEMPVIEW" : "";
-      const needsSmartlinkSerial = field.output === "device" && type === "SMARTLINK";
-      if (!item?.model_id || !item.serial_number?.trim() || (!serialOnly && !type)
+      // AviCore controllers are always SmartLink; the backend copies the controller S/N into smartlinkSN.
+      const forcedSmartlink = productFamily === "avicore" && field.output === "device";
+      const communication = house[field.communication];
+      const type = forcedSmartlink || communication?.smartlink ? "SMARTLINK" : communication?.tempview ? "TEMPVIEW" : "";
+      const needsSmartlinkSerial = field.output === "device" && type === "SMARTLINK" && !forcedSmartlink;
+      if (!item?.model_id || !item.serial_number?.trim() || !type
         || (needsSmartlinkSerial && !house.smartlink_serial_number?.trim())) {
         throw new RegistrationInputError(t("registrationHouseIncomplete", { house: houseName }), 1);
       }
       const row = {
         house: String(index + 1),
-        ...(!serialOnly && { type }),
+        type,
         [field.modelField]: item.model_id,
         [field.serialField]: item.serial_number.trim(),
       };

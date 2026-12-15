@@ -277,16 +277,6 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
   const [showSerialErrors, setShowSerialErrors] = useState(false);
   const [equipmentModels, setEquipmentModels] = useState(null);
   const aviCore = productFamily === "avicore";
-  const aviModels = equipmentModels?.filter((model) => model.category === "AVICORE");
-  const soleModel = aviCore && aviModels?.length === 1 ? aviModels[0] : null;
-  useEffect(() => {
-    if (!soleModel || !draft?.model_enabled || selectedModel) return;
-    onEditorChange((prev) => !prev?.draft ? prev : ({
-      ...prev,
-      draft: { ...prev.draft, device_models: [{ ...prev.draft.device_models[0],
-        model: soleModel.code, model_id: soleModel.id, model_name: soleModel.name }] },
-    }));
-  }, [soleModel, draft?.model_enabled, selectedModel, onEditorChange]);
   const [catalogState, setCatalogState] = useState("loading");
   const [catalogAttempt, setCatalogAttempt] = useState(0);
 
@@ -451,8 +441,11 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
   }
 
   // Render ตัวเลือกการเชื่อมต่อ (TempView / SmartLink) สำหรับหัวข้อใดหัวข้อหนึ่งโดยเฉพาะ
-  function renderCommunicationPicker(section, { showSmartlinkSerial = false } = {}) {
-    const communication = draft[section];
+  // forcedSmartlink: AviCore controllers always connect through SmartLink (no TempView/cloud choice,
+  // the backend fills the SmartLink S/N from the controller S/N).
+  function renderCommunicationPicker(section, { showSmartlinkSerial = false, forcedSmartlink = false } = {}) {
+    const communication = forcedSmartlink ? { tempview: false, smartlink: true } : draft[section];
+    const options = forcedSmartlink ? COMMUNICATION_OPTIONS.filter((option) => option.key === "smartlink") : COMMUNICATION_OPTIONS;
     const isOnboard = section === "silonic_communication" || section === "egg_communication";
     const missing = !communication.smartlink && !communication.tempview;
     const invalid = showSerialErrors && missing;
@@ -473,7 +466,7 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
           data-missing-communication={missing ? "" : undefined}
           className={`mt-2.5 flex flex-wrap gap-2 rounded-xl outline-none ${invalid ? "ring-2 ring-alert ring-offset-4" : ""}`}
         >
-          {COMMUNICATION_OPTIONS.map((option) => {
+          {options.map((option) => {
             const active = communication[option.key];
             const label = option.key === "smartlink" && isOnboard ? `${t(option.labelKey)} onboard` : t(option.labelKey);
             const helpId = `${section}-${option.key}-help`;
@@ -488,8 +481,9 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
               >
                 <button
                   type="button"
-                  onClick={() => selectDraftCommunication(section, option.key)}
+                  onClick={() => { if (!forcedSmartlink) selectDraftCommunication(section, option.key); }}
                   aria-pressed={active}
+                  aria-disabled={forcedSmartlink || undefined}
                   className="inline-flex items-center gap-1.5 rounded-l-full py-2 pl-4 pr-2 transition hover:bg-current/5 focus-visible:outline focus-visible:-outline-offset-2"
                 >
                   {active && <Icon name="check" style={{ fontSize: 12 }} />}
@@ -510,7 +504,7 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
           })}
         </div>
         {invalid && <p id={errorId} role="alert" className="mt-2 text-xs text-alert">{t("communicationRequired")}</p>}
-        {COMMUNICATION_OPTIONS.map((option) => {
+        {options.map((option) => {
           const helpId = `${section}-${option.key}-help`;
           const label = option.key === "smartlink" && isOnboard ? `${t(option.labelKey)} onboard` : t(option.labelKey);
           return (
@@ -521,7 +515,7 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
           );
         })}
 
-        {showSmartlinkSerial && communication.smartlink && (
+        {showSmartlinkSerial && !forcedSmartlink && communication.smartlink && (
           <div className="mt-2.5">
             <EquipmentSerialField
               smartlink
@@ -724,12 +718,12 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
                       <div className="flex-1">
                         <div className="flex flex-col gap-3 sm:flex-row">
                           <div className="min-w-0 flex-1">
-                            {soleModel ? <p className="text-sm font-semibold text-ink">{soleModel.name}</p> : renderModelSelect(productFamily === "avicore" ? "AVICORE" : "CONTROLLER", selectedModel, draft.device_models[0]?.model_name ?? modelData[selectedModel]?.name ?? selectedModel, (option) => selectEquipment("device_models", "model", option))}
+                            {renderModelSelect(productFamily === "avicore" ? "AVICORE" : "CONTROLLER", selectedModel, draft.device_models[0]?.model_name ?? modelData[selectedModel]?.name ?? selectedModel, (option) => selectEquipment("device_models", "model", option))}
                           </div>
                           {!isBulkEditing && (
                             <EquipmentSerialField
                               showError={showSerialErrors}
-                              label={aviCore ? "AviCore S/N" : "S / N"}
+                              label="S / N"
                               disabled={!selectedModel}
                               value={draft.device_models?.[0]?.serial_number ?? ""}
                               onChange={(value) => changeEquipmentSerial("device_models", value)}
