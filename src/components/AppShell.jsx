@@ -5,6 +5,7 @@ import Modal from "./Modal";
 import { useLanguage } from "../i18n.jsx";
 import aviCoreLogo from "../assets/images/avicore-logo.png";
 import siamLogo from "../assets/images/siam-water-flame-logo.png";
+import swfLogo from "../assets/images/SWFLogo.png";
 import engFlag from "../assets/icon/ENG.png";
 import thaFlag from "../assets/icon/THA.png";
 import chaFlag from "../assets/icon/CHA.png";
@@ -114,7 +115,10 @@ function SidebarContent({ active, onNavigate, onSignOutClick, extra, collapsed, 
             <img src={aviCoreLogo} alt={collapsed ? "AviCore" : ""} width={36} height={36} className="h-9 w-9 rounded-control" />
             {!collapsed && <span className="text-base font-semibold text-white">AviCore</span>}
           </div>
-        ) : !collapsed && (
+        ) : collapsed ? (
+          // Temp, collapsed: square SWF mark, same size and place as the collapsed AviCore logo
+          <img src={swfLogo} alt="Siam Water Flame" width={36} height={36} className="h-9 w-9 rounded-control bg-white object-contain" />
+        ) : (
           <div className="rounded-control bg-white p-2.5">
             <img src={siamLogo} alt="Siam Water Flame" className="h-auto w-full object-contain" />
           </div>
