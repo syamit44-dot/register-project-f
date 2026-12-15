@@ -202,7 +202,11 @@ export function registrationStepStatus(data, t, isDealer = false, original = nul
   const farm = !validateFarmInformation(data, t, original);
   const devices = passes(() => collectEquipment(data, t, original, productFamily));
   const { appModelIds } = collectEquipment(data, t, original, productFamily, true);
-  const users = passes(() => collectAppUsers(data, t, isDealer, original, appModelIds));
+  // App users: at least one real (non-placeholder) user, each with a device model and username, and all rules pass.
+  const addedUsers = data.app_users.filter((user) => user.device_model || user.email || user.username !== "default1234");
+  const users = addedUsers.length > 0
+    && addedUsers.every((user) => user.device_model && user.username?.trim())
+    && passes(() => collectAppUsers(data, t, isDealer, original, appModelIds));
   const confirm = original ? farm && devices && users : Boolean(data.pdpa_consent);
   return [farm, devices, users, confirm];
 }
