@@ -250,7 +250,7 @@ function FarmEditLoader({ farmId, isAdmin }) {
   return <CustomerForm initialValues={registration.data} productFamily={registration.productFamily} isDealer={registration.isDealer} isAdmin={isAdmin} />;
 }
 
-export default function CustomerForm({ initialValues = initialData, productFamily = getAuth()?.product_family ?? "standard", isDealer = getAuth()?.account_type === "dealer", isAdmin = false }) {
+export default function CustomerForm({ initialValues = initialData, productFamily = getAuth()?.product_family ?? "temp", isDealer = getAuth()?.account_type === "dealer", isAdmin = false }) {
   const navigate = useNavigate();
   const { t } = useLanguage();
   const editing = Boolean(initialValues.id);

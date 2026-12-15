@@ -25,7 +25,7 @@ export function toFarmSummary({ farm, device, alarm, egg, silonic, userapp }, mo
 
   return {
     id: farm.id,
-    product_family: farm.product_family ?? "standard",
+    product_family: farm.product_family ?? "temp",
     icon_id: farm.icon_id,
     icon_text: farm.icon_text,
     farm_name: farm.nameFarm,

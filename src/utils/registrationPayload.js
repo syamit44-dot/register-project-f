@@ -49,7 +49,7 @@ export function appUserCounts(users) {
   };
 }
 
-export function registrationPayload(data, t, isDealer = false, original = null, productFamily = "standard") {
+export function registrationPayload(data, t, isDealer = false, original = null, productFamily = "temp") {
   const farmError = validateFarmInformation(data, t, original);
   if (farmError) throw new RegistrationInputError(farmError, 0);
 

@@ -45,7 +45,7 @@ const heroSlides = [
 
 export default function Landing({ directSignIn = false }) {
   const navigate = useNavigate();
-  const [productFamily, setProductFamily] = useState("standard");
+  const [productFamily, setProductFamily] = useState("temp");
   const [page, setPage] = useState(directSignIn ? "customer" : "");
   const [isLoginOpen, setIsLoginOpen] = useState(directSignIn);
   const { t, lang, setLang } = useLanguage(isLoginOpen && page === "admin" ? "en" : undefined);
@@ -364,7 +364,7 @@ export default function Landing({ directSignIn = false }) {
   const handleClearData = () => {
     setLoginConnectionError(false);
     setAccountType("");
-    setProductFamily("standard");
+    setProductFamily("temp");
     setPassword("");
     setUsername("");
     setEmail("");
@@ -1266,7 +1266,7 @@ export default function Landing({ directSignIn = false }) {
                         </div>
                         <div className="mb-4">
                           {authMode === "Sign Up" && <div className="mb-4"><SearchableSelect label={t("productType")} required value={productFamily}
-                            options={[{ value: "standard", label: "Standard" }, { value: "avicore", label: "AviCore" }]}
+                            options={[{ value: "temp", label: "Temp" }, { value: "avicore", label: "AviCore" }]}
                             onChange={({ value }) => setProductFamily(value)} /></div>}
                           <label className="mb-1.5 block text-[15px] font-medium text-gray-600">{t("password")}<span className="ml-0.5 text-red-700">*</span></label>
                           <div className="relative">

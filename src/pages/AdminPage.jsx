@@ -493,7 +493,7 @@ export default function AdminPage() {
 
                         <label className="mt-3 block text-sm">{t("productType")}
                           <select className="mt-1 w-full rounded border p-2" value={family} onChange={(event) => setFamily(event.target.value)}>
-                            <option value="">All</option><option value="standard">Standard</option><option value="avicore">AviCore</option>
+                            <option value="">All</option><option value="temp">Temp</option><option value="avicore">AviCore</option>
                           </select>
                         </label>
                         <div className="mt-2.5 border-t border-slate-100 pt-2.5">
