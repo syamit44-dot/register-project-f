@@ -68,9 +68,26 @@ export function AppShellStyles() {
 export function LoadingPanel() {
   const { t } = useLanguage();
   return (
-    <p role="status" className="rounded-lg border border-slate-200 bg-white p-10 text-center text-[13.5px] text-slate-500">
+    <p role="status" className="v2-card p-10 text-center text-[14px] text-ink-soft">
       {t("loading")}
     </p>
+  );
+}
+
+// v2 nav row: 40px, 6px corners, muted text; the active row gets a darker fill + brand-coloured icon
+function navRowClass(isActive, collapsed) {
+  return `app-nav-item flex h-10 w-full items-center rounded-control text-left text-[14px] font-medium ${
+    collapsed ? "justify-center px-0" : "gap-3 px-3"
+  } ${isActive ? "bg-[var(--nav-active)] text-[color:var(--nav-text)]" : "text-[color:var(--nav-muted)] hover:bg-white/5 hover:text-white"}`;
+}
+
+function NavIcon({ name, isActive }) {
+  return (
+    <Icon
+      name={name}
+      className={isActive ? "text-[color:var(--nav-icon)]" : ""}
+      style={{ fontSize: 18 }}
+    />
   );
 }
 
@@ -90,21 +107,21 @@ function SidebarContent({ active, onNavigate, onSignOutClick, extra, collapsed, 
   }
 
   return (
-    <div className="flex h-full flex-col">
-      <div className={collapsed ? "pb-2 pt-6" : "px-5 pb-5 pt-6"}>
+    <div className="flex h-full flex-col gap-6 px-3 py-5">
+      <div className={collapsed ? "flex justify-center" : "px-2"}>
         {isAviCore ? (
           <div className={`flex items-center gap-3 ${collapsed ? "justify-center" : ""}`}>
-            <img src={aviCoreLogo} alt={collapsed ? "AviCore" : ""} width={48} height={48} className="h-12 w-12 rounded-lg" />
+            <img src={aviCoreLogo} alt={collapsed ? "AviCore" : ""} width={36} height={36} className="h-9 w-9 rounded-control" />
             {!collapsed && <span className="text-base font-semibold text-white">AviCore</span>}
           </div>
         ) : !collapsed && (
-          <div className="rounded-2xl bg-white p-3">
+          <div className="rounded-control bg-white p-2.5">
             <img src={siamLogo} alt="Siam Water Flame" className="h-auto w-full object-contain" />
           </div>
         )}
       </div>
 
-      <nav className="mt-1 space-y-1.5 px-3">
+      <nav className="flex flex-col gap-1">
         {navItems.map((item) => {
           const isActive = item.key === active;
           const label = item.labelKey ? t(item.labelKey) : item.label;
@@ -114,29 +131,21 @@ function SidebarContent({ active, onNavigate, onSignOutClick, extra, collapsed, 
               type="button"
               onClick={() => go(item)}
               title={collapsed ? label : undefined}
-              className={`app-nav-item relative flex w-full items-center overflow-hidden rounded-xl py-2.5 text-left text-[14px] font-medium ${
-                collapsed ? "justify-center px-0" : "gap-3 px-3"
-              } ${isActive ? "bg-[var(--nav-active)] text-[color:var(--nav-text)] shadow-[0_6px_16px_rgba(0,0,0,0.18)]" : "text-white/70 hover:bg-white/5 hover:text-white"}`}
+              aria-current={isActive ? "page" : undefined}
+              className={navRowClass(isActive, collapsed)}
             >
-              {isActive && !collapsed && <span className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-[var(--nav-marker)]" />}
-              <span
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition duration-200 ${
-                  isActive ? "bg-[var(--nav-icon)] text-[color:var(--nav-text)]" : "bg-white/10 text-white/70"
-                }`}
-              >
-                <Icon name={item.icon} style={{ fontSize: 16 }} />
-              </span>
-              {!collapsed && <span className={isActive ? "font-semibold" : ""}>{label}</span>}
+              <NavIcon name={item.icon} isActive={isActive} />
+              {!collapsed && <span>{label}</span>}
             </button>
           );
         })}
       </nav>
 
       {/* พื้นที่เสริม — เนื้อหาเฉพาะหน้า (เช่น ค้นหา/กรอง ของหน้า My Farms) ต่อท้ายเมนูหลัก ซ่อนตอนพับ */}
-      {extra && !collapsed && <div className="mt-6 flex-1 overflow-y-auto px-4 pb-4">{extra}</div>}
+      {extra && !collapsed && <div className="min-h-0 flex-1 overflow-y-auto px-1">{extra}</div>}
       {(!extra || collapsed) && <div className="flex-1" />}
 
-      <div className={`flex flex-col gap-1.5 ${collapsed ? "px-2 pb-6" : "px-3 pb-6"}`}>
+      <div className="flex flex-col gap-1 border-t border-[color:var(--nav-divider)] pt-3">
         <LanguageSwitcher dark collapsed={collapsed} />
         <button
           type="button"
@@ -145,34 +154,37 @@ function SidebarContent({ active, onNavigate, onSignOutClick, extra, collapsed, 
             onNavigate?.();
           }}
           title={collapsed ? t("navAccount") : undefined}
-          className={`flex w-full items-center rounded-xl py-2.5 text-left text-[14px] font-medium transition duration-200 ${
-            collapsed ? "justify-center px-0" : "gap-3 px-3"
-          } ${active === "account" ? "bg-[var(--nav-active)] text-[color:var(--nav-text)]" : "text-white/70 hover:bg-white/5 hover:text-white"}`}
+          aria-current={active === "account" ? "page" : undefined}
+          className={navRowClass(active === "account", collapsed)}
         >
-          <span
-            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition duration-200 ${
-              active === "account" ? "bg-[var(--nav-icon)] text-[color:var(--nav-text)]" : "bg-white/10"
-            }`}
-          >
-            <Icon name="user" style={{ fontSize: 16 }} />
-          </span>
-          {!collapsed && <span className={active === "account" ? "font-semibold" : ""}>{t("navAccount")}</span>}
+          <NavIcon name="user" isActive={active === "account"} />
+          {!collapsed && <span>{t("navAccount")}</span>}
         </button>
         <button
           type="button"
           onClick={onSignOutClick}
           title={collapsed ? t("signOut") : undefined}
-          className={`flex w-full items-center rounded-xl py-2.5 text-left text-[14px] font-medium text-[#F2A79B] transition duration-200 hover:bg-white/5 ${
-            collapsed ? "justify-center px-0" : "gap-3 px-3"
-          }`}
+          className={navRowClass(false, collapsed)}
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10">
-            <Icon name="logout" style={{ fontSize: 16 }} />
-          </span>
+          <NavIcon name="logout" isActive={false} />
           {!collapsed && t("signOut")}
         </button>
       </div>
     </div>
+  );
+}
+
+// v2 page header: breadcrumb, flat 32px title and one line of context (replaces the old dark header block)
+export function PageHeader({ breadcrumb, title, subtitle, actions, className = "" }) {
+  return (
+    <header className={`flex flex-wrap items-end justify-between gap-4 ${className}`}>
+      <div className="flex min-w-0 flex-col gap-1">
+        {breadcrumb && <div className="v2-breadcrumb">{breadcrumb}</div>}
+        <h1 className="v2-title">{title}</h1>
+        {subtitle && <p className="v2-subtitle">{subtitle}</p>}
+      </div>
+      {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
+    </header>
   );
 }
 
@@ -205,10 +217,6 @@ export function SidebarNav({ active = "home", mobileOpen, onClose, onSignOutClic
           collapsed ? "w-20" : width
         }`}
       >
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/5 blur-3xl" />
-          <div className="absolute -bottom-24 -left-10 h-56 w-56 rounded-full bg-brand opacity-20 blur-3xl" />
-        </div>
         <SidebarContent active={active} onSignOutClick={onSignOutClick} extra={extra} collapsed={collapsed} extraNavItem={extraNavItem} homeTo={homeTo} />
 
         <button
@@ -232,7 +240,6 @@ export function SidebarNav({ active = "home", mobileOpen, onClose, onSignOutClic
         <div className="fixed inset-0 z-40 md:hidden">
           <div className="absolute inset-0 bg-slate-900/40" onClick={onClose} />
           <div className={`relative flex h-full ${width} flex-col overflow-hidden bg-[var(--sidebar)] shadow-xl`}>
-            <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/5 blur-3xl" />
             <button
               type="button"
               onClick={onClose}
@@ -267,14 +274,12 @@ export function LanguageSwitcher({ dark = false, collapsed = false }) {
           aria-haspopup="listbox"
           aria-expanded={open}
           title={collapsed ? current.code : undefined}
-          className={`flex w-full items-center rounded-xl py-2.5 text-left text-[14px] font-medium text-white/70 transition duration-200 hover:bg-white/5 hover:text-white ${
+          className={`flex h-10 w-full items-center rounded-control text-left text-[14px] font-medium text-[color:var(--nav-muted)] transition duration-200 hover:bg-white/5 hover:text-white ${
             collapsed ? "justify-center px-0" : "justify-between gap-3 px-3"
           }`}
         >
           <span className={`flex items-center ${collapsed ? "" : "gap-3"}`}>
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10">
-              <img src={current.image} alt={current.code} className="h-4 w-4 rounded-full object-cover" />
-            </span>
+            <img src={current.image} alt={current.code} className="h-[18px] w-[18px] shrink-0 rounded-full object-cover" />
             {!collapsed && <span>{current.code}</span>}
           </span>
           {!collapsed && <span className={`text-[10px] transition-transform duration-200 ${open ? "rotate-180" : ""}`}>▾</span>}
