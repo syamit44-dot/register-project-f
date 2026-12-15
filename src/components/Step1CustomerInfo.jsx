@@ -9,8 +9,8 @@ const HOUSE_COUNT_OPTIONS = Array.from({ length: 90 }, (_, i) => ({ value: i + 1
 
 // สไตล์กลางของ input/select/label ในหน้านี้ — รวมไว้ที่เดียวเพื่อให้หน้าตาสม่ำเสมอ อ่านง่าย และแก้ทีเดียวได้ทั้งฟอร์ม
 const inputClass =
-  "h-11 w-full rounded-xl border border-line-strong bg-white px-3.5 text-[13.5px] text-ink shadow-sm outline-none transition placeholder:text-ink-soft/60 hover:border-brand/50 focus:border-brand focus:ring-4 focus:ring-brand-tint";
-const labelClass = "text-[13px] font-semibold text-ink";
+  "h-10 w-full rounded-control border border-line-strong bg-white px-3.5 text-[16px] text-ink shadow-sm outline-none transition placeholder:text-ink-soft/60 hover:border-brand/50 focus:border-brand focus:ring-4 focus:ring-brand-tint";
+const labelClass = "text-[14px] font-medium text-ink";
 
 function Field({ label, required, hint, className = "", children }) {
   return (
@@ -18,7 +18,7 @@ function Field({ label, required, hint, className = "", children }) {
       <span className={labelClass}>
         {label}
         {required && <span className="ml-0.5 text-alert">*</span>}
-        {hint && <span className="ml-1.5 text-xs font-normal text-ink-soft">{hint}</span>}
+        {hint && <span className="ml-1.5 text-[12px] font-normal text-ink-soft">{hint}</span>}
       </span>
       <div className="mt-1.5">{children}</div>
     </label>
@@ -27,11 +27,8 @@ function Field({ label, required, hint, className = "", children }) {
 
 function SectionHeading({ icon, title }) {
   return (
-    <div className="form-section-heading mb-6 mt-10 flex items-center gap-3">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand-dark">
-        <Icon name={icon} style={{ fontSize: 15 }} />
-      </span>
-      <p className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-ink-soft">{title}</p>
+    <div className="form-section-heading mb-4 mt-8 flex items-center gap-3" data-icon={icon}>
+      <h3 className="v2-h2">{title}</h3>
     </div>
   );
 }
@@ -161,12 +158,12 @@ export default function Step1CustomerInfo({ data, onChange, editor, onEditorChan
   return (
     <>
       <div className="form-step-header flex items-center gap-3 border-b border-line px-7 py-6 sm:px-9">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand text-white">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-brand text-white">
           <Icon name="building-warehouse" style={{ fontSize: 18 }} />
         </div>
         <div>
-          <p className="mb-0.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-soft">{t("part01")}</p>
-          <h2 className="text-[18px] font-bold text-ink sm:text-[20px]">{t("farmInformation")}</h2>
+          <p className="mb-0.5 font-mono text-[12px] uppercase tracking-[0.06em] text-ink-soft">{t("part01")}</p>
+          <h2 className="text-[20px] font-semibold text-ink">{t("farmInformation")}</h2>
         </div>
       </div>
       <div className="form-step-body px-7 py-8 sm:px-9 sm:py-9">
@@ -228,12 +225,12 @@ export default function Step1CustomerInfo({ data, onChange, editor, onEditorChan
                 onBlur={() => setTimeout(() => setIsCountryOpen(false), 120)}
               />
               {isCountryOpen && filteredCountries.length > 0 && (
-                <ul className="absolute z-10 mt-1.5 max-h-48 w-full overflow-auto rounded-xl border border-line-strong bg-white py-1 shadow-lg">
+                <ul className="absolute z-10 mt-1.5 max-h-48 w-full overflow-auto rounded-card border border-line-strong bg-white py-1 shadow-lg">
                   {filteredCountries.map((country) => (
                     <li key={country.code}>
                       <button
                         type="button"
-                        className="flex w-full items-center justify-between px-3 py-2 text-left text-sm text-ink hover:bg-brand-tint"
+                        className="flex w-full items-center justify-between px-3 py-2 text-left text-[14px] text-ink hover:bg-brand-tint"
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => handleCountrySelect(country.name)}
                       >
@@ -259,12 +256,12 @@ export default function Step1CustomerInfo({ data, onChange, editor, onEditorChan
                 onBlur={() => setTimeout(() => setIsTimezoneOpen(false), 120)}
               />
               {isTimezoneOpen && filteredTimezones.length > 0 && (
-                <ul className="absolute z-10 mt-1.5 max-h-48 w-full overflow-auto rounded-xl border border-line-strong bg-white py-1 shadow-lg">
+                <ul className="absolute z-10 mt-1.5 max-h-48 w-full overflow-auto rounded-card border border-line-strong bg-white py-1 shadow-lg">
                   {filteredTimezones.map((tz) => (
                     <li key={tz}>
                       <button
                         type="button"
-                        className="flex w-full items-center justify-between px-3 py-2 text-left text-sm text-ink hover:bg-brand-tint"
+                        className="flex w-full items-center justify-between px-3 py-2 text-left text-[14px] text-ink hover:bg-brand-tint"
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => handleTimezoneSelect(tz)}
                       >
@@ -286,7 +283,7 @@ export default function Step1CustomerInfo({ data, onChange, editor, onEditorChan
           <Field label={t("phoneNumber")} required>
             <div className="flex gap-2">
               {currentDialPrefix && (
-                <span className="flex h-11 shrink-0 items-center rounded-xl border border-line-strong bg-mist px-3 text-[13.5px] font-medium text-ink">
+                <span className="flex h-10 shrink-0 items-center rounded-control border border-line-strong bg-mist px-3 text-[14px] font-medium text-ink">
                   {currentDialPrefix}
                 </span>
               )}
@@ -315,7 +312,7 @@ export default function Step1CustomerInfo({ data, onChange, editor, onEditorChan
                 <button
                   type="button"
                   onClick={() => onEditorChange({ type: "dealer", draft: dealerContactDraft(data) })}
-                  className={`flex h-full min-h-11 w-full flex-row items-center justify-center gap-2 whitespace-nowrap rounded-xl border px-2 text-[15px] font-semibold leading-none transition ${
+                  className={`flex h-full min-h-10 w-full flex-row items-center justify-center gap-2 whitespace-nowrap rounded-control border px-2 text-[16px] font-semibold leading-none transition ${
                     hasDealerContact
                       ? "border-good bg-good-tint text-good"
                       : "border-line-strong bg-white text-ink-soft hover:border-brand/50 hover:text-brand-dark"

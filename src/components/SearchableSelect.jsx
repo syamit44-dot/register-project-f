@@ -63,7 +63,7 @@ export default function SearchableSelect({ label, required, value, options, onCh
     <div className="min-w-0">
       {label && (
         <label htmlFor={inputId} className={compact ? "mb-1 block text-[12px] font-semibold text-ink-soft" : "mb-1.5 block"}>
-          <span className={compact ? undefined : "text-[13px] font-semibold text-ink"}>
+          <span className={compact ? undefined : "text-[14px] font-semibold text-ink"}>
             {label}{required && <span className="ml-0.5 text-alert">*</span>}
           </span>
         </label>
@@ -110,16 +110,16 @@ export default function SearchableSelect({ label, required, value, options, onCh
             setHighlight(-1);
             setOpen(true);
           }}
-          className={`w-full rounded-xl border bg-white py-2 pr-9 text-ink shadow-sm outline-none transition focus:ring-4 disabled:bg-mist disabled:text-ink-soft ${searchable ? "" : "cursor-pointer"} ${
+          className={`w-full rounded-control border bg-white py-2 pr-9 text-ink shadow-sm outline-none transition focus:ring-4 disabled:bg-mist disabled:text-ink-soft ${searchable ? "" : "cursor-pointer"} ${
             error ? "border-alert focus:ring-alert-tint" : "border-line-strong hover:border-brand/50 focus:border-brand focus:ring-brand-tint"
           } ${
-            compact ? "h-10 pl-3 text-sm" : "h-11 pl-3.5 text-[13.5px]"
+            compact ? "h-10 pl-3 text-[14px]" : "h-10 pl-3.5 text-[14px]"
           }`}
         />
         <Icon name="chevron-down" className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ink-soft" style={{ fontSize: 14 }} />
         {open && (
-          <div className="absolute z-20 mt-1.5 w-full rounded-xl border border-line-strong bg-white shadow-lg">
-            <ul id={listId} role="listbox" aria-label={label || placeholder} className="max-h-48 overflow-auto rounded-xl py-1">
+          <div className="absolute z-20 mt-1.5 w-full rounded-card border border-line-strong bg-white shadow-lg">
+            <ul id={listId} role="listbox" aria-label={label || placeholder} className="max-h-48 overflow-auto rounded-card py-1">
               {matches.map((option, index) => (
                 <li
                   key={option.value}
@@ -131,15 +131,15 @@ export default function SearchableSelect({ label, required, value, options, onCh
                   onPointerLeave={option.description ? () => setHoveredOption(null) : undefined}
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => choose(option)}
-                  className={`cursor-pointer px-3 py-2 text-sm text-ink hover:bg-brand-tint ${index === highlight ? "bg-brand-tint" : ""}`}
+                  className={`cursor-pointer px-3 py-2 text-[14px] text-ink hover:bg-brand-tint ${index === highlight ? "bg-brand-tint" : ""}`}
                 >
                   {option.label}
                 </li>
               ))}
-              {matches.length === 0 && <li className="px-3 py-2 text-sm text-ink-soft">{t("dropdownNoResults")}</li>}
+              {matches.length === 0 && <li className="px-3 py-2 text-[14px] text-ink-soft">{t("dropdownNoResults")}</li>}
             </ul>
             {describedOption?.description && (
-              <p aria-hidden="true" className="rounded-b-xl border-t border-line bg-brand-tint px-3 py-2 text-xs leading-5 text-ink">
+              <p aria-hidden="true" className="rounded-b-xl border-t border-line bg-brand-tint px-3 py-2 text-[12px] leading-5 text-ink">
                 <span className="block font-semibold">{describedOption.label}</span>
                 {describedOption.description}
               </p>
@@ -147,7 +147,7 @@ export default function SearchableSelect({ label, required, value, options, onCh
           </div>
         )}
       </div>
-      {error && <p id={errorId} className="mt-1.5 text-[13px] font-medium text-alert">{error}</p>}
+      {error && <p id={errorId} className="mt-1.5 text-[14px] font-medium text-alert">{error}</p>}
     </div>
   );
 }

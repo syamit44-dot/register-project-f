@@ -4,15 +4,15 @@ import { useLanguage } from "../i18n.jsx";
 import { isValidRegistrationPhone } from "../utils/registrationValidation";
 
 const inputClass =
-  "h-11 w-full rounded-xl border border-line-strong bg-white px-3.5 text-[13.5px] text-ink shadow-sm outline-none transition placeholder:text-ink-soft/60 hover:border-brand/50 focus:border-brand focus:ring-4 focus:ring-brand-tint";
-const labelClass = "text-[13px] font-semibold text-ink";
+  "h-10 w-full rounded-control border border-line-strong bg-white px-3.5 text-[14px] text-ink shadow-sm outline-none transition placeholder:text-ink-soft/60 hover:border-brand/50 focus:border-brand focus:ring-4 focus:ring-brand-tint";
+const labelClass = "text-[14px] font-semibold text-ink";
 
 function Field({ label, hint, className = "", children }) {
   return (
     <label className={`block ${className}`}>
       <span className={labelClass}>
         {label}
-        {hint && <span className="ml-1.5 text-xs font-normal text-ink-soft">{hint}</span>}
+        {hint && <span className="ml-1.5 text-[12px] font-normal text-ink-soft">{hint}</span>}
       </span>
       <div className="mt-1.5">{children}</div>
     </label>
@@ -73,15 +73,15 @@ export default function DealerContactModal({ draft, onDraftChange, onSave, onClo
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-ink/45 p-6">
       <div
-        className="flex w-full max-w-lg flex-col overflow-hidden rounded-xl bg-white shadow-2xl"
+        className="flex w-full max-w-lg flex-col overflow-hidden rounded-card bg-white shadow-2xl"
         style={{ maxHeight: "85vh" }}
       >
-        <div className="flex items-center justify-between rounded-t-xl border-b border-line-strong bg-brand px-7 py-5">
-          <h3 className="text-xl font-bold text-white sm:text-2xl">{t("dealerContact")}</h3>
+        <div className="flex items-center justify-between rounded-t-card border-b border-line bg-white px-6 py-4">
+          <h3 className="text-[20px] font-semibold text-ink">{t("dealerContact")}</h3>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white/90 transition hover:bg-white/15 hover:text-white"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control text-ink-soft transition hover:bg-mist hover:text-ink"
             aria-label={t("close")}
           >
             <Icon name="x" style={{ fontSize: 20 }} />
@@ -89,12 +89,12 @@ export default function DealerContactModal({ draft, onDraftChange, onSave, onClo
         </div>
 
         <div className="overscroll-contain space-y-5 overflow-y-auto px-7 py-7">
-          <p className="text-[12.5px] leading-5 text-ink-soft">{t("dealerContactHint")}</p>
+          <p className="text-[12px] leading-5 text-ink-soft">{t("dealerContactHint")}</p>
 
           <Field label={t("phoneNumber")}>
             <div className="flex gap-2">
               {dialPrefix && (
-                <span className="flex h-11 shrink-0 items-center rounded-xl border border-line-strong bg-mist px-3 text-[13.5px] font-medium text-ink">
+                <span className="flex h-10 shrink-0 items-center rounded-control border border-line-strong bg-mist px-3 text-[14px] font-medium text-ink">
                   {dialPrefix}
                 </span>
               )}
@@ -122,16 +122,16 @@ export default function DealerContactModal({ draft, onDraftChange, onSave, onClo
           </Field>
 
           <Field label={t("otherChannel")}>
-            <div className="flex h-11 w-full overflow-hidden rounded-xl border border-line-strong bg-white shadow-sm transition focus-within:border-brand focus-within:ring-4 focus-within:ring-brand-tint">
+            <div className="flex h-10 w-full overflow-hidden rounded-control border border-line-strong bg-white shadow-sm transition focus-within:border-brand focus-within:ring-4 focus-within:ring-brand-tint">
               <input
-                className="h-full min-w-0 flex-[1_1_0%] bg-transparent px-3.5 text-[13.5px] text-ink outline-none placeholder:text-ink-soft/60"
+                className="h-full min-w-0 flex-[1_1_0%] bg-transparent px-3.5 text-[14px] text-ink outline-none placeholder:text-ink-soft/60"
                 value={draft.dealer_contact_other_label}
                 onChange={set("dealer_contact_other_label")}
                 placeholder={t("otherChannelType")}
               />
               <span className="my-2 w-px shrink-0 bg-line-strong" />
               <input
-                className="h-full min-w-0 flex-[2_1_0%] bg-transparent px-3.5 text-[13.5px] text-ink outline-none placeholder:text-ink-soft/60"
+                className="h-full min-w-0 flex-[2_1_0%] bg-transparent px-3.5 text-[14px] text-ink outline-none placeholder:text-ink-soft/60"
                 value={draft.dealer_contact_other_value}
                 onChange={set("dealer_contact_other_value")}
                 placeholder={t("otherChannelValue")}
@@ -140,7 +140,7 @@ export default function DealerContactModal({ draft, onDraftChange, onSave, onClo
           </Field>
 
           {error && (
-            <div className="flex items-start gap-2 rounded-control border border-alert-tint bg-alert-tint px-3.5 py-2.5 text-[12.5px] leading-5 text-alert">
+            <div className="flex items-start gap-2 rounded-control border border-alert-tint bg-alert-tint px-3.5 py-2.5 text-[12px] leading-5 text-alert">
               <Icon name="info-circle" style={{ fontSize: 14 }} className="mt-0.5 shrink-0" />
               <span>{error}</span>
             </div>
@@ -151,14 +151,14 @@ export default function DealerContactModal({ draft, onDraftChange, onSave, onClo
           <button
             type="button"
             onClick={onClose}
-            className="h-10 rounded-xl border border-line-strong bg-white px-4 text-[13px] font-medium text-ink transition hover:bg-mist"
+            className="h-10 rounded-control border border-line-strong bg-white px-4 text-[14px] font-medium text-ink transition hover:bg-mist"
           >
             {t("cancel")}
           </button>
           <button
             type="button"
             onClick={handleSave}
-            className="h-10 rounded-xl border border-brand bg-brand px-5 text-[13px] font-semibold text-white shadow-sm transition hover:bg-brand-dark"
+            className="h-10 rounded-control border border-brand bg-brand px-5 text-[14px] font-semibold text-white shadow-sm transition hover:bg-brand-dark"
           >
             {t("save")}
           </button>

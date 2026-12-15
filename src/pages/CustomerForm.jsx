@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useBlocker, useNavigate, useParams } from "react-router-dom";
-import { AppShellStyles, LoadingPanel, SidebarNav, SignOutModal } from "../components/AppShell";
+import { AppShellStyles, LoadingPanel, PageHeader, SidebarNav, SignOutModal } from "../components/AppShell";
 import { getAuth } from "../api/auth";
 import StepRail from "../components/StepRail";
 import Step1CustomerInfo from "../components/Step1CustomerInfo";
@@ -103,20 +103,20 @@ function LeaveDraftDialog({ blocker, onDiscard }) {
         event.preventDefault();
         blocker.reset();
       }}
-      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-line bg-white p-6 text-ink shadow-xl backdrop:bg-ink/45"
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-card border border-line bg-white p-6 text-ink shadow-xl backdrop:bg-ink/45"
     >
-      <h2 id="leave-draft-title" className="text-lg font-bold">{t("leaveRegistrationTitle")}</h2>
-      <p id="leave-draft-message" className="mt-2 text-sm text-ink-soft">
+      <h2 id="leave-draft-title" className="text-[20px] font-semibold">{t("leaveRegistrationTitle")}</h2>
+      <p id="leave-draft-message" className="mt-2 text-[14px] text-ink-soft">
         {t("leaveRegistrationDiscard")}
       </p>
       <div className="mt-5 flex flex-wrap justify-end gap-2">
-        <button type="button" onClick={() => blocker.reset()} className="rounded-lg border border-line-strong px-4 py-2 text-sm font-semibold">
+        <button type="button" onClick={() => blocker.reset()} className="rounded-control border border-line-strong px-4 py-2 text-[14px] font-semibold">
           {t("stayOnRegistration")}
         </button>
         <button type="button" onClick={() => {
           onDiscard();
           blocker.proceed();
-        }} className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white">
+        }} className="rounded-control bg-brand px-4 py-2 text-[14px] font-semibold text-white">
           {t("leaveRegistration")}
         </button>
       </div>
@@ -128,37 +128,38 @@ function LeaveDraftDialog({ blocker, onDiscard }) {
 function StepFooter({ onBack, onNext, nextLabel, nextIcon = "arrow-right", nextDisabled = false, error }) {
   const { t } = useLanguage();
   return (
-    <div className="border-t border-line bg-mist/40 px-7 py-5 sm:px-9">
+    <div className="border-t border-line px-6 py-4">
       {error && (
-        <div className="mb-3 flex items-start gap-2 rounded-control border border-alert-tint bg-alert-tint px-3.5 py-2.5 text-[12.5px] leading-5 text-alert">
+        <div className="mb-3 flex items-start gap-2 rounded-control border border-alert-tint bg-alert-tint px-3.5 py-2.5 text-[12px] leading-5 text-alert">
           <Icon name="info-circle" style={{ fontSize: 14 }} className="mt-0.5 shrink-0" />
           <span>{error}</span>
         </div>
       )}
-      <div className="flex items-center justify-between gap-3">
-        {onBack ? (
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex items-center gap-1.5 rounded-control px-3 py-2 text-sm font-semibold text-ink-soft transition hover:bg-white hover:text-ink"
-          >
-            <Icon name="arrow-left" style={{ fontSize: 13 }} />
-            <span>{t("back")}</span>
-          </button>
-        ) : (
-          <span />
-        )}
-        {onNext && (
-          <button
-            type="button"
-            onClick={onNext}
-            disabled={nextDisabled}
-            className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-55"
-          >
-            {nextLabel}
-            <Icon name={nextIcon} style={{ fontSize: 14 }} />
-          </button>
-        )}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <span className="v2-caption">{t("requiredFieldsNote")}</span>
+        <div className="flex gap-3">
+          {onBack && (
+            <button
+              type="button"
+              onClick={onBack}
+              className="inline-flex h-10 items-center gap-1.5 rounded-control border border-line-strong bg-white px-4 text-[14px] font-medium text-ink transition hover:bg-mist"
+            >
+              <Icon name="arrow-left" style={{ fontSize: 13 }} />
+              <span>{t("back")}</span>
+            </button>
+          )}
+          {onNext && (
+            <button
+              type="button"
+              onClick={onNext}
+              disabled={nextDisabled}
+              className="inline-flex h-10 items-center gap-2 rounded-control bg-brand px-5 text-[14px] font-medium text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-55"
+            >
+              {nextLabel}
+              <Icon name={nextIcon} style={{ fontSize: 14 }} />
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -226,7 +227,7 @@ function FarmEditLoader({ farmId, isAdmin }) {
             </button>
             <div className="mx-auto w-full max-w-[1200px] px-6 pb-6 pt-16 sm:pb-8 sm:pt-8">
               {error ? (
-                <div className="rounded-lg border border-slate-200 bg-white p-10 text-center text-sm text-ink-soft">
+                <div className="rounded-control border border-slate-200 bg-white p-10 text-center text-[14px] text-ink-soft">
                   <p role="status">{t(error)}</p>
                   <Link className="mt-2 inline-block text-brand underline" to={returnTo}>{t("back")}</Link>
                 </div>
@@ -426,45 +427,47 @@ export default function CustomerForm({ initialValues = initialData, productFamil
           <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
             {done ? (
               <div className="grid grid-cols-1 px-6 pb-20 pt-16 sm:pt-12">
-                <div className="mx-auto w-full max-w-[600px] overflow-hidden rounded-xl border border-slate-200 bg-white">
+                <div className="mx-auto w-full max-w-[600px] overflow-hidden rounded-card border border-slate-200 bg-white">
                   <div className="px-8 py-14 text-center">
                     <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-good-tint text-good">
                       <Icon name="circle-check" style={{ fontSize: 32 }} />
                     </div>
-                    <h2 className="mb-2 font-['Space_Grotesk'] text-[22px] font-semibold text-ink">
+                    <h2 className="mb-2 text-[20px] font-semibold text-ink">
                       {t("success")}
                     </h2>
-                    <p className="text-[13.5px] leading-6 text-ink-soft">
+                    <p className="text-[14px] leading-6 text-ink-soft">
                       {t("submissionSuccessMessage", { farm: data.farm_name })}
                     </p>
-                    <p className="mt-2 text-[13.5px] leading-6 text-ink-soft">
+                    <p className="mt-2 text-[14px] leading-6 text-ink-soft">
                       {t("submissionSuccessTimeframe")}
                     </p>
-                    <Link to="/home" replace className="mt-6 inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark">
+                    <Link to="/home" replace className="mt-6 inline-flex items-center gap-2 rounded-control bg-brand px-5 py-2.5 text-[14px] font-semibold text-white transition hover:bg-brand-dark">
                       <Icon name="home" style={{ fontSize: 15 }} />
                       {t("registrationBackToHome")}
                     </Link>
-                    <p className="mt-3 text-[13px] text-ink-soft tabular-nums">
+                    <p className="mt-3 text-[14px] text-ink-soft tabular-nums">
                       {t("registrationHomeCountdown", { seconds: secondsRemaining })}
                     </p>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="editorial-content mx-auto max-w-[1160px] px-5 pb-24 pt-16 sm:px-10 lg:px-14">
-                <div className="editorial-form min-w-0">
-                  <div className="editorial-header px-5 pt-6 sm:px-8 sm:pt-7">
-                    <h1 className="pb-6 text-[30px] font-bold tracking-[-0.03em] text-white sm:text-[40px]">
-                      {t(editing ? "farmEditTitle" : "newRegistrationTitle")}
-                    </h1>
-                    {editing && <Link className="inline-block pb-4 text-sm font-semibold text-white underline" to={returnTo}>{t("cancel")}</Link>}
-                  </div>
-                  <div className="editorial-step-nav">
-                    <StepRail current={current} completedSteps={validation.error?.step ?? 3} onGoTo={setCurrent} />
-                  </div>
+              <div className="v2-container flex flex-col gap-6 px-5 pb-24 pt-16 sm:px-8 md:pt-8">
+                <PageHeader
+                  breadcrumb={<><Link to="/home" className="hover:text-ink">{t("navHome")}</Link> / {t(editing ? "farmEditTitle" : "newRegistrationTitle")}</>}
+                  title={t(editing ? "farmEditTitle" : "newRegistrationTitle")}
+                  subtitle={editing ? null : t("newRegistrationSubtitle")}
+                  actions={editing && (
+                    <Link to={returnTo} className="inline-flex h-10 items-center rounded-control border border-line-strong bg-white px-4 text-[14px] font-medium text-ink transition hover:bg-mist">
+                      {t("cancel")}
+                    </Link>
+                  )}
+                />
+                <StepRail current={current} completedSteps={validation.error?.step ?? 3} onGoTo={setCurrent} />
+                <div className="v2-card min-w-0 overflow-hidden">
 
                   {showValidation && validation.error?.step === current && (
-                    <p role="alert" className="mx-7 mt-4 rounded-lg bg-alert-tint px-4 py-3 text-sm text-alert sm:mx-9">
+                    <p role="alert" className="mx-7 mt-4 rounded-control bg-alert-tint px-4 py-3 text-[14px] text-alert sm:mx-9">
                       {validation.error.message}
                     </p>
                   )}
@@ -487,7 +490,7 @@ export default function CustomerForm({ initialValues = initialData, productFamil
                   <div className={`${current === 3 ? "block" : "hidden"}`}>
                     <Step4Confirm productFamily={productFamily} data={data} onChange={setData} onGoTo={setCurrent} />
                     {editConflict && (
-                      <div className="mx-7 mb-4 rounded-lg bg-alert-tint px-4 py-3 text-sm text-alert sm:mx-9">
+                      <div className="mx-7 mb-4 rounded-control bg-alert-tint px-4 py-3 text-[14px] text-alert sm:mx-9">
                         <p role="alert">{t("farmEditConflict")}</p>
                         <Link to="." target="_blank" rel="noopener" className="mt-2 inline-block font-semibold underline">
                           {t("farmEditOpenLatest")}

@@ -52,8 +52,8 @@ function groupUsersByModel(appUsers, selectedModels) {
 function InfoRow({ label, value, fallback, optional = false, className = "", children }) {
   return (
     <div className={`min-w-0 ${className}`}>
-      <dt className="text-xs font-medium text-ink-soft">{label}</dt>
-      <dd className="mt-0.5 break-words text-sm text-ink">
+      <dt className="text-[12px] font-medium text-ink-soft">{label}</dt>
+      <dd className="mt-0.5 break-words text-[14px] text-ink">
         {value || <span className={optional ? "text-ink-soft" : "text-alert"}>{fallback}</span>}
         {children}
       </dd>
@@ -66,18 +66,18 @@ function SummarySection({ icon, title, hint, onEdit, children }) {
   return (
     <section>
       <div className="mb-3 flex items-center gap-2.5 border-b border-line pb-2">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand-dark">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-control bg-brand-tint text-brand-dark">
           <Icon name={icon} style={{ fontSize: 15 }} />
         </span>
         <div className="min-w-0 flex-1">
-          <h3 className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-brand-dark">{title}</h3>
-          {hint && <p className="mt-0.5 text-xs text-ink-soft">{hint}</p>}
+          <h3 className="text-[12px] font-semibold uppercase tracking-[0.06em] text-brand-dark">{title}</h3>
+          {hint && <p className="mt-0.5 text-[12px] text-ink-soft">{hint}</p>}
         </div>
         <button
           type="button"
           onClick={onEdit}
           aria-label={`${t("edit")} ${title}`}
-          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-line-strong bg-white px-3 text-[12.5px] font-semibold text-brand transition hover:border-brand hover:bg-brand-tint focus-visible:outline-brand"
+          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-control border border-line-strong bg-white px-3 text-[12px] font-semibold text-brand transition hover:border-brand hover:bg-brand-tint focus-visible:outline-brand"
         >
           <Icon name="edit" style={{ fontSize: 12 }} />
           {t("edit")}
@@ -122,9 +122,9 @@ function PdpaConsentModal({ onAccept, onClose }) {
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-ink/45 p-6">
-      <div className="flex w-full max-w-lg flex-col overflow-hidden rounded-xl bg-white shadow-2xl" style={{ maxHeight: "85vh" }}>
+      <div className="flex w-full max-w-lg flex-col overflow-hidden rounded-card bg-white shadow-2xl" style={{ maxHeight: "85vh" }}>
         <div className="flex items-center justify-between border-b border-line px-6 py-4">
-          <h3 className="text-lg font-bold text-ink">
+          <h3 className="text-[20px] font-semibold text-ink">
             {t("pdpaConsentTitle")}
           </h3>
           <button
@@ -144,7 +144,7 @@ function PdpaConsentModal({ onAccept, onClose }) {
           className="overscroll-contain overflow-y-auto px-6 py-4"
         >
           {PDPA_CONSENT_PARAGRAPHS.map((p, i) => (
-            <p key={i} className="mb-3 text-sm leading-6 text-ink last:mb-0">
+            <p key={i} className="mb-3 text-[14px] leading-6 text-ink last:mb-0">
               {p}
             </p>
           ))}
@@ -154,7 +154,7 @@ function PdpaConsentModal({ onAccept, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl border border-line-strong px-4 py-2 text-sm font-semibold text-ink-soft transition hover:bg-mist"
+            className="rounded-control border border-line-strong px-4 py-2 text-[14px] font-semibold text-ink-soft transition hover:bg-mist"
           >
             {t("cancel")}
           </button>
@@ -162,7 +162,7 @@ function PdpaConsentModal({ onAccept, onClose }) {
             type="button"
             onClick={onAccept}
             disabled={!hasScrolledToBottom}
-            className={`rounded-xl px-4 py-2 text-sm font-semibold text-white transition ${hasScrolledToBottom
+            className={`rounded-control px-4 py-2 text-[14px] font-semibold text-white transition ${hasScrolledToBottom
                 ? "bg-brand hover:bg-brand-dark cursor-pointer"
                 : "cursor-not-allowed bg-line-strong"
               }`}
@@ -209,16 +209,16 @@ export default function Step4Confirm({ productFamily, data, onChange, onGoTo }) 
   return (
     <>
       <div className="form-step-header flex items-center gap-3 border-b border-line px-7 py-6 sm:px-9">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand text-white">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-brand text-white">
           <Icon name="shield-check" style={{ fontSize: 18 }} />
         </div>
         <div>
-          <p className="mb-0.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-soft">{t("part04")}</p>
-          <h2 className="text-[18px] font-bold text-ink sm:text-[20px]">{t("confirmInformation")}</h2>
+          <p className="mb-0.5 font-mono text-[12px] uppercase tracking-[0.06em] text-ink-soft">{t("part04")}</p>
+          <h2 className="text-[20px] font-semibold text-ink">{t("confirmInformation")}</h2>
         </div>
       </div>
       <div className="form-step-body px-5 py-5 sm:px-9 sm:py-6">
-        <div className="mb-5 flex items-start gap-2 rounded-lg bg-brand-tint px-3 py-2.5 text-[13px] leading-5 text-brand-dark">
+        <div className="mb-5 flex items-start gap-2 rounded-control bg-brand-tint px-3 py-2.5 text-[14px] leading-5 text-brand-dark">
           <Icon name="info-circle" className="mt-0.5 shrink-0" style={{ fontSize: 14 }} />
           <p>{t("reviewHint")}</p>
         </div>
@@ -232,7 +232,7 @@ export default function Step4Confirm({ productFamily, data, onChange, onGoTo }) 
               <InfoRow label={t("timezone")} value={data.timezone} fallback={t("notProvided")} />
               <InfoRow label={t("address")} value={fullAddress} fallback={t("notProvided")} className="lg:col-span-2" />
             </dl>
-            <h4 className="mb-2 mt-3 border-t border-line pt-2.5 text-xs font-bold text-ink">{t("contactTitle")}</h4>
+            <h4 className="mb-2 mt-3 border-t border-line pt-2.5 text-[12px] font-semibold text-ink">{t("contactTitle")}</h4>
             <dl className="grid gap-x-4 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-3">
               <InfoRow label={t("contactName")} value={data.contact_name} fallback={t("notProvided")} />
               <InfoRow label={t("phoneNumber")} value={data.contact_phone} fallback={t("notProvided")} />
@@ -250,8 +250,8 @@ export default function Step4Confirm({ productFamily, data, onChange, onGoTo }) 
                 const equipment = EQUIPMENT_GROUPS.filter((group) => house[group.enabled]);
                 return (
                   <li key={i} className="py-2.5 first:pt-0 last:pb-0">
-                    <h4 className="flex items-center gap-2 break-words text-sm font-bold text-ink">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand text-xs text-white" aria-hidden="true">
+                    <h4 className="flex items-center gap-2 break-words text-[14px] font-semibold text-ink">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-control bg-brand text-[12px] text-white" aria-hidden="true">
                         {i + 1}
                       </span>
                       <span className="min-w-0">{t("numberedHouse", { number: i + 1 })}</span>
@@ -267,14 +267,14 @@ export default function Step4Confirm({ productFamily, data, onChange, onGoTo }) 
                               : modelData[item?.model]?.name ?? item?.model);
                           return (
                             <li key={group.models} className="grid gap-x-4 gap-y-2 py-2.5 sm:grid-cols-[minmax(7rem,1fr)_3fr] sm:items-center">
-                              <p className="text-[13px] font-semibold text-ink">{t(group.label)}</p>
+                              <p className="text-[14px] font-semibold text-ink">{t(group.label)}</p>
                               <dl className="grid min-w-0 grid-cols-2 items-center gap-x-3 gap-y-2 sm:grid-cols-3 sm:text-center">
                                 <InfoRow label={t("model")} value={model} fallback={t("notProvided")} />
                                 <InfoRow label={t("serialNumber")} value={item?.serial_number?.trim()} fallback={t("notProvided")} />
                                 {!(productFamily === "avicore" && group.models === "device_models") && <InfoRow label={t("communication")} value={summarizeCommunication(communication, t)} fallback={t("notProvided")}>
                                   {group.models === "device_models" && communication?.smartlink && (
                                     <span className="mt-1.5 block">
-                                      <span className="block text-xs font-medium text-ink-soft">{t("smartlinkSnLabel")}</span>
+                                      <span className="block text-[12px] font-medium text-ink-soft">{t("smartlinkSnLabel")}</span>
                                       {house.smartlink_serial_number?.trim() || <span className="text-alert">{t("notProvided")}</span>}
                                     </span>
                                   )}
@@ -287,19 +287,19 @@ export default function Step4Confirm({ productFamily, data, onChange, onGoTo }) 
                           );
                         })}
                       </ul>
-                    ) : <p className="mt-1.5 text-sm text-alert">{t("registrationHouseNeedsEquipment", { house: t("numberedHouse", { number: i + 1 }) })}</p>}
+                    ) : <p className="mt-1.5 text-[14px] text-alert">{t("registrationHouseNeedsEquipment", { house: t("numberedHouse", { number: i + 1 }) })}</p>}
                   </li>
                 );
               })}
             </ul>
-            {houses.length === 0 && <p className="text-sm text-ink-soft">{t("noHouseData")}</p>}
+            {houses.length === 0 && <p className="text-[14px] text-ink-soft">{t("noHouseData")}</p>}
           </SummarySection>
 
           <SummarySection icon="user" title={t("appUsersSummary")} hint={t("appUsersSummaryHint", { count: appUsers.length })} onEdit={() => onGoTo?.(2)}>
             <div className="divide-y divide-line">
               {userGroups.map((group) => (
                 <div key={group.key} className="py-4 first:pt-0 last:pb-0">
-                  <h4 className="flex items-center gap-2 text-sm font-bold text-ink">
+                  <h4 className="flex items-center gap-2 text-[14px] font-semibold text-ink">
                     {group.label}
                     <span className="pill pill-brand">{group.users.length}</span>
                   </h4>
@@ -318,25 +318,25 @@ export default function Step4Confirm({ productFamily, data, onChange, onGoTo }) 
                         </li>
                       ))}
                     </ul>
-                  ) : <p className="mt-2 text-sm text-ink-soft">{t("noUsersInGroup")}</p>}
+                  ) : <p className="mt-2 text-[14px] text-ink-soft">{t("noUsersInGroup")}</p>}
                 </div>
               ))}
             </div>
-            {userGroups.length === 0 && <p className="text-sm text-ink-soft">{t("noUsersInGroup")}</p>}
+            {userGroups.length === 0 && <p className="text-[14px] text-ink-soft">{t("noUsersInGroup")}</p>}
           </SummarySection>
         </div>
 
-        <label className="mt-5 block border-t border-line pt-3 text-[13.5px] font-semibold text-ink">
+        <label className="mt-5 block border-t border-line pt-3 text-[14px] font-semibold text-ink">
           {t("note")}
           <textarea
-            className="mt-1.5 min-h-[84px] w-full resize-none rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-[13.5px] font-normal text-ink shadow-sm outline-none transition hover:border-brand/50 focus:border-brand focus:ring-4 focus:ring-brand-tint"
+            className="mt-1.5 min-h-[84px] w-full resize-none rounded-control border border-line-strong bg-white px-3.5 py-2.5 text-[14px] font-normal text-ink shadow-sm outline-none transition hover:border-brand/50 focus:border-brand focus:ring-4 focus:ring-brand-tint"
             rows="3"
             placeholder={t("notePlaceholder")}
             value={data.note}
             onChange={(e) => onChange({ ...data, note: e.target.value })}
           />
         </label>
-        <label className="mt-4 flex items-start gap-2.5 text-[13.5px] text-ink-soft">
+        <label className="mt-4 flex items-start gap-2.5 text-[14px] text-ink-soft">
           <input
             className="mt-0.5 h-4 w-4 accent-brand-dark"
             type="checkbox"

@@ -104,18 +104,18 @@ export default function Step3Users({ data, onChange, isDealer, allowModelChange 
   return (
     <>
       <div className="form-step-header flex items-center gap-3 border-b border-line px-7 py-6 sm:px-9">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand text-white">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-brand text-white">
           <Icon name="user" style={{ fontSize: 18 }} />
         </div>
         <div>
-          <p className="mb-0.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-soft">{t("part03")}</p>
-          <h2 className="text-[18px] font-bold text-ink sm:text-[20px]">{t("appUsers")}</h2>
+          <p className="mb-0.5 font-mono text-[12px] uppercase tracking-[0.06em] text-ink-soft">{t("part03")}</p>
+          <h2 className="text-[20px] font-semibold text-ink">{t("appUsers")}</h2>
         </div>
       </div>
       <div className="form-step-body px-7 py-8 sm:px-9 sm:py-9">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <p className="text-[13px] font-bold uppercase tracking-[0.05em] text-ink-soft">
+            <p className="text-[14px] font-semibold uppercase tracking-[0.05em] text-ink-soft">
               {t("userTypeShort")}
             </p>
             <button
@@ -133,14 +133,14 @@ export default function Step3Users({ data, onChange, isDealer, allowModelChange 
             <button
               type="button"
               onClick={toggleAllGroups}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-line-strong bg-white px-3 py-1.5 text-[12px] font-medium text-ink-soft transition hover:border-brand-dark hover:text-brand-dark"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-control border border-line-strong bg-white px-3 py-1.5 text-[12px] font-medium text-ink-soft transition hover:border-brand-dark hover:text-brand-dark"
             >
               {allCollapsed ? t("expandAll") : t("collapseAll")}
             </button>
           )}
         </div>
         {showUserInfo && (
-          <div id="app-user-info" className="mt-3 flex items-start gap-2 rounded-xl border border-brand-tint bg-brand-tint px-3.5 py-2.5 text-sm leading-5 text-ink">
+          <div id="app-user-info" className="mt-3 flex items-start gap-2 rounded-control border border-brand-tint bg-brand-tint px-3.5 py-2.5 text-[14px] leading-5 text-ink">
             <Icon name="info-circle" style={{ fontSize: 13 }} className="mt-0.5 shrink-0 text-brand" />
             <div className="space-y-3">
               <div>
@@ -156,12 +156,12 @@ export default function Step3Users({ data, onChange, isDealer, allowModelChange 
           </div>
         )}
 
-        {isDealer && <p className="mt-3 text-sm text-ink-soft">{t("dealerAppUserLimit")}</p>}
+        {isDealer && <p className="mt-3 text-[14px] text-ink-soft">{t("dealerAppUserLimit")}</p>}
         <div className="mt-4 space-y-4">
           {visibleGroups.length === 0 ? (
             // ยังไม่ได้เลือกรุ่นเครื่องใน Step 2 เลย — ไม่ต้องโชว์ฟอร์มกรอกผู้ใช้
             // ให้เตือนไปกรอกข้อมูลรุ่นเครื่องก่อนแทน
-            <div className="flex items-center gap-2.5 rounded-xl border border-dashed border-amber-tint bg-amber-tint px-4 py-4 text-[13.5px] text-amber">
+            <div className="flex items-center gap-2.5 rounded-card border border-dashed border-amber-tint bg-amber-tint px-4 py-4 text-[14px] text-amber">
               <Icon name="info-circle" style={{ fontSize: 15 }} />
               {t("selectDeviceModelFirst")}
             </div>
@@ -174,16 +174,16 @@ export default function Step3Users({ data, onChange, isDealer, allowModelChange 
               const canAddDistributor = isDealer && counts.distributors === 0;
 
               return (
-                <div key={group.key} className="user-group-panel rounded-xl border border-slate-200 bg-white shadow-[0_2px_8px_rgba(22,35,61,0.035)]">
+                <div key={group.key} className="user-group-panel rounded-card border border-slate-200 bg-white shadow-[0_2px_8px_rgba(22,35,61,0.035)]">
                   <button
                     type="button"
                     onClick={() => toggleGroup(group.key)}
                     className="flex w-full items-center gap-2.5 p-4 text-left sm:px-5"
                   >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand-dark">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-control bg-brand-tint text-brand-dark">
                       <Icon name="user" style={{ fontSize: 14 }} />
                     </span>
-                    <p className="text-[13.5px] font-bold uppercase tracking-[0.04em] text-ink">
+                    <p className="text-[14px] font-semibold uppercase tracking-[0.04em] text-ink">
                       {group.label}
                     </p>
                     <span className="rounded-full bg-mist px-2 py-0.5 text-[12px] font-semibold text-ink-soft">
@@ -198,9 +198,9 @@ export default function Step3Users({ data, onChange, isDealer, allowModelChange 
 
                   {!isCollapsed && (
                     <div className="border-t border-line p-4 pt-4 sm:px-5">
-                      {assigned && <p className="mb-3 text-sm text-ink-soft">{t("appUserLimits", { count: counts.main })}</p>}
-                      {assigned && counts.main > MAIN_APP_USERS_PER_MODEL && <p role="alert" className="mb-2 text-sm text-alert">{t("userLimitWarning")}</p>}
-                      {assigned && counts.superusers > 1 && <p role="alert" className="mb-2 text-sm text-alert">{t("appSuperuserLimit")}</p>}
+                      {assigned && <p className="mb-3 text-[14px] text-ink-soft">{t("appUserLimits", { count: counts.main })}</p>}
+                      {assigned && counts.main > MAIN_APP_USERS_PER_MODEL && <p role="alert" className="mb-2 text-[14px] text-alert">{t("userLimitWarning")}</p>}
+                      {assigned && counts.superusers > 1 && <p role="alert" className="mb-2 text-[14px] text-alert">{t("appSuperuserLimit")}</p>}
                       <div className="space-y-2">
                         {group.users.map((u) => {
                           const invalidUsername = Boolean(u.username) && u.username !== u.original_username && !isValidAppUsername(u.username);
@@ -211,7 +211,7 @@ export default function Step3Users({ data, onChange, isDealer, allowModelChange 
                           const usernameErrorId = `app-username-error-${u.index}`;
                           return (
                             <div
-                              className="grid gap-3 rounded-xl border border-line bg-mist/50 p-3.5 md:grid-cols-[1fr_1fr_1fr_auto]"
+                              className="grid gap-3 rounded-card border border-line bg-mist/50 p-3.5 md:grid-cols-[1fr_1fr_1fr_auto]"
                               key={u.index}
                             >
                               {u.is_dealer && (
@@ -235,7 +235,7 @@ export default function Step3Users({ data, onChange, isDealer, allowModelChange 
                                   {t("Username")}
                                 </label>
                                 <input
-                                  className={`mono h-10 w-full rounded-xl border bg-white px-3 text-sm text-ink shadow-sm outline-none transition focus:ring-4 ${
+                                  className={`mono h-10 w-full rounded-control border bg-white px-3 text-[16px] text-ink shadow-sm outline-none transition focus:ring-4 ${
                                     usernameError
                                       ? "!border-alert focus:ring-alert-tint"
                                       : "border-line-strong hover:border-brand/50 focus:border-brand focus:ring-brand-tint"
@@ -278,7 +278,7 @@ export default function Step3Users({ data, onChange, isDealer, allowModelChange 
                                 </label>
                                 <input
                                   type="email"
-                                  className="mono h-10 w-full rounded-xl border border-line-strong bg-white px-3 text-sm text-ink shadow-sm outline-none transition hover:border-brand/50 focus:border-brand focus:ring-4 focus:ring-brand-tint"
+                                  className="mono h-10 w-full rounded-control border border-line-strong bg-white px-3 text-[16px] text-ink shadow-sm outline-none transition hover:border-brand/50 focus:border-brand focus:ring-4 focus:ring-brand-tint"
                                   placeholder="user@example.com"
                                   value={u.email}
                                   onChange={(e) => setUserField(u.index, "email", e.target.value)}
@@ -304,7 +304,7 @@ export default function Step3Users({ data, onChange, isDealer, allowModelChange 
                           {canAddMain && (
                             <button
                               type="button"
-                              className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-white px-4 py-2 text-sm text-ink transition hover:border-brand-dark hover:bg-brand-tint"
+                              className="inline-flex items-center gap-2 rounded-control border border-line-strong bg-white px-4 py-2 text-[14px] text-ink transition hover:border-brand-dark hover:bg-brand-tint"
                               onClick={() => addUser(group, false)}
                             >
                               <Icon name="plus" />
@@ -314,7 +314,7 @@ export default function Step3Users({ data, onChange, isDealer, allowModelChange 
                           {canAddDistributor && (
                             <button
                               type="button"
-                              className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-white px-4 py-2 text-sm text-ink transition hover:border-brand-dark hover:bg-brand-tint"
+                              className="inline-flex items-center gap-2 rounded-control border border-line-strong bg-white px-4 py-2 text-[14px] text-ink transition hover:border-brand-dark hover:bg-brand-tint"
                               onClick={() => addUser(group, true)}
                             >
                               <Icon name="plus" />

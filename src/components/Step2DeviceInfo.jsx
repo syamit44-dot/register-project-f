@@ -241,7 +241,7 @@ function EquipmentSerialField({ disabled, value, onChange, showError, smartlink 
   return (
     <label className="block min-w-0 flex-1">
       <span className="mb-1.5 block">
-        <span className="text-[13px] font-semibold text-ink">
+        <span className="text-[14px] font-semibold text-ink">
           {smartlink ? t("smartlinkSnLabel") : label}<span className="ml-0.5 text-alert">*</span>
         </span>
       </span>
@@ -250,7 +250,7 @@ function EquipmentSerialField({ disabled, value, onChange, showError, smartlink 
         aria-required="true"
         aria-invalid={invalid}
         data-missing-serial={missing ? "" : undefined}
-        className={`block h-11 w-full rounded-xl border bg-white px-3.5 text-[13.5px] text-ink shadow-sm outline-none transition focus:ring-4 disabled:bg-mist disabled:text-ink-soft disabled:shadow-none ${invalid
+        className={`block h-10 w-full rounded-control border bg-white px-3.5 text-[16px] text-ink shadow-sm outline-none transition focus:ring-4 disabled:bg-mist disabled:text-ink-soft disabled:shadow-none ${invalid
           ? "border-alert focus:ring-alert-tint"
           : "border-line-strong hover:border-brand/50 focus:border-brand focus:ring-brand-tint"}`}
         placeholder={placeholder}
@@ -258,7 +258,7 @@ function EquipmentSerialField({ disabled, value, onChange, showError, smartlink 
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />
-      {invalid && <span role="alert" className="mt-1 block text-xs text-alert">{placeholder}</span>}
+      {invalid && <span role="alert" className="mt-1 block text-[12px] text-alert">{placeholder}</span>}
     </label>
   );
 }
@@ -305,7 +305,7 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
     "auth-error": "equipmentCatalogAuthError",
   }[catalogState];
   const catalogNotice = catalogMessageKey && (
-    <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-line px-3 py-2 text-[13px] text-alert">
+    <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-control border border-line px-3 py-2 text-[14px] text-alert">
       <p role="status">{t(catalogMessageKey)}</p>
       {catalogState !== "auth-error" && (
         <button type="button" className="font-semibold text-brand underline" onClick={retryCatalog}>
@@ -435,7 +435,7 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
           onChange={onChange}
           disabled={options.length === 0}
         />
-        {equipmentModels && options.length === 0 && <p className="mt-1 text-xs text-ink-soft">{t("equipmentCatalogEmpty")}</p>}
+        {equipmentModels && options.length === 0 && <p className="mt-1 text-[12px] text-ink-soft">{t("equipmentCatalogEmpty")}</p>}
       </>
     );
   }
@@ -454,7 +454,7 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
 
     return (
       <div className="mt-3">
-        <p id={labelId} className="text-sm font-medium text-ink">
+        <p id={labelId} className="text-[14px] font-medium text-ink">
           {t("communication")}<span className="ml-0.5 text-alert">*</span>
         </p>
         <div
@@ -464,7 +464,7 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
           aria-describedby={invalid ? errorId : undefined}
           tabIndex={-1}
           data-missing-communication={missing ? "" : undefined}
-          className={`mt-2.5 flex flex-wrap gap-2 rounded-xl outline-none ${invalid ? "ring-2 ring-alert ring-offset-4" : ""}`}
+          className={`mt-2.5 flex flex-wrap gap-2 rounded-card outline-none ${invalid ? "ring-2 ring-alert ring-offset-4" : ""}`}
         >
           {options.map((option) => {
             const active = communication[option.key];
@@ -474,7 +474,7 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
             return (
               <div
                 key={option.key}
-                className={`inline-flex items-stretch rounded-full border text-sm font-medium transition ${active
+                className={`inline-flex items-stretch rounded-full border text-[14px] font-medium transition ${active
                   ? "border-brand bg-brand text-white shadow-sm"
                   : "border-line-strong bg-white text-ink-soft hover:border-brand hover:text-brand-dark"
                 }`}
@@ -497,18 +497,18 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
                   onClick={() => setCommunicationHelp(helpOpen ? null : helpId)}
                   className="grid min-w-8 place-items-center rounded-r-full pr-1 transition hover:bg-current/10 focus-visible:outline focus-visible:-outline-offset-2"
                 >
-                  <span aria-hidden="true" className="grid h-4 w-4 place-items-center rounded-full border border-current text-[11px] font-bold leading-none">!</span>
+                  <span aria-hidden="true" className="grid h-4 w-4 place-items-center rounded-full border border-current text-[12px] font-semibold leading-none">!</span>
                 </button>
               </div>
             );
           })}
         </div>
-        {invalid && <p id={errorId} role="alert" className="mt-2 text-xs text-alert">{t("communicationRequired")}</p>}
+        {invalid && <p id={errorId} role="alert" className="mt-2 text-[12px] text-alert">{t("communicationRequired")}</p>}
         {options.map((option) => {
           const helpId = `${section}-${option.key}-help`;
           const label = option.key === "smartlink" && isOnboard ? `${t(option.labelKey)} onboard` : t(option.labelKey);
           return (
-            <div key={helpId} id={helpId} hidden={communicationHelp !== helpId} className="mt-2.5 rounded-xl border border-brand-tint bg-brand-tint/60 px-3 py-2 text-sm leading-5 text-ink-soft">
+            <div key={helpId} id={helpId} hidden={communicationHelp !== helpId} className="mt-2.5 rounded-control border border-brand-tint bg-brand-tint/60 px-3 py-2 text-[14px] leading-5 text-ink-soft">
               <p className="font-semibold text-ink">{label}</p>
               <p>{t(option.descKey)}</p>
             </div>
@@ -533,19 +533,19 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
   return (
     <>
       <div className="form-step-header flex items-center gap-3 border-b border-line px-7 py-6 sm:px-9">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand text-white">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-brand text-white">
           <Icon name="device" style={{ fontSize: 18 }} />
         </div>
         <div>
-          <p className="mb-0.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-soft">{t("part02")}</p>
-          <h2 className="text-[18px] font-bold text-ink sm:text-[20px]">{t("deviceInformation")}</h2>
+          <p className="mb-0.5 font-mono text-[12px] uppercase tracking-[0.06em] text-ink-soft">{t("part02")}</p>
+          <h2 className="text-[20px] font-semibold text-ink">{t("deviceInformation")}</h2>
         </div>
       </div>
 
       <div className="form-step-body px-7 py-8 sm:px-9 sm:py-9">
         {!draft && catalogNotice}
         <div className="flex flex-wrap items-center gap-2 border-b border-line pb-3">
-          <p className="text-[13px] font-bold uppercase tracking-[0.06em] text-ink-soft">{t("houseList")}</p>
+          <p className="text-[14px] font-semibold uppercase tracking-[0.06em] text-ink-soft">{t("houseList")}</p>
           <button
             type="button"
             onClick={() => setShowHouseListInfo((value) => !value)}
@@ -558,7 +558,7 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
             <button
               type="button"
               onClick={() => openEditor(null)}
-              className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-brand bg-white px-3 py-2 text-[12px] font-semibold text-brand-dark transition hover:bg-brand-tint"
+              className="ml-auto inline-flex items-center gap-1.5 rounded-control border border-brand bg-white px-3 py-2 text-[12px] font-semibold text-brand-dark transition hover:bg-brand-tint"
             >
               <Icon name="copy" style={{ fontSize: 14 }} />
               {t("copyHouseSettings")}
@@ -566,7 +566,7 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
           )}
         </div>
         {showHouseListInfo && (
-          <div className="mt-3 flex items-start gap-2 rounded-xl border border-brand-tint bg-brand-tint px-3.5 py-2.5 text-[13px] leading-5 text-ink">
+          <div className="mt-3 flex items-start gap-2 rounded-control border border-brand-tint bg-brand-tint px-3.5 py-2.5 text-[14px] leading-5 text-ink">
             <Icon name="info-circle" style={{ fontSize: 13 }} className="mt-0.5 shrink-0 text-brand" />
             <span>{t("descriptionHouseList")}</span>
           </div>
@@ -605,15 +605,15 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
             ];
 
             return (
-              <div key={i} className="house-summary-panel group overflow-hidden rounded-xl border border-line bg-white transition hover:border-line-strong">
+              <div key={i} className="house-summary-panel group overflow-hidden rounded-card border border-line bg-white transition hover:border-line-strong">
                 <div className="flex items-center justify-between gap-4 px-6 py-5 sm:px-8">
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand text-[13px] font-bold text-white">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-brand text-[14px] font-semibold text-white">
                       {i + 1}
                     </div>
                     <div className="min-w-0">
-                      <div className="truncate text-[14px] font-bold text-ink">{t("numberedHouse", { number: i + 1 })}</div>
-                      <div className="text-[11px] text-ink-soft">{t("house")}</div>
+                      <div className="truncate text-[14px] font-semibold text-ink">{t("numberedHouse", { number: i + 1 })}</div>
+                      <div className="text-[12px] text-ink-soft">{t("house")}</div>
                     </div>
                   </div>
                   <button
@@ -621,7 +621,7 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
                     onClick={(e) => {
                       openEditor(i);
                     }}
-                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-brand bg-white px-3 text-[12px] font-semibold text-brand-dark shadow-sm transition hover:bg-brand hover:text-white"
+                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-control border border-brand bg-white px-3 text-[12px] font-semibold text-brand-dark shadow-sm transition hover:bg-brand hover:text-white"
                   >
                     <Icon name="edit" style={{ fontSize: 12 }} />
                     {t("edit")}
@@ -630,14 +630,14 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
                 <div className="grid gap-x-7 gap-y-4 border-t border-line px-6 py-5 sm:grid-cols-4 sm:px-8">
                   {fields.map((f) => (
                     <div key={f.key} className="min-w-0">
-                      <div className="truncate text-[10px] font-semibold uppercase tracking-[0.05em] text-ink-soft">{f.label}</div>
-                      <div className="mt-1 truncate text-[12.5px] text-ink">
+                      <div className="truncate text-[12px] font-semibold uppercase tracking-[0.05em] text-ink-soft">{f.label}</div>
+                      <div className="mt-1 truncate text-[12px] text-ink">
                         {f.enabled && f.text ? f.text : <span className="text-ink-soft">{t("notSpecified")}</span>}
                       </div>
                       {f.enabled && f.badges.length > 0 && (
                         <div className="mt-1 flex flex-wrap gap-1">
                           {f.badges.map((label) => (
-                            <span key={label} className="rounded-full bg-brand-tint px-1.5 py-0.5 text-[9.5px] font-semibold text-brand-dark">
+                            <span key={label} className="rounded-full bg-brand-tint px-1.5 py-0.5 text-[12px] font-semibold text-brand-dark">
                               {label}
                             </span>
                           ))}
@@ -651,7 +651,7 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
           })}
 
           {houses.length === 0 && (
-            <div className="rounded-xl border border-dashed border-line-strong bg-mist/60 p-10 text-center text-[13.5px] text-ink-soft">
+            <div className="rounded-card border border-dashed border-line-strong bg-mist/60 p-10 text-center text-[14px] text-ink-soft">
               {t("noHouseData")}
             </div>
           )}
@@ -661,12 +661,12 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
       {draft &&
         createPortal(
           <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-ink/45 px-4 py-6">
-            <div role="dialog" aria-modal="true" aria-labelledby="house-settings-title" className="flex max-h-[92vh] w-full max-w-5xl flex-col rounded-xl bg-white shadow-2xl">
-              <div className="flex flex-shrink-0 items-center justify-between rounded-t-xl border-b border-line-strong bg-brand px-7 py-5">
-                <h2 id="house-settings-title" className="text-xl font-bold text-white sm:text-2xl">
+            <div role="dialog" aria-modal="true" aria-labelledby="house-settings-title" className="flex max-h-[92vh] w-full max-w-5xl flex-col rounded-card bg-white shadow-2xl">
+              <div className="flex flex-shrink-0 items-center justify-between rounded-t-card border-b border-line bg-white px-6 py-4">
+                <h2 id="house-settings-title" className="text-[20px] font-semibold text-ink">
                   {isBulkEditing ? t("copyHouseSettings") : t("numberedHouse", { number: editingIndex + 1 })}
                 </h2>
-                <button type="button" onClick={closeEditor} aria-label={t("close")} className="flex h-8 w-8 items-center justify-center rounded-full text-white/90 transition hover:bg-white/15 hover:text-white">
+                <button type="button" onClick={closeEditor} aria-label={t("close")} className="flex h-10 w-10 items-center justify-center rounded-control text-ink-soft transition hover:bg-mist hover:text-ink">
                   <Icon name="x" style={{ fontSize: 20 }} />
                 </button>
               </div>
@@ -674,11 +674,11 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
               <div className="space-y-6 overflow-y-auto px-7 py-7">
                 {catalogNotice}
                 {isBulkEditing && (
-                  <fieldset className="rounded-xl border border-line bg-white px-5 pb-4 pt-2">
-                    <legend className="px-1 text-sm font-semibold text-ink">{t("copyHouseTargets")}</legend>
+                  <fieldset className="rounded-card border border-line bg-white px-5 pb-4 pt-2">
+                    <legend className="px-1 text-[14px] font-semibold text-ink">{t("copyHouseTargets")}</legend>
                     <div className="grid max-h-40 gap-2 overflow-y-auto sm:grid-cols-2 lg:grid-cols-4">
                       {houses.map((_, index) => (
-                        <label key={index} className="flex cursor-pointer items-center gap-2 rounded-lg border border-line px-3 py-2 text-sm hover:bg-mist">
+                        <label key={index} className="flex cursor-pointer items-center gap-2 rounded-control border border-line px-3 py-2 text-[14px] hover:bg-mist">
                           <input
                             type="checkbox"
                             className="h-4 w-4 accent-brand"
@@ -698,13 +698,13 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
                         </label>
                       ))}
                     </div>
-                    <p className="mt-3 text-[13px] text-ink-soft">{t("copyHouseNotice")}</p>
+                    <p className="mt-3 text-[14px] text-ink-soft">{t("copyHouseNotice")}</p>
                   </fieldset>
                 )}
 
                 {/* Device Model */}
-                <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_2px_8px_rgba(22,35,61,0.035)]">
-                  <label className="flex items-center gap-2 text-sm font-medium text-ink">
+                <div className="rounded-card border border-slate-200 bg-white p-5 shadow-[0_2px_8px_rgba(22,35,61,0.035)]">
+                  <label className="flex items-center gap-2 text-[14px] font-medium text-ink">
                     <input
                       type="checkbox"
                       className="h-4 w-4"
@@ -741,8 +741,8 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
                 </div>
 
                 {/* Alarm */}
-                <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_2px_8px_rgba(22,35,61,0.035)]">
-                  <label className="flex items-center gap-2 text-sm font-medium text-ink">
+                <div className="rounded-card border border-slate-200 bg-white p-5 shadow-[0_2px_8px_rgba(22,35,61,0.035)]">
+                  <label className="flex items-center gap-2 text-[14px] font-medium text-ink">
                     <input
                       type="checkbox"
                       className="h-4 w-4"
@@ -778,8 +778,8 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
                 </div>
 
                 {/* Weight Scale / Silonic-Xi */}
-                <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_2px_8px_rgba(22,35,61,0.035)]">
-                  <label className="flex items-center gap-2 text-sm font-medium text-ink">
+                <div className="rounded-card border border-slate-200 bg-white p-5 shadow-[0_2px_8px_rgba(22,35,61,0.035)]">
+                  <label className="flex items-center gap-2 text-[14px] font-medium text-ink">
                     <input
                       type="checkbox"
                       className="h-4 w-4"
@@ -806,7 +806,7 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
                         </div>
                         {renderCommunicationPicker("silonic_communication")}
                         {draft.silonic_communication.smartlink && (
-                          <label className="mt-3 flex items-center gap-2 text-sm font-medium text-ink">
+                          <label className="mt-3 flex items-center gap-2 text-[14px] font-medium text-ink">
                             <input type="checkbox" className="h-4 w-4 accent-brand" checked={draft.silonic_use_app} onChange={(event) => updateDraft({ silonic_use_app: event.target.checked })} />
                             {t("weightScaleUseApp")}
                           </label>
@@ -821,8 +821,8 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
                 </div>
 
                 {/* Egg */}
-                <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_2px_8px_rgba(22,35,61,0.035)]">
-                  <label className="flex items-center gap-2 text-sm font-medium text-ink">
+                <div className="rounded-card border border-slate-200 bg-white p-5 shadow-[0_2px_8px_rgba(22,35,61,0.035)]">
+                  <label className="flex items-center gap-2 text-[14px] font-medium text-ink">
                     <input
                       type="checkbox"
                       className="h-4 w-4"
@@ -862,7 +862,7 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
                 <button
                   type="button"
                   onClick={closeEditor}
-                  className="h-10 rounded-xl border border-line-strong bg-white px-4 text-[13px] font-medium text-ink transition hover:bg-mist"
+                  className="h-10 rounded-control border border-line-strong bg-white px-4 text-[14px] font-medium text-ink transition hover:bg-mist"
                 >
                   {t("cancel")}
                 </button>
@@ -870,7 +870,7 @@ export default function Step2DeviceInfo({ productFamily, active, data, onChange,
                   type="button"
                   onClick={saveEditor}
                   disabled={isBulkEditing && !canCopy}
-                  className="h-10 rounded-xl border border-brand bg-brand px-5 text-[13px] font-semibold text-white shadow-sm transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50"
+                  className="h-10 rounded-control border border-brand bg-brand px-5 text-[14px] font-semibold text-white shadow-sm transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {t(isBulkEditing ? "copyHouseApply" : "save")}
                 </button>
