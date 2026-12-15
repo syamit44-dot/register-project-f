@@ -116,9 +116,13 @@ function SidebarContent({ active, onNavigate, onSignOutClick, extra, collapsed, 
             alt={collapsed ? (isAviCore ? "AviCore" : "Temp") : ""}
             width={36}
             height={36}
-            className="h-9 w-9 rounded-control"
+            className="h-9 w-9 shrink-0 rounded-control"
           />
-          {!collapsed && <span className="text-base font-semibold text-white">{isAviCore ? "AviCore" : "Temp"}</span>}
+          {!collapsed && (
+            <span className="min-w-0 text-base font-semibold leading-tight text-white [text-wrap:balance]">
+              {isAviCore ? "AviCore" : "Temp Climate Controller"}
+            </span>
+          )}
         </div>
       </div>
 
