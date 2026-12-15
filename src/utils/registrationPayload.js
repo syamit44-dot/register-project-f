@@ -49,15 +49,14 @@ export function appUserCounts(users) {
   };
 }
 
-export function registrationPayload(data, t, isDealer = false, original = null, productFamily = "temp") {
-  const farmError = validateFarmInformation(data, t, original);
-  if (farmError) throw new RegistrationInputError(farmError, 0);
-
+// Step 2 (devices). `lenient` skips incomplete houses instead of throwing, so the app-user step can
+// still be checked on its own (used by registrationStepStatus for the stepper).
+function collectEquipment(data, t, original, productFamily, lenient = false) {
   const equipment = { device: [], alarm: [], silonic: [], egg: [] };
   const appModelIds = new Set();
 
   const houseCount = Number(data.house_count);
-  if (data.houses.length < houseCount) {
+  if (data.houses.length < houseCount && !lenient) {
     const house = t("numberedHouse", { number: data.houses.length + 1 });
     throw new RegistrationInputError(t("registrationHouseNeedsEquipment", { house }), 1);
   }
@@ -65,6 +64,7 @@ export function registrationPayload(data, t, isDealer = false, original = null, 
     const enabled = equipmentFields.filter((field) => house[field.enabled]);
     const houseName = t("numberedHouse", { number: index + 1 });
     if (enabled.length === 0) {
+      if (lenient) return;
       throw new RegistrationInputError(t("registrationHouseNeedsEquipment", { house: houseName }), 1);
     }
     for (const field of enabled) {
@@ -76,6 +76,7 @@ export function registrationPayload(data, t, isDealer = false, original = null, 
       const needsSmartlinkSerial = field.output === "device" && type === "SMARTLINK" && !forcedSmartlink;
       if (!item?.model_id || !item.serial_number?.trim() || !type
         || (needsSmartlinkSerial && !house.smartlink_serial_number?.trim())) {
+        if (lenient) continue;
         throw new RegistrationInputError(t("registrationHouseIncomplete", { house: houseName }), 1);
       }
       const row = {
@@ -97,8 +98,11 @@ export function registrationPayload(data, t, isDealer = false, original = null, 
       equipment[field.output].push(row);
     }
   });
+  return { equipment, appModelIds };
+}
 
-  const farmName = data.farm_name.trim();
+// Step 3 (app users), checked against the controllers chosen in step 2.
+function collectAppUsers(data, t, isDealer, original, appModelIds) {
   const appUsers = data.app_users.filter((user) => user.device_model || user.email || user.username !== "default1234");
   const [duplicateUsername] = duplicateAppUsernames(appUsers);
   if (duplicateUsername) {
@@ -123,7 +127,7 @@ export function registrationPayload(data, t, isDealer = false, original = null, 
     if (counts.distributors > Number(isDealer)) throw new RegistrationInputError(t("dealerAppUserLimit"), 2);
   }
 
-  const userapp = appUsers.map((user) => {
+  return appUsers.map((user) => {
     const model = String(user.device_model ?? "");
     const previous = original?.app_users.find((item) => item.id === user.id || (!user.id && item.username === user.username));
     if (previous?.username !== user.username && !isValidAppUsername(user.username)) {
@@ -142,6 +146,14 @@ export function registrationPayload(data, t, isDealer = false, original = null, 
       userEmail: email,
     };
   });
+}
+
+export function registrationPayload(data, t, isDealer = false, original = null, productFamily = "temp") {
+  const farmError = validateFarmInformation(data, t, original);
+  if (farmError) throw new RegistrationInputError(farmError, 0);
+  const { equipment, appModelIds } = collectEquipment(data, t, original, productFamily);
+  const farmName = data.farm_name.trim();
+  const userapp = collectAppUsers(data, t, isDealer, original, appModelIds);
 
   return {
     farm: {
@@ -173,6 +185,26 @@ export function registrationPayload(data, t, isDealer = false, original = null, 
     ...equipment,
     userapp,
   };
+}
+
+// Per-step completeness for the stepper: each step is judged on its own required fields
+// (optional fields don't count), so a later step can be complete while an earlier one is not.
+export function registrationStepStatus(data, t, isDealer = false, original = null, productFamily = "temp") {
+  const passes = (check) => {
+    try {
+      check();
+      return true;
+    } catch (error) {
+      if (!(error instanceof RegistrationInputError)) throw error;
+      return false;
+    }
+  };
+  const farm = !validateFarmInformation(data, t, original);
+  const devices = passes(() => collectEquipment(data, t, original, productFamily));
+  const { appModelIds } = collectEquipment(data, t, original, productFamily, true);
+  const users = passes(() => collectAppUsers(data, t, isDealer, original, appModelIds));
+  const confirm = original ? farm && devices && users : Boolean(data.pdpa_consent);
+  return [farm, devices, users, confirm];
 }
 
 export function registrationErrorMessage(error, t) {

@@ -10,7 +10,7 @@ import Step4Confirm from "../components/Step4Confirm";
 import Icon from "../components/Icon";
 import { createRegistration, fetchEquipmentModels, getRegistration, signOut, updateRegistration } from "../api/client";
 import { useLanguage } from "../i18n.jsx";
-import { RegistrationInputError, registrationErrorMessage, registrationPayload } from "../utils/registrationPayload";
+import { RegistrationInputError, registrationErrorMessage, registrationPayload, registrationStepStatus } from "../utils/registrationPayload";
 import { registrationFormData } from "../utils/registrationModels";
 
 const initialData = {
@@ -271,6 +271,10 @@ export default function CustomerForm({ initialValues = initialData, productFamil
       return { error };
     }
   }, [data, editing, initialValues, isDealer, productFamily, t]);
+  const stepComplete = useMemo(
+    () => registrationStepStatus(data, t, isDealer, editing ? initialValues : null, productFamily),
+    [data, editing, initialValues, isDealer, productFamily, t],
+  );
   const [submitting, setSubmitting] = useState(false);
   const [editConflict, setEditConflict] = useState(
     () => editing && Boolean(restoredDraft) && restoredDraft.data.date_edit !== initialValues.date_edit,
@@ -463,7 +467,7 @@ export default function CustomerForm({ initialValues = initialData, productFamil
                     </Link>
                   )}
                 />
-                <StepRail current={current} completedSteps={validation.error?.step ?? 3} onGoTo={setCurrent} />
+                <StepRail current={current} complete={stepComplete} onGoTo={setCurrent} />
                 <div className="v2-card min-w-0 overflow-hidden">
 
                   {showValidation && validation.error?.step === current && (
